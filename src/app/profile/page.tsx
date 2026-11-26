@@ -1,0 +1,175 @@
+"use client";
+
+import Link from "next/link";
+import {
+  Bell,
+  ChevronRight,
+  Cloud,
+  Download,
+  Info,
+  Moon,
+  Smartphone,
+  Volume2,
+} from "lucide-react";
+import { useApp } from "@/components/app-provider";
+import { PageHeader } from "@/components/page-header";
+import { NotificationSettings } from "@/components/notification-settings";
+import { exportLearningData } from "@/lib/db/client-db";
+
+function Toggle({
+  checked,
+  onChange,
+  label,
+}: {
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  label: string;
+}) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      aria-label={label}
+      onClick={() => onChange(!checked)}
+      className="relative h-7 w-12 rounded-full transition-colors"
+      style={{ background: checked ? "var(--teal)" : "var(--border)" }}
+    >
+      <span
+        className="absolute top-1 size-5 rounded-full bg-white shadow transition-transform"
+        style={{ left: checked ? "1.55rem" : ".25rem" }}
+      />
+    </button>
+  );
+}
+
+function downloadJson(value: unknown) {
+  const url = URL.createObjectURL(
+    new Blob([JSON.stringify(value, null, 2)], { type: "application/json" }),
+  );
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "vaato-progress.json";
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+export default function ProfilePage() {
+  const { preferences, updatePreferences, vocabulary, completions } = useApp();
+
+  return (
+    <main className="page">
+      <PageHeader eyebrow="Preferences & backup" title="Profile" />
+
+      <section className="card mb-4 p-5">
+        <div className="flex items-center gap-4">
+          <span className="grid size-14 place-items-center rounded-2xl bg-brand text-xl font-black text-white">
+            {(preferences.name || "G").slice(0, 1).toUpperCase()}
+          </span>
+          <div className="min-w-0 flex-1">
+            <h2 className="truncate text-lg font-black">{preferences.name || "Guest learner"}</h2>
+            <p className="text-sm text-muted">Data is currently stored on this device.</p>
+          </div>
+        </div>
+        <Link href="/auth" className="button-secondary mt-5 w-full no-underline">
+          <Cloud size={19} /> Sign in to back up progress
+        </Link>
+      </section>
+
+      <section className="card mb-4 overflow-hidden">
+        <div className="flex items-center gap-3 border-b p-4" style={{ borderColor: "var(--border)" }}>
+          <Smartphone className="text-teal" size={20} />
+          <div className="flex-1">
+            <p className="font-black">Install on iPhone</p>
+            <p className="text-xs text-muted">Open in Safari → Share → Add to Home Screen</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-3 p-4">
+          <Moon className="text-teal" size={20} />
+          <label className="flex-1 font-black" htmlFor="theme">Appearance</label>
+          <select
+            id="theme"
+            className="rounded-xl border bg-[var(--surface)] px-3 py-2 text-sm font-bold"
+            style={{ borderColor: "var(--border)" }}
+            value={preferences.theme}
+            onChange={(event) => void updatePreferences({ theme: event.target.value as typeof preferences.theme })}
+          >
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+      </section>
+
+      <section className="card mb-4 p-5">
+        <div className="mb-5 flex items-center gap-3">
+          <Volume2 className="text-teal" size={21} />
+          <h2 className="font-black">Word display</h2>
+        </div>
+        {[
+          ["Gujarati script", "showGujarati"],
+          ["Roman transliteration", "showTransliteration"],
+          ["English pronunciation guide", "showPronunciation"],
+          ["Auto-play after answers", "autoPlayAudio"],
+          ["App icon practice badge", "appBadgeEnabled"],
+        ].map(([label, key]) => (
+          <div className="mb-4 flex items-center justify-between gap-4 last:mb-0" key={key}>
+            <span className="text-sm font-bold">{label}</span>
+            <Toggle
+              label={label}
+              checked={Boolean(preferences[key as keyof typeof preferences])}
+              onChange={(checked) => void updatePreferences({ [key]: checked })}
+            />
+          </div>
+        ))}
+      </section>
+
+      <section className="card mb-4 p-5">
+        <div className="mb-5 flex items-center gap-3">
+          <Bell className="text-teal" size={21} />
+          <h2 className="font-black">Reminders</h2>
+        </div>
+        <NotificationSettings />
+      </section>
+
+      <section className="card mb-4 p-5">
+        <p className="eyebrow mb-4">Learning data</p>
+        <div className="mb-5 grid grid-cols-2 gap-3 text-center">
+          <div className="rounded-2xl bg-[var(--surface-2)] p-4">
+            <p className="text-xl font-black">{vocabulary.length}</p>
+            <p className="text-xs text-muted">Words introduced</p>
+          </div>
+          <div className="rounded-2xl bg-[var(--surface-2)] p-4">
+            <p className="text-xl font-black">{completions.length}</p>
+            <p className="text-xs text-muted">Lessons completed</p>
+          </div>
+        </div>
+        <button
+          className="button-secondary w-full"
+          onClick={async () => {
+            const data = await exportLearningData();
+            if (data) downloadJson(data);
+          }}
+        >
+          <Download size={18} /> Export JSON backup
+        </button>
+      </section>
+
+      <div className="grid gap-2">
+        {[
+          ["/downloads", Download, "Offline downloads"],
+          ["/attribution", Info, "Sources and attribution"],
+        ].map(([href, Icon, label]) => {
+          const RowIcon = Icon as typeof Info;
+          return (
+            <Link href={href as string} className="flex min-h-14 items-center gap-3 rounded-2xl px-3 font-bold no-underline" key={href as string}>
+              <RowIcon className="text-muted" size={20} />
+              <span className="flex-1">{label as string}</span>
+              <ChevronRight className="text-muted" size={18} />
+            </Link>
+          );
+        })}
+      </div>
+    </main>
+  );
+}

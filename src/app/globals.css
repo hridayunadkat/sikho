@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fffaf2;
+  --surface: #ffffff;
+  --surface-2: #f5eee4;
+  --foreground: #153b34;
+  --muted: #64746f;
+  --border: #e9ddd0;
+  --brand: #ff6b4a;
+  --brand-strong: #e85032;
+  --teal: #1f8877;
+  --yellow: #f4ba44;
+  --shadow: 0 14px 34px rgba(66, 49, 34, 0.09);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-teal: var(--teal);
+  --font-sans: var(--font-geist-sans);
+}
+
+html.dark {
+  --background: #102521;
+  --surface: #17332e;
+  --surface-2: #1e3e38;
+  --foreground: #f8f5ec;
+  --muted: #adc1bb;
+  --border: #31514a;
+  --brand: #ff8064;
+  --brand-strong: #ff957d;
+  --teal: #5dc7b4;
+  --yellow: #f6ca68;
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--background);
+}
+
+body {
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), "Noto Sans Gujarati", "Gujarati Sangam MN",
+    system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-frame {
+  width: 100%;
+  max-width: 34rem;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding-bottom: calc(5.4rem + env(safe-area-inset-bottom));
+}
+
+.page {
+  padding: max(1.1rem, env(safe-area-inset-top)) 1rem 2rem;
+}
+
+.bottom-nav {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border-color: var(--border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.nav-item {
+  display: flex;
+  min-width: 4.5rem;
+  min-height: 3.4rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.18rem;
+  border-radius: 1rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-item-active {
+  color: var(--brand-strong);
+  background: color-mix(in srgb, var(--brand) 12%, transparent);
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 1.4rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.eyebrow {
+  color: var(--teal);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.button-primary,
+.button-secondary,
+.button-ghost {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: 1rem;
+  padding: 0.75rem 1.15rem;
+  font-weight: 800;
+  transition:
+    transform 160ms ease,
+    background 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.button-primary {
+  border: 0;
+  background: var(--brand);
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--brand-strong) 85%, #7f2e20);
+  color: #fff;
+}
+
+.button-primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--brand-strong);
+}
+
+.button-secondary {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.button-ghost {
+  border: 0;
+  background: transparent;
+  color: var(--teal);
+}
+
+.field {
+  width: 100%;
+  min-height: 3.15rem;
+  border: 1px solid var(--border);
+  border-radius: 0.95rem;
+  outline: 0;
+  background: var(--surface);
+  color: var(--foreground);
+  padding: 0.75rem 0.9rem;
+}
+
+.field:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 18%, transparent);
+}
+
+.choice {
+  width: 100%;
+  min-height: 3.3rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--foreground);
+  padding: 0.8rem 1rem;
+  text-align: left;
+  font-weight: 700;
+}
+
+.choice-selected {
+  border-color: var(--teal);
+  background: color-mix(in srgb, var(--teal) 12%, var(--surface));
+}
+
+.gujarati {
+  font-family: "Noto Sans Gujarati", "Gujarati Sangam MN", system-ui, sans-serif;
+  line-height: 1.35;
+}
+
+@media (min-width: 640px) {
+  .app-frame {
+    border-inline: 1px solid var(--border);
+    background: color-mix(in srgb, var(--background) 96%, var(--surface));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

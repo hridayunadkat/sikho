@@ -1,0 +1,10 @@
+{
+  "engine": "Indic Tiny TTS: Gujarati",
+  "model": "sulabhkatiyar/indic-tiny-tts-gujarati",
+  "voice": "female",
+  "kind": "synthetic_neural",
+  "modelLicense": "CC-BY-4.0",
+  "codeLicense": "MIT",
+  "trainingData": "AI4Bharat Rasa Gujarati voices (CC-BY-4.0)",
+  "itemCount": 100
+}
