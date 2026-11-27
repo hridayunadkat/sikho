@@ -1,8 +1,10 @@
 # Gujarati curriculum notes
 
-This initial curriculum contains 20 lessons of five items each. It prioritizes
-greetings, family conversations, polite questions, food, numbers and time,
-home routines, shopping, travel, directions, and common feelings.
+This curriculum contains 120 lessons and 300 reusable phrases. Lessons 1–20
+establish the phrase foundation; lessons 21–120 progress through guided
+dialogues and ten unit-ending role-plays covering home, food, services, travel,
+health, social plans, storytelling, opinions, problem-solving, and mixed
+real-world conversations.
 
 ## Quality status
 
@@ -12,10 +14,11 @@ home routines, shopping, travel, directions, and common feelings.
   transliteration, pronunciation guide, accepted answers, and example.
 - `ISO 15919-style` describes the intended diacritic conventions; it is not a
   claim that the content has received formal standards review.
-- Neural Gujarati audio is bundled for every word and example sentence. It was
-  generated locally with the female voice from Indic Tiny TTS: Gujarati,
-  trained on AI4Bharat Rasa speech. It is labeled synthetic throughout the app;
-  it is not a native-speaker recording or native pronunciation review.
+- Neural Gujarati audio is bundled for every phrase, example, and dialogue
+  turn. It was generated locally with the female and male voices from Indic
+  Tiny TTS: Gujarati, trained on AI4Bharat Rasa speech. It is labeled
+  synthetic throughout the app; it is not a native-speaker recording or native
+  pronunciation review.
 
 ## Pronunciation guide
 

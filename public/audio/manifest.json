@@ -1,10 +1,5016 @@
 {
+  "generationVersion": 2,
   "engine": "Indic Tiny TTS: Gujarati",
   "model": "sulabhkatiyar/indic-tiny-tts-gujarati",
-  "voice": "female",
+  "voices": [
+    "female",
+    "male"
+  ],
   "kind": "synthetic_neural",
   "modelLicense": "CC-BY-4.0",
   "codeLicense": "MIT",
   "trainingData": "AI4Bharat Rasa Gujarati voices (CC-BY-4.0)",
-  "itemCount": 100
+  "assetCount": 1000,
+  "assets": {
+    "dialogue-100-1.mp3": {
+      "hash": "a923d5defcf4fc7f73912c813e2208974af9d4d5018d8701748232cb458386cd",
+      "voice": "male",
+      "bytes": 10988
+    },
+    "dialogue-100-2.mp3": {
+      "hash": "fc090bd0081be19d2edfe3c5c5fed0b1e5936d5457428f4f1e18a4672d0f2594",
+      "voice": "female",
+      "bytes": 31916
+    },
+    "dialogue-100-3.mp3": {
+      "hash": "976156181034e6fbfd5f8a3813fe7eb09e5cdb8b32fbf0ab5da455e747fde012",
+      "voice": "male",
+      "bytes": 14444
+    },
+    "dialogue-100-4.mp3": {
+      "hash": "9316b1bc399dced2bb536eb0774e21f74309880edc5b41d548550a9a14111c4d",
+      "voice": "female",
+      "bytes": 28268
+    },
+    "dialogue-101-1.mp3": {
+      "hash": "7e1fd369f520b816a723a90ce05a274eebe4c07adafd10b2d1ae21f61447c062",
+      "voice": "male",
+      "bytes": 14636
+    },
+    "dialogue-101-2.mp3": {
+      "hash": "34a66ad8781189412267a48354a9917120854740ed3dd1de6fb8bc1707d3c001",
+      "voice": "female",
+      "bytes": 17132
+    },
+    "dialogue-101-3.mp3": {
+      "hash": "3bb0899e8a58e60b740fc3d6a717611d4dd6ddaaaeec5576a739e411c3e0f541",
+      "voice": "male",
+      "bytes": 13100
+    },
+    "dialogue-101-4.mp3": {
+      "hash": "3a02ff0d486d9eb14674d6e01b8fc9ec8f60cedf031d59e4292ed79765c3aa62",
+      "voice": "female",
+      "bytes": 16364
+    },
+    "dialogue-102-1.mp3": {
+      "hash": "7e1fd369f520b816a723a90ce05a274eebe4c07adafd10b2d1ae21f61447c062",
+      "voice": "male",
+      "bytes": 14636
+    },
+    "dialogue-102-2.mp3": {
+      "hash": "33a50cfd68fac2894e1a207b583e9e057e6dad3c3b8515fe4788f57026267495",
+      "voice": "female",
+      "bytes": 25004
+    },
+    "dialogue-102-3.mp3": {
+      "hash": "3bb0899e8a58e60b740fc3d6a717611d4dd6ddaaaeec5576a739e411c3e0f541",
+      "voice": "male",
+      "bytes": 13100
+    },
+    "dialogue-102-4.mp3": {
+      "hash": "2bdc4e671ac5c461ce1214c28a3daea496f80b78cd3875b795b8d18ea8c1400c",
+      "voice": "female",
+      "bytes": 20396
+    },
+    "dialogue-103-1.mp3": {
+      "hash": "7e1fd369f520b816a723a90ce05a274eebe4c07adafd10b2d1ae21f61447c062",
+      "voice": "male",
+      "bytes": 14636
+    },
+    "dialogue-103-2.mp3": {
+      "hash": "e569d1575ea7e0db3c1232118179cbd24b5900e32c405dd3327b299df5227b59",
+      "voice": "female",
+      "bytes": 13676
+    },
+    "dialogue-103-3.mp3": {
+      "hash": "3bb0899e8a58e60b740fc3d6a717611d4dd6ddaaaeec5576a739e411c3e0f541",
+      "voice": "male",
+      "bytes": 13100
+    },
+    "dialogue-103-4.mp3": {
+      "hash": "08083be2f739c7abcbd6e217f526a253a51b44538dccc9a58af1e8db60c9103b",
+      "voice": "female",
+      "bytes": 15788
+    },
+    "dialogue-104-1.mp3": {
+      "hash": "7e1fd369f520b816a723a90ce05a274eebe4c07adafd10b2d1ae21f61447c062",
+      "voice": "male",
+      "bytes": 14636
+    },
+    "dialogue-104-2.mp3": {
+      "hash": "54f18f14b9df8dc4dda26938eb37df7ae87eadf4c6558787937518c4bc5e6db2",
+      "voice": "female",
+      "bytes": 20972
+    },
+    "dialogue-104-3.mp3": {
+      "hash": "3bb0899e8a58e60b740fc3d6a717611d4dd6ddaaaeec5576a739e411c3e0f541",
+      "voice": "male",
+      "bytes": 13100
+    },
+    "dialogue-104-4.mp3": {
+      "hash": "2b22a1914d1551257a10333084737a364cfde37193eb66a575c2933a3f9de012",
+      "voice": "female",
+      "bytes": 15788
+    },
+    "dialogue-105-1.mp3": {
+      "hash": "7e1fd369f520b816a723a90ce05a274eebe4c07adafd10b2d1ae21f61447c062",
+      "voice": "male",
+      "bytes": 14636
+    },
+    "dialogue-105-2.mp3": {
+      "hash": "4b96cdd3b5aa54127ef3cf87cb24e19a1dcb42f9abc5cca33774a3f1c307929c",
+      "voice": "female",
+      "bytes": 16172
+    },
+    "dialogue-105-3.mp3": {
+      "hash": "3bb0899e8a58e60b740fc3d6a717611d4dd6ddaaaeec5576a739e411c3e0f541",
+      "voice": "male",
+      "bytes": 13100
+    },
+    "dialogue-105-4.mp3": {
+      "hash": "749dd00b4a1eb84d6cdc7a07ba7a1c54fb50acaefcee98b9ae4eb37e4f81648c",
+      "voice": "female",
+      "bytes": 27308
+    },
+    "dialogue-106-1.mp3": {
+      "hash": "7e1fd369f520b816a723a90ce05a274eebe4c07adafd10b2d1ae21f61447c062",
+      "voice": "male",
+      "bytes": 14636
+    },
+    "dialogue-106-2.mp3": {
+      "hash": "d180d51991664617ae6b6204174dc0de331673186020c19aeb3b2d91c9e4d3d9",
+      "voice": "female",
+      "bytes": 24428
+    },
+    "dialogue-106-3.mp3": {
+      "hash": "3bb0899e8a58e60b740fc3d6a717611d4dd6ddaaaeec5576a739e411c3e0f541",
+      "voice": "male",
+      "bytes": 13100
+    },
+    "dialogue-106-4.mp3": {
+      "hash": "c69bbff89ba43ba43c5a87559554b00a54f4710b8a455c345a9761b3571c49f4",
+      "voice": "female",
+      "bytes": 24236
+    },
+    "dialogue-107-1.mp3": {
+      "hash": "7e1fd369f520b816a723a90ce05a274eebe4c07adafd10b2d1ae21f61447c062",
+      "voice": "male",
+      "bytes": 14636
+    },
+    "dialogue-107-2.mp3": {
+      "hash": "3bef76b01e38a6053726585970c60991dd482808a5e2a1ea1b0df3c474f2d6a7",
+      "voice": "female",
+      "bytes": 21164
+    },
+    "dialogue-107-3.mp3": {
+      "hash": "3bb0899e8a58e60b740fc3d6a717611d4dd6ddaaaeec5576a739e411c3e0f541",
+      "voice": "male",
+      "bytes": 13100
+    },
+    "dialogue-107-4.mp3": {
+      "hash": "1a51921cc1408c5a10a98682a2aaa62b39b7393e4bf964481fa204eaf5e90a36",
+      "voice": "female",
+      "bytes": 19820
+    },
+    "dialogue-108-1.mp3": {
+      "hash": "7e1fd369f520b816a723a90ce05a274eebe4c07adafd10b2d1ae21f61447c062",
+      "voice": "male",
+      "bytes": 14636
+    },
+    "dialogue-108-2.mp3": {
+      "hash": "0cdebc476f71bbfffae376e4fbc6791ef8cfe937d69b4ed0136f24c7772d876a",
+      "voice": "female",
+      "bytes": 21164
+    },
+    "dialogue-108-3.mp3": {
+      "hash": "3bb0899e8a58e60b740fc3d6a717611d4dd6ddaaaeec5576a739e411c3e0f541",
+      "voice": "male",
+      "bytes": 13100
+    },
+    "dialogue-108-4.mp3": {
+      "hash": "5938f46552baecbeea3268cd8d327d3f1d408cca8cffdafd41fe1d3920e05738",
+      "voice": "female",
+      "bytes": 23660
+    },
+    "dialogue-109-1.mp3": {
+      "hash": "7e1fd369f520b816a723a90ce05a274eebe4c07adafd10b2d1ae21f61447c062",
+      "voice": "male",
+      "bytes": 14636
+    },
+    "dialogue-109-2.mp3": {
+      "hash": "2b9c04f85444effcfc7920e225169cb898d724ac841b70df1dca7167ef50946d",
+      "voice": "female",
+      "bytes": 21356
+    },
+    "dialogue-109-3.mp3": {
+      "hash": "3bb0899e8a58e60b740fc3d6a717611d4dd6ddaaaeec5576a739e411c3e0f541",
+      "voice": "male",
+      "bytes": 13100
+    },
+    "dialogue-109-4.mp3": {
+      "hash": "5e386e9c9c180ff4f0d74ee3a3b801d7828e8c21b32f0554d724938075b08de3",
+      "voice": "female",
+      "bytes": 19628
+    },
+    "dialogue-110-1.mp3": {
+      "hash": "7e1fd369f520b816a723a90ce05a274eebe4c07adafd10b2d1ae21f61447c062",
+      "voice": "male",
+      "bytes": 14636
+    },
+    "dialogue-110-2.mp3": {
+      "hash": "cc29b6a9d8dca9c943a42d5fa956e9e906e0d25878a09143464d43bd8110b246",
+      "voice": "female",
+      "bytes": 30572
+    },
+    "dialogue-110-3.mp3": {
+      "hash": "3bb0899e8a58e60b740fc3d6a717611d4dd6ddaaaeec5576a739e411c3e0f541",
+      "voice": "male",
+      "bytes": 13100
+    },
+    "dialogue-110-4.mp3": {
+      "hash": "ba03050fe8d17d6589eb60f36b4f66d86ee51a93b3cb85828f0f38261adbf6bf",
+      "voice": "female",
+      "bytes": 23468
+    },
+    "dialogue-111-1.mp3": {
+      "hash": "5d1d9d031cbf6f6b813506b89d5e93b99207af30c74892ee09120e6685b64798",
+      "voice": "male",
+      "bytes": 17324
+    },
+    "dialogue-111-2.mp3": {
+      "hash": "39d88bbee611b3d057d62149b7fdb961d31e56b7cd318b77ede7a05ba61f0c57",
+      "voice": "female",
+      "bytes": 17900
+    },
+    "dialogue-111-3.mp3": {
+      "hash": "3a3a3c0a94b11d1cf2491f1bd740b00746b859343aaf18c116f33495be0aee46",
+      "voice": "male",
+      "bytes": 18668
+    },
+    "dialogue-111-4.mp3": {
+      "hash": "c2cc5233f65f9391e49a196f56066fe50441d1be7f5dc6d101c50fec2138ebad",
+      "voice": "female",
+      "bytes": 19628
+    },
+    "dialogue-112-1.mp3": {
+      "hash": "5d1d9d031cbf6f6b813506b89d5e93b99207af30c74892ee09120e6685b64798",
+      "voice": "male",
+      "bytes": 17324
+    },
+    "dialogue-112-2.mp3": {
+      "hash": "8b31e8075acf302696b5ce9c4490b68643724e8b0e94bc971528d951fb2107ed",
+      "voice": "female",
+      "bytes": 21356
+    },
+    "dialogue-112-3.mp3": {
+      "hash": "3a3a3c0a94b11d1cf2491f1bd740b00746b859343aaf18c116f33495be0aee46",
+      "voice": "male",
+      "bytes": 18668
+    },
+    "dialogue-112-4.mp3": {
+      "hash": "efc97b502650df74c06481875b0172003ac7ce91e4f497200cf1ee5831a703e4",
+      "voice": "female",
+      "bytes": 27884
+    },
+    "dialogue-113-1.mp3": {
+      "hash": "5d1d9d031cbf6f6b813506b89d5e93b99207af30c74892ee09120e6685b64798",
+      "voice": "male",
+      "bytes": 17324
+    },
+    "dialogue-113-2.mp3": {
+      "hash": "af4e2ace807ff7ed7d76639d865ab41617ac6b4f723bf421cee3f5287ac59af2",
+      "voice": "female",
+      "bytes": 22700
+    },
+    "dialogue-113-3.mp3": {
+      "hash": "3a3a3c0a94b11d1cf2491f1bd740b00746b859343aaf18c116f33495be0aee46",
+      "voice": "male",
+      "bytes": 18668
+    },
+    "dialogue-113-4.mp3": {
+      "hash": "0788f34b2002e8c1a048a5c77bdeb322d0292cc58be1fc758b383a692008a6a5",
+      "voice": "female",
+      "bytes": 29804
+    },
+    "dialogue-114-1.mp3": {
+      "hash": "5d1d9d031cbf6f6b813506b89d5e93b99207af30c74892ee09120e6685b64798",
+      "voice": "male",
+      "bytes": 17324
+    },
+    "dialogue-114-2.mp3": {
+      "hash": "1012c6542e311420363f7e3bb92d5cdd539a2d8390c609392854cdef15172482",
+      "voice": "female",
+      "bytes": 29804
+    },
+    "dialogue-114-3.mp3": {
+      "hash": "3a3a3c0a94b11d1cf2491f1bd740b00746b859343aaf18c116f33495be0aee46",
+      "voice": "male",
+      "bytes": 18668
+    },
+    "dialogue-114-4.mp3": {
+      "hash": "6c90effd351e242bdb3910c21375cdb42b2f224bc60e00229fa9a770e23098ca",
+      "voice": "female",
+      "bytes": 25580
+    },
+    "dialogue-115-1.mp3": {
+      "hash": "5d1d9d031cbf6f6b813506b89d5e93b99207af30c74892ee09120e6685b64798",
+      "voice": "male",
+      "bytes": 17324
+    },
+    "dialogue-115-2.mp3": {
+      "hash": "2a6dfecd9eff0d0f9d9030ecdc5255d78f4873dded720d063e04af16a429c9f2",
+      "voice": "female",
+      "bytes": 19628
+    },
+    "dialogue-115-3.mp3": {
+      "hash": "3a3a3c0a94b11d1cf2491f1bd740b00746b859343aaf18c116f33495be0aee46",
+      "voice": "male",
+      "bytes": 18668
+    },
+    "dialogue-115-4.mp3": {
+      "hash": "e00d14a0587fa2fafb0cc9a9b66a4e5120bfaf5b9d72a58bca7471e4e6c769e7",
+      "voice": "female",
+      "bytes": 29420
+    },
+    "dialogue-116-1.mp3": {
+      "hash": "5d1d9d031cbf6f6b813506b89d5e93b99207af30c74892ee09120e6685b64798",
+      "voice": "male",
+      "bytes": 17324
+    },
+    "dialogue-116-2.mp3": {
+      "hash": "ea962cecec9ce4c6a0d7d02f17e4804fe4c9a1aa4c760c5b717ba7579922ce3e",
+      "voice": "female",
+      "bytes": 23468
+    },
+    "dialogue-116-3.mp3": {
+      "hash": "3a3a3c0a94b11d1cf2491f1bd740b00746b859343aaf18c116f33495be0aee46",
+      "voice": "male",
+      "bytes": 18668
+    },
+    "dialogue-116-4.mp3": {
+      "hash": "44c9b46f9838e9b36cb3e938bc7abb95cd0b4c76a7944770d6863368d816e7cf",
+      "voice": "female",
+      "bytes": 21164
+    },
+    "dialogue-117-1.mp3": {
+      "hash": "5d1d9d031cbf6f6b813506b89d5e93b99207af30c74892ee09120e6685b64798",
+      "voice": "male",
+      "bytes": 17324
+    },
+    "dialogue-117-2.mp3": {
+      "hash": "97d2b96c092111728c42a459a2d542be4e3158af497c30fbc8aebe6605b6e721",
+      "voice": "female",
+      "bytes": 33452
+    },
+    "dialogue-117-3.mp3": {
+      "hash": "3a3a3c0a94b11d1cf2491f1bd740b00746b859343aaf18c116f33495be0aee46",
+      "voice": "male",
+      "bytes": 18668
+    },
+    "dialogue-117-4.mp3": {
+      "hash": "edf628d7f91736629e84a6cfbb2b30a3467847c3820f4b1701167144499282a6",
+      "voice": "female",
+      "bytes": 30956
+    },
+    "dialogue-118-1.mp3": {
+      "hash": "5d1d9d031cbf6f6b813506b89d5e93b99207af30c74892ee09120e6685b64798",
+      "voice": "male",
+      "bytes": 17324
+    },
+    "dialogue-118-2.mp3": {
+      "hash": "e4d5c745fa14b74f09bcdca2fd2fc0156c3763f729221c300217ceded2303105",
+      "voice": "female",
+      "bytes": 27308
+    },
+    "dialogue-118-3.mp3": {
+      "hash": "3a3a3c0a94b11d1cf2491f1bd740b00746b859343aaf18c116f33495be0aee46",
+      "voice": "male",
+      "bytes": 18668
+    },
+    "dialogue-118-4.mp3": {
+      "hash": "31ac6bd1545163e0e8b77bc4cde54c01a0ded7f5a69f9b1776ada585c037222d",
+      "voice": "female",
+      "bytes": 30956
+    },
+    "dialogue-119-1.mp3": {
+      "hash": "5d1d9d031cbf6f6b813506b89d5e93b99207af30c74892ee09120e6685b64798",
+      "voice": "male",
+      "bytes": 17324
+    },
+    "dialogue-119-2.mp3": {
+      "hash": "5abd3e42170cba295f6422ea2008f489d3456aa04628dcd32c9fccd48af4cf77",
+      "voice": "female",
+      "bytes": 21164
+    },
+    "dialogue-119-3.mp3": {
+      "hash": "3a3a3c0a94b11d1cf2491f1bd740b00746b859343aaf18c116f33495be0aee46",
+      "voice": "male",
+      "bytes": 18668
+    },
+    "dialogue-119-4.mp3": {
+      "hash": "d91c71ad44e79f3d7880e8eeb7bc018ff75da96f1691320be49dc1290f1c5b63",
+      "voice": "female",
+      "bytes": 23084
+    },
+    "dialogue-120-1.mp3": {
+      "hash": "5d1d9d031cbf6f6b813506b89d5e93b99207af30c74892ee09120e6685b64798",
+      "voice": "male",
+      "bytes": 17324
+    },
+    "dialogue-120-2.mp3": {
+      "hash": "11fef36678054b4d8e30d351ca33d99e16d5590eee70ccdb4e8417206ebbaa42",
+      "voice": "female",
+      "bytes": 41516
+    },
+    "dialogue-120-3.mp3": {
+      "hash": "3a3a3c0a94b11d1cf2491f1bd740b00746b859343aaf18c116f33495be0aee46",
+      "voice": "male",
+      "bytes": 18668
+    },
+    "dialogue-120-4.mp3": {
+      "hash": "6b0b62a04e09200defe14415cb5aff7c5dc3130b412e22608f0b23dd51a5ff2d",
+      "voice": "female",
+      "bytes": 25004
+    },
+    "dialogue-21-1.mp3": {
+      "hash": "0d9539f47f478ee5f863f95cd22f461ec876cacdfe6f32339a101c416b71eace",
+      "voice": "male",
+      "bytes": 8492
+    },
+    "dialogue-21-2.mp3": {
+      "hash": "f320ef29f2b002929767df38327fad6ba12a7181db224f7caa20e75357e2b24d",
+      "voice": "female",
+      "bytes": 6380
+    },
+    "dialogue-21-3.mp3": {
+      "hash": "06176fb2bb352556fad8972f85c1f240a02e66ba2bd815e38a8145d3927c50ad",
+      "voice": "male",
+      "bytes": 9260
+    },
+    "dialogue-21-4.mp3": {
+      "hash": "8cab700e29e680c8f557ceb8edc808111d104453a81447c339e6883dd99ac809",
+      "voice": "female",
+      "bytes": 5036
+    },
+    "dialogue-22-1.mp3": {
+      "hash": "0d9539f47f478ee5f863f95cd22f461ec876cacdfe6f32339a101c416b71eace",
+      "voice": "male",
+      "bytes": 8492
+    },
+    "dialogue-22-2.mp3": {
+      "hash": "491c08a133fc960b73e1cb2d165fbbc592eb1588ee290a90661c9d580d593823",
+      "voice": "female",
+      "bytes": 8300
+    },
+    "dialogue-22-3.mp3": {
+      "hash": "06176fb2bb352556fad8972f85c1f240a02e66ba2bd815e38a8145d3927c50ad",
+      "voice": "male",
+      "bytes": 9260
+    },
+    "dialogue-22-4.mp3": {
+      "hash": "5aa00a677a94b10e5d5b7b4f80edb7652da47cb117c2bc4d6b059489e73331b8",
+      "voice": "female",
+      "bytes": 7340
+    },
+    "dialogue-23-1.mp3": {
+      "hash": "0d9539f47f478ee5f863f95cd22f461ec876cacdfe6f32339a101c416b71eace",
+      "voice": "male",
+      "bytes": 8492
+    },
+    "dialogue-23-2.mp3": {
+      "hash": "3968b6e3256d62ce9775d0d41aedf865aae3cfe0e527bce86842e98e8891bbcb",
+      "voice": "female",
+      "bytes": 11180
+    },
+    "dialogue-23-3.mp3": {
+      "hash": "06176fb2bb352556fad8972f85c1f240a02e66ba2bd815e38a8145d3927c50ad",
+      "voice": "male",
+      "bytes": 9260
+    },
+    "dialogue-23-4.mp3": {
+      "hash": "99d2724fe42b829edb1a353b91d4d2c94dce8dec9cbc6f0e2c1f8e487990ee2c",
+      "voice": "female",
+      "bytes": 12716
+    },
+    "dialogue-24-1.mp3": {
+      "hash": "0d9539f47f478ee5f863f95cd22f461ec876cacdfe6f32339a101c416b71eace",
+      "voice": "male",
+      "bytes": 8492
+    },
+    "dialogue-24-2.mp3": {
+      "hash": "703085c2ae3082d25f9131e31ca3fa88d3efa9b5f50de689f8ca9fdbe49bb53c",
+      "voice": "female",
+      "bytes": 14252
+    },
+    "dialogue-24-3.mp3": {
+      "hash": "06176fb2bb352556fad8972f85c1f240a02e66ba2bd815e38a8145d3927c50ad",
+      "voice": "male",
+      "bytes": 9260
+    },
+    "dialogue-24-4.mp3": {
+      "hash": "a6ada5dcb183ba97a9ab9e1423090c1fa8a06e391072a7d496be9fcc47598443",
+      "voice": "female",
+      "bytes": 10220
+    },
+    "dialogue-25-1.mp3": {
+      "hash": "0d9539f47f478ee5f863f95cd22f461ec876cacdfe6f32339a101c416b71eace",
+      "voice": "male",
+      "bytes": 8492
+    },
+    "dialogue-25-2.mp3": {
+      "hash": "f14a0decd706f14ae23e76fdf67341dc71d73eba88f7ba776d2ad2d0bdb30852",
+      "voice": "female",
+      "bytes": 6188
+    },
+    "dialogue-25-3.mp3": {
+      "hash": "06176fb2bb352556fad8972f85c1f240a02e66ba2bd815e38a8145d3927c50ad",
+      "voice": "male",
+      "bytes": 9260
+    },
+    "dialogue-25-4.mp3": {
+      "hash": "e59223a4526dc604e0188cbcec7a6982c8afbc5dbb722be3fb416a7a0ae472d5",
+      "voice": "female",
+      "bytes": 9260
+    },
+    "dialogue-26-1.mp3": {
+      "hash": "0d9539f47f478ee5f863f95cd22f461ec876cacdfe6f32339a101c416b71eace",
+      "voice": "male",
+      "bytes": 8492
+    },
+    "dialogue-26-2.mp3": {
+      "hash": "d9e95d7f6e70426272deb6bf04f4f0f54e90bc5a9d97b6eff8bed4c2be2ec475",
+      "voice": "female",
+      "bytes": 14444
+    },
+    "dialogue-26-3.mp3": {
+      "hash": "06176fb2bb352556fad8972f85c1f240a02e66ba2bd815e38a8145d3927c50ad",
+      "voice": "male",
+      "bytes": 9260
+    },
+    "dialogue-26-4.mp3": {
+      "hash": "6cb93207996981f64b9c30ab3431bc922ad929bbe8e457d7a78c81ffdf44441b",
+      "voice": "female",
+      "bytes": 8876
+    },
+    "dialogue-27-1.mp3": {
+      "hash": "0d9539f47f478ee5f863f95cd22f461ec876cacdfe6f32339a101c416b71eace",
+      "voice": "male",
+      "bytes": 8492
+    },
+    "dialogue-27-2.mp3": {
+      "hash": "07122411f9a4bca3dabe7b4c7cf64d41be70e2bd69bf11a91d7d89b525da7ecc",
+      "voice": "female",
+      "bytes": 7916
+    },
+    "dialogue-27-3.mp3": {
+      "hash": "06176fb2bb352556fad8972f85c1f240a02e66ba2bd815e38a8145d3927c50ad",
+      "voice": "male",
+      "bytes": 9260
+    },
+    "dialogue-27-4.mp3": {
+      "hash": "1ddbf14167f81995f2cd0b0c4718ca83b306ecbcda6ba6fb55cb2f44abf4b9c0",
+      "voice": "female",
+      "bytes": 5228
+    },
+    "dialogue-28-1.mp3": {
+      "hash": "0d9539f47f478ee5f863f95cd22f461ec876cacdfe6f32339a101c416b71eace",
+      "voice": "male",
+      "bytes": 8492
+    },
+    "dialogue-28-2.mp3": {
+      "hash": "fb24cc4ae1f704149a47782a7e2008736d0ce99d08db820a6b84a93dfd42a4fd",
+      "voice": "female",
+      "bytes": 7340
+    },
+    "dialogue-28-3.mp3": {
+      "hash": "06176fb2bb352556fad8972f85c1f240a02e66ba2bd815e38a8145d3927c50ad",
+      "voice": "male",
+      "bytes": 9260
+    },
+    "dialogue-28-4.mp3": {
+      "hash": "feb6195f8c05bcc4354d0abc5692d7858abf09b07516d166d17c3194aced2478",
+      "voice": "female",
+      "bytes": 9644
+    },
+    "dialogue-29-1.mp3": {
+      "hash": "0d9539f47f478ee5f863f95cd22f461ec876cacdfe6f32339a101c416b71eace",
+      "voice": "male",
+      "bytes": 8492
+    },
+    "dialogue-29-2.mp3": {
+      "hash": "9dec04e9bbe345397738f58c242a399b1df67662c8c2c1edcbaadb675ed9b201",
+      "voice": "female",
+      "bytes": 8684
+    },
+    "dialogue-29-3.mp3": {
+      "hash": "06176fb2bb352556fad8972f85c1f240a02e66ba2bd815e38a8145d3927c50ad",
+      "voice": "male",
+      "bytes": 9260
+    },
+    "dialogue-29-4.mp3": {
+      "hash": "ef5ed52406394a1327ca462a679ee0f5a633283029ad7f684b2071cc0df69f46",
+      "voice": "female",
+      "bytes": 12716
+    },
+    "dialogue-30-1.mp3": {
+      "hash": "0d9539f47f478ee5f863f95cd22f461ec876cacdfe6f32339a101c416b71eace",
+      "voice": "male",
+      "bytes": 8492
+    },
+    "dialogue-30-2.mp3": {
+      "hash": "d6701ae73eefef41c465414ef70461b58b2d914add420c207994613364d7fbf4",
+      "voice": "female",
+      "bytes": 5228
+    },
+    "dialogue-30-3.mp3": {
+      "hash": "06176fb2bb352556fad8972f85c1f240a02e66ba2bd815e38a8145d3927c50ad",
+      "voice": "male",
+      "bytes": 9260
+    },
+    "dialogue-30-4.mp3": {
+      "hash": "5fe687853cfbd2419cbe25b4b5939be099a8f5e14997bf63b9058419b84e850f",
+      "voice": "female",
+      "bytes": 6764
+    },
+    "dialogue-31-1.mp3": {
+      "hash": "9e88a5ea13513e9323e8af2276f366fcb14ae5f522402ed5981a366d0604510b",
+      "voice": "male",
+      "bytes": 12140
+    },
+    "dialogue-31-2.mp3": {
+      "hash": "44a045cb77e7a4b1b30d6ff085845b05096d361ba3555c171551b7a88c720988",
+      "voice": "female",
+      "bytes": 11564
+    },
+    "dialogue-31-3.mp3": {
+      "hash": "7f215e8326b4c7f0d1fd1c7f2668b24c1b72951bb4c07de5b99bee67fe6f1490",
+      "voice": "male",
+      "bytes": 13868
+    },
+    "dialogue-31-4.mp3": {
+      "hash": "d04c19a468b495962574e3b3313d1997722f1504710892099b899fc8bf10bbe0",
+      "voice": "female",
+      "bytes": 12140
+    },
+    "dialogue-32-1.mp3": {
+      "hash": "9e88a5ea13513e9323e8af2276f366fcb14ae5f522402ed5981a366d0604510b",
+      "voice": "male",
+      "bytes": 12140
+    },
+    "dialogue-32-2.mp3": {
+      "hash": "690e7d01775f877322e761d6dbace6b6768bc0cb0ff895f48e6e59dcacae80af",
+      "voice": "female",
+      "bytes": 23660
+    },
+    "dialogue-32-3.mp3": {
+      "hash": "7f215e8326b4c7f0d1fd1c7f2668b24c1b72951bb4c07de5b99bee67fe6f1490",
+      "voice": "male",
+      "bytes": 13868
+    },
+    "dialogue-32-4.mp3": {
+      "hash": "e30658fe0c27de81e11e087e9dd67819c073eb8b0974c5e4bdeabb915521dc9f",
+      "voice": "female",
+      "bytes": 20972
+    },
+    "dialogue-33-1.mp3": {
+      "hash": "9e88a5ea13513e9323e8af2276f366fcb14ae5f522402ed5981a366d0604510b",
+      "voice": "male",
+      "bytes": 12140
+    },
+    "dialogue-33-2.mp3": {
+      "hash": "f18c71eb55a07372931cef8b45dd0351a79e942446fe4d84a70c457880673b3b",
+      "voice": "female",
+      "bytes": 9068
+    },
+    "dialogue-33-3.mp3": {
+      "hash": "7f215e8326b4c7f0d1fd1c7f2668b24c1b72951bb4c07de5b99bee67fe6f1490",
+      "voice": "male",
+      "bytes": 13868
+    },
+    "dialogue-33-4.mp3": {
+      "hash": "f4e58255e9ef14957b8dcdc67fe2de0c5049be35c649838a311d08dab19444af",
+      "voice": "female",
+      "bytes": 8876
+    },
+    "dialogue-34-1.mp3": {
+      "hash": "9e88a5ea13513e9323e8af2276f366fcb14ae5f522402ed5981a366d0604510b",
+      "voice": "male",
+      "bytes": 12140
+    },
+    "dialogue-34-2.mp3": {
+      "hash": "934770b2b07be40df1de47865428a7f8fcd3a1141386bd73759c3f9e1a6f6cd9",
+      "voice": "female",
+      "bytes": 10028
+    },
+    "dialogue-34-3.mp3": {
+      "hash": "7f215e8326b4c7f0d1fd1c7f2668b24c1b72951bb4c07de5b99bee67fe6f1490",
+      "voice": "male",
+      "bytes": 13868
+    },
+    "dialogue-34-4.mp3": {
+      "hash": "ea44b330178b6e46e657e10c31a4e9f124fe5050c64026b08d09b6d957f1e12f",
+      "voice": "female",
+      "bytes": 9644
+    },
+    "dialogue-35-1.mp3": {
+      "hash": "9e88a5ea13513e9323e8af2276f366fcb14ae5f522402ed5981a366d0604510b",
+      "voice": "male",
+      "bytes": 12140
+    },
+    "dialogue-35-2.mp3": {
+      "hash": "aec64e03eb6575bfa9320fe43b398b9ab0a91f3562e9c777fabef8ac00a60f77",
+      "voice": "female",
+      "bytes": 12140
+    },
+    "dialogue-35-3.mp3": {
+      "hash": "7f215e8326b4c7f0d1fd1c7f2668b24c1b72951bb4c07de5b99bee67fe6f1490",
+      "voice": "male",
+      "bytes": 13868
+    },
+    "dialogue-35-4.mp3": {
+      "hash": "a5b29f93c4e3a9909ec8a33bba6a16a0d51ddb4f28fd39b91bed2f16366f2e18",
+      "voice": "female",
+      "bytes": 13100
+    },
+    "dialogue-36-1.mp3": {
+      "hash": "9e88a5ea13513e9323e8af2276f366fcb14ae5f522402ed5981a366d0604510b",
+      "voice": "male",
+      "bytes": 12140
+    },
+    "dialogue-36-2.mp3": {
+      "hash": "26a7ae01b9e58a76927610ffbf8ee426874d053d87f0c8eb91b8c59ac737963e",
+      "voice": "female",
+      "bytes": 15404
+    },
+    "dialogue-36-3.mp3": {
+      "hash": "7f215e8326b4c7f0d1fd1c7f2668b24c1b72951bb4c07de5b99bee67fe6f1490",
+      "voice": "male",
+      "bytes": 13868
+    },
+    "dialogue-36-4.mp3": {
+      "hash": "cf037cdc0a6746890f0973aaf26c3eaf881756fd6eecf85a324062af337ae7e2",
+      "voice": "female",
+      "bytes": 14444
+    },
+    "dialogue-37-1.mp3": {
+      "hash": "9e88a5ea13513e9323e8af2276f366fcb14ae5f522402ed5981a366d0604510b",
+      "voice": "male",
+      "bytes": 12140
+    },
+    "dialogue-37-2.mp3": {
+      "hash": "5d9d7e829b9a063b7bb2ac21ec0e30f40dc16ef3f982923439544bda7c54ec7e",
+      "voice": "female",
+      "bytes": 8684
+    },
+    "dialogue-37-3.mp3": {
+      "hash": "7f215e8326b4c7f0d1fd1c7f2668b24c1b72951bb4c07de5b99bee67fe6f1490",
+      "voice": "male",
+      "bytes": 13868
+    },
+    "dialogue-37-4.mp3": {
+      "hash": "556bc4864ae3af2434e899c216280173c871713a7a815e293d2112a3ee989663",
+      "voice": "female",
+      "bytes": 12140
+    },
+    "dialogue-38-1.mp3": {
+      "hash": "9e88a5ea13513e9323e8af2276f366fcb14ae5f522402ed5981a366d0604510b",
+      "voice": "male",
+      "bytes": 12140
+    },
+    "dialogue-38-2.mp3": {
+      "hash": "3adeea34f13bdef30262e78cb866cd0ea08a11ba2e7ce6e353b2eed2d9626ac2",
+      "voice": "female",
+      "bytes": 10412
+    },
+    "dialogue-38-3.mp3": {
+      "hash": "7f215e8326b4c7f0d1fd1c7f2668b24c1b72951bb4c07de5b99bee67fe6f1490",
+      "voice": "male",
+      "bytes": 13868
+    },
+    "dialogue-38-4.mp3": {
+      "hash": "059c70580f6b862c2d1f5a5f7cdb0984e29e47915b84c1c6b2874941e8abe87f",
+      "voice": "female",
+      "bytes": 7148
+    },
+    "dialogue-39-1.mp3": {
+      "hash": "9e88a5ea13513e9323e8af2276f366fcb14ae5f522402ed5981a366d0604510b",
+      "voice": "male",
+      "bytes": 12140
+    },
+    "dialogue-39-2.mp3": {
+      "hash": "c59262f2cb83d95b85bbef0db074d58da06e81c7c41f7ec88bef0e63d6ba1570",
+      "voice": "female",
+      "bytes": 13100
+    },
+    "dialogue-39-3.mp3": {
+      "hash": "7f215e8326b4c7f0d1fd1c7f2668b24c1b72951bb4c07de5b99bee67fe6f1490",
+      "voice": "male",
+      "bytes": 13868
+    },
+    "dialogue-39-4.mp3": {
+      "hash": "3417ef9fb9058cfb75aa773c267f211f069f1796451f3b0fb158b092a7c191e1",
+      "voice": "female",
+      "bytes": 12332
+    },
+    "dialogue-40-1.mp3": {
+      "hash": "9e88a5ea13513e9323e8af2276f366fcb14ae5f522402ed5981a366d0604510b",
+      "voice": "male",
+      "bytes": 12140
+    },
+    "dialogue-40-2.mp3": {
+      "hash": "eff9fe51f927611f6d9c503f9a2ab4fc2f940bbe9297ab29b0074f24a4ace359",
+      "voice": "female",
+      "bytes": 15596
+    },
+    "dialogue-40-3.mp3": {
+      "hash": "7f215e8326b4c7f0d1fd1c7f2668b24c1b72951bb4c07de5b99bee67fe6f1490",
+      "voice": "male",
+      "bytes": 13868
+    },
+    "dialogue-40-4.mp3": {
+      "hash": "7430f657a0edf76a41f2305caa202f925d16412e59a8dd4ebdf74db0ca94dc06",
+      "voice": "female",
+      "bytes": 15596
+    },
+    "dialogue-41-1.mp3": {
+      "hash": "ac80bef0452299fc6902e1d823eb1476b10541544b5e84538dde2da75c89ef7d",
+      "voice": "male",
+      "bytes": 10796
+    },
+    "dialogue-41-2.mp3": {
+      "hash": "ec3345fa39adf0afe7b49a0fd9f8385ecc3b5c42ad5ab339a00ea49cec2184c3",
+      "voice": "female",
+      "bytes": 6572
+    },
+    "dialogue-41-3.mp3": {
+      "hash": "1de95a62f82b463092bbda4b77e0172dc913ae23dfcdf86b04ff3fc5f358a91d",
+      "voice": "male",
+      "bytes": 9452
+    },
+    "dialogue-41-4.mp3": {
+      "hash": "5b1377c54cd6615c7bc3126dc06e855165191bee277c2359b492287f43ade1b6",
+      "voice": "female",
+      "bytes": 15980
+    },
+    "dialogue-42-1.mp3": {
+      "hash": "ac80bef0452299fc6902e1d823eb1476b10541544b5e84538dde2da75c89ef7d",
+      "voice": "male",
+      "bytes": 10796
+    },
+    "dialogue-42-2.mp3": {
+      "hash": "23e5639d59d956f1bfd656604406e4446617d8577e51a28e78d5228c0216a1d9",
+      "voice": "female",
+      "bytes": 6572
+    },
+    "dialogue-42-3.mp3": {
+      "hash": "1de95a62f82b463092bbda4b77e0172dc913ae23dfcdf86b04ff3fc5f358a91d",
+      "voice": "male",
+      "bytes": 9452
+    },
+    "dialogue-42-4.mp3": {
+      "hash": "d25de24c3f371ef942ebeba654422515a220e0279588233b5a20f7b1e9dde53b",
+      "voice": "female",
+      "bytes": 17132
+    },
+    "dialogue-43-1.mp3": {
+      "hash": "ac80bef0452299fc6902e1d823eb1476b10541544b5e84538dde2da75c89ef7d",
+      "voice": "male",
+      "bytes": 10796
+    },
+    "dialogue-43-2.mp3": {
+      "hash": "21c032b72324e537f7aff25275360d7f2d57d14372d4a8363c16bfc0b219d854",
+      "voice": "female",
+      "bytes": 13868
+    },
+    "dialogue-43-3.mp3": {
+      "hash": "1de95a62f82b463092bbda4b77e0172dc913ae23dfcdf86b04ff3fc5f358a91d",
+      "voice": "male",
+      "bytes": 9452
+    },
+    "dialogue-43-4.mp3": {
+      "hash": "b31f67f3fbeeb4bf0a290f1a890c744d66a8816770ccb884f04421fa87215870",
+      "voice": "female",
+      "bytes": 19820
+    },
+    "dialogue-44-1.mp3": {
+      "hash": "ac80bef0452299fc6902e1d823eb1476b10541544b5e84538dde2da75c89ef7d",
+      "voice": "male",
+      "bytes": 10796
+    },
+    "dialogue-44-2.mp3": {
+      "hash": "8c8ed3abc48af6971cd5a58fda139f8f064e00136d7e0aad0318dcf6e71ea9e3",
+      "voice": "female",
+      "bytes": 9260
+    },
+    "dialogue-44-3.mp3": {
+      "hash": "1de95a62f82b463092bbda4b77e0172dc913ae23dfcdf86b04ff3fc5f358a91d",
+      "voice": "male",
+      "bytes": 9452
+    },
+    "dialogue-44-4.mp3": {
+      "hash": "20cb663ee034f5fb54f6fb821b3a8ce127374ff483f6526ab53f85647530ac14",
+      "voice": "female",
+      "bytes": 15212
+    },
+    "dialogue-45-1.mp3": {
+      "hash": "ac80bef0452299fc6902e1d823eb1476b10541544b5e84538dde2da75c89ef7d",
+      "voice": "male",
+      "bytes": 10796
+    },
+    "dialogue-45-2.mp3": {
+      "hash": "722ae77be60c09bd1cfc772c1d4573e36399126ce6e1b3f5ab55084434d29e50",
+      "voice": "female",
+      "bytes": 13292
+    },
+    "dialogue-45-3.mp3": {
+      "hash": "1de95a62f82b463092bbda4b77e0172dc913ae23dfcdf86b04ff3fc5f358a91d",
+      "voice": "male",
+      "bytes": 9452
+    },
+    "dialogue-45-4.mp3": {
+      "hash": "3c7b978acdcdb203d4d229d0e6741c161ace35fc79a88f7a822dd396b68130ac",
+      "voice": "female",
+      "bytes": 19436
+    },
+    "dialogue-46-1.mp3": {
+      "hash": "ac80bef0452299fc6902e1d823eb1476b10541544b5e84538dde2da75c89ef7d",
+      "voice": "male",
+      "bytes": 10796
+    },
+    "dialogue-46-2.mp3": {
+      "hash": "7ded776a7b244c2ab6caea680c7e517f5458065976ccc375fefa416fd5221b76",
+      "voice": "female",
+      "bytes": 18860
+    },
+    "dialogue-46-3.mp3": {
+      "hash": "1de95a62f82b463092bbda4b77e0172dc913ae23dfcdf86b04ff3fc5f358a91d",
+      "voice": "male",
+      "bytes": 9452
+    },
+    "dialogue-46-4.mp3": {
+      "hash": "eff2586e8cf1be43b9591d08563ae868621d09a95267e6b603aee8d622dd864e",
+      "voice": "female",
+      "bytes": 12908
+    },
+    "dialogue-47-1.mp3": {
+      "hash": "ac80bef0452299fc6902e1d823eb1476b10541544b5e84538dde2da75c89ef7d",
+      "voice": "male",
+      "bytes": 10796
+    },
+    "dialogue-47-2.mp3": {
+      "hash": "58bb41a593166712254c4d9f823ca84aa1a10ef59af9ffeab41c00aa6a714d54",
+      "voice": "female",
+      "bytes": 15980
+    },
+    "dialogue-47-3.mp3": {
+      "hash": "1de95a62f82b463092bbda4b77e0172dc913ae23dfcdf86b04ff3fc5f358a91d",
+      "voice": "male",
+      "bytes": 9452
+    },
+    "dialogue-47-4.mp3": {
+      "hash": "fe3c871c6b3e0e18a6ea31dfa145710f7081c6d569810f79cc9ec01884f350e0",
+      "voice": "female",
+      "bytes": 10604
+    },
+    "dialogue-48-1.mp3": {
+      "hash": "ac80bef0452299fc6902e1d823eb1476b10541544b5e84538dde2da75c89ef7d",
+      "voice": "male",
+      "bytes": 10796
+    },
+    "dialogue-48-2.mp3": {
+      "hash": "b058b1346c69db450deeba815ca9d814319eb2e456539c35ea24d4c518979276",
+      "voice": "female",
+      "bytes": 10796
+    },
+    "dialogue-48-3.mp3": {
+      "hash": "1de95a62f82b463092bbda4b77e0172dc913ae23dfcdf86b04ff3fc5f358a91d",
+      "voice": "male",
+      "bytes": 9452
+    },
+    "dialogue-48-4.mp3": {
+      "hash": "f0463c5b2ea2c2009d8d4b6ef362a26f9cd658b13a9e810a74f4a0bd03f5c6ff",
+      "voice": "female",
+      "bytes": 20972
+    },
+    "dialogue-49-1.mp3": {
+      "hash": "ac80bef0452299fc6902e1d823eb1476b10541544b5e84538dde2da75c89ef7d",
+      "voice": "male",
+      "bytes": 10796
+    },
+    "dialogue-49-2.mp3": {
+      "hash": "facb2731c18eb56c0382654a5c2b99af8bea936d87ca535c1124a886bb44e484",
+      "voice": "female",
+      "bytes": 9836
+    },
+    "dialogue-49-3.mp3": {
+      "hash": "1de95a62f82b463092bbda4b77e0172dc913ae23dfcdf86b04ff3fc5f358a91d",
+      "voice": "male",
+      "bytes": 9452
+    },
+    "dialogue-49-4.mp3": {
+      "hash": "4874a7d65aecaede861c51b090ee4de2b1f42547704a00fd845b458164cb0d8c",
+      "voice": "female",
+      "bytes": 13292
+    },
+    "dialogue-50-1.mp3": {
+      "hash": "ac80bef0452299fc6902e1d823eb1476b10541544b5e84538dde2da75c89ef7d",
+      "voice": "male",
+      "bytes": 10796
+    },
+    "dialogue-50-2.mp3": {
+      "hash": "7c7996e8eff6265d22d08fa287c77be38b03dc163414e6feb201a1a4061c8e03",
+      "voice": "female",
+      "bytes": 16556
+    },
+    "dialogue-50-3.mp3": {
+      "hash": "1de95a62f82b463092bbda4b77e0172dc913ae23dfcdf86b04ff3fc5f358a91d",
+      "voice": "male",
+      "bytes": 9452
+    },
+    "dialogue-50-4.mp3": {
+      "hash": "68f032a2922f49c42af5693bac95a99818808c6caf7b023df57b945c48883fcb",
+      "voice": "female",
+      "bytes": 16172
+    },
+    "dialogue-51-1.mp3": {
+      "hash": "cfde0d00c4d27dfb5bf93092dd3694700c6a556eeb1125596826634e498539d5",
+      "voice": "male",
+      "bytes": 13100
+    },
+    "dialogue-51-2.mp3": {
+      "hash": "30d4a743367a35f5eb2dfc9313139422e3a1af0ea3892dea6eebf2c06c589f65",
+      "voice": "female",
+      "bytes": 12140
+    },
+    "dialogue-51-3.mp3": {
+      "hash": "e8f3b8d8ca2e2a9a72161039d07c4cf501c96fec4ad8e81c0aee218f6ea7be43",
+      "voice": "male",
+      "bytes": 10412
+    },
+    "dialogue-51-4.mp3": {
+      "hash": "489e93701bb93e694694f07be1b28de8754a107459bd94900c813d8b8f3b9ce9",
+      "voice": "female",
+      "bytes": 16556
+    },
+    "dialogue-52-1.mp3": {
+      "hash": "cfde0d00c4d27dfb5bf93092dd3694700c6a556eeb1125596826634e498539d5",
+      "voice": "male",
+      "bytes": 13100
+    },
+    "dialogue-52-2.mp3": {
+      "hash": "29e9a5a6e07666271e03378d0dd0e14180294bb33fcc3bfdeb63e48ab8522f3d",
+      "voice": "female",
+      "bytes": 17324
+    },
+    "dialogue-52-3.mp3": {
+      "hash": "e8f3b8d8ca2e2a9a72161039d07c4cf501c96fec4ad8e81c0aee218f6ea7be43",
+      "voice": "male",
+      "bytes": 10412
+    },
+    "dialogue-52-4.mp3": {
+      "hash": "64f48c236c25c03e7eb84fcfb583ebcfc811f7038e870a230d541f25c8530e20",
+      "voice": "female",
+      "bytes": 18860
+    },
+    "dialogue-53-1.mp3": {
+      "hash": "cfde0d00c4d27dfb5bf93092dd3694700c6a556eeb1125596826634e498539d5",
+      "voice": "male",
+      "bytes": 13100
+    },
+    "dialogue-53-2.mp3": {
+      "hash": "25de24b53e6ce4d26c23b4c0c1bb36cd499ceb02696ab6ab82b0888072a24987",
+      "voice": "female",
+      "bytes": 13100
+    },
+    "dialogue-53-3.mp3": {
+      "hash": "e8f3b8d8ca2e2a9a72161039d07c4cf501c96fec4ad8e81c0aee218f6ea7be43",
+      "voice": "male",
+      "bytes": 10412
+    },
+    "dialogue-53-4.mp3": {
+      "hash": "ad5d8f11ac7c8a2ba3960ad157f8b21bd27b9cb531bbac80a8cfd4d1afd0b12d",
+      "voice": "female",
+      "bytes": 16940
+    },
+    "dialogue-54-1.mp3": {
+      "hash": "cfde0d00c4d27dfb5bf93092dd3694700c6a556eeb1125596826634e498539d5",
+      "voice": "male",
+      "bytes": 13100
+    },
+    "dialogue-54-2.mp3": {
+      "hash": "e77daf807d3aec05a62050f4c4fccaf61751ef5ce1188b13237827c8e63cf7ac",
+      "voice": "female",
+      "bytes": 13100
+    },
+    "dialogue-54-3.mp3": {
+      "hash": "e8f3b8d8ca2e2a9a72161039d07c4cf501c96fec4ad8e81c0aee218f6ea7be43",
+      "voice": "male",
+      "bytes": 10412
+    },
+    "dialogue-54-4.mp3": {
+      "hash": "06c8d8bf2f8d9dc7ab965d34803b8771b6801b4483e83275739cd23f499cbe78",
+      "voice": "female",
+      "bytes": 11564
+    },
+    "dialogue-55-1.mp3": {
+      "hash": "cfde0d00c4d27dfb5bf93092dd3694700c6a556eeb1125596826634e498539d5",
+      "voice": "male",
+      "bytes": 13100
+    },
+    "dialogue-55-2.mp3": {
+      "hash": "03fab9f828a4b3c69d4de7f41a6725cb3f6b085d76057514948fcab66e1a741b",
+      "voice": "female",
+      "bytes": 15020
+    },
+    "dialogue-55-3.mp3": {
+      "hash": "e8f3b8d8ca2e2a9a72161039d07c4cf501c96fec4ad8e81c0aee218f6ea7be43",
+      "voice": "male",
+      "bytes": 10412
+    },
+    "dialogue-55-4.mp3": {
+      "hash": "d525c87dda41ae0ce026894032fb291c394c4c0ee1443accf6ccd066def01f63",
+      "voice": "female",
+      "bytes": 11372
+    },
+    "dialogue-56-1.mp3": {
+      "hash": "cfde0d00c4d27dfb5bf93092dd3694700c6a556eeb1125596826634e498539d5",
+      "voice": "male",
+      "bytes": 13100
+    },
+    "dialogue-56-2.mp3": {
+      "hash": "3e989741cc4f73dce5aa58bec829dd3349820a35aeeecb4bf954632d9daa3499",
+      "voice": "female",
+      "bytes": 17324
+    },
+    "dialogue-56-3.mp3": {
+      "hash": "e8f3b8d8ca2e2a9a72161039d07c4cf501c96fec4ad8e81c0aee218f6ea7be43",
+      "voice": "male",
+      "bytes": 10412
+    },
+    "dialogue-56-4.mp3": {
+      "hash": "8b47fc6d442a169fed80008b5931ade48b72c3448c08b84236484ddcd1f8deb7",
+      "voice": "female",
+      "bytes": 10988
+    },
+    "dialogue-57-1.mp3": {
+      "hash": "cfde0d00c4d27dfb5bf93092dd3694700c6a556eeb1125596826634e498539d5",
+      "voice": "male",
+      "bytes": 13100
+    },
+    "dialogue-57-2.mp3": {
+      "hash": "699ee8f5e091881845e0bb0e8f646115ee794c1d3003c76eab9fa6697649264a",
+      "voice": "female",
+      "bytes": 14636
+    },
+    "dialogue-57-3.mp3": {
+      "hash": "e8f3b8d8ca2e2a9a72161039d07c4cf501c96fec4ad8e81c0aee218f6ea7be43",
+      "voice": "male",
+      "bytes": 10412
+    },
+    "dialogue-57-4.mp3": {
+      "hash": "4d416259e6d1ee259cb65569039c186f9a4bdef9ba35997ac6d894d63b647744",
+      "voice": "female",
+      "bytes": 11756
+    },
+    "dialogue-58-1.mp3": {
+      "hash": "cfde0d00c4d27dfb5bf93092dd3694700c6a556eeb1125596826634e498539d5",
+      "voice": "male",
+      "bytes": 13100
+    },
+    "dialogue-58-2.mp3": {
+      "hash": "e1cdb4207e316ff1d56accbb6f363555af8fe36cfa6002bb33da4ef253f25cfa",
+      "voice": "female",
+      "bytes": 13484
+    },
+    "dialogue-58-3.mp3": {
+      "hash": "e8f3b8d8ca2e2a9a72161039d07c4cf501c96fec4ad8e81c0aee218f6ea7be43",
+      "voice": "male",
+      "bytes": 10412
+    },
+    "dialogue-58-4.mp3": {
+      "hash": "f84f67bb0c0d539f274935d6a3f60c381913332ca2576c71a8076627fd485963",
+      "voice": "female",
+      "bytes": 13484
+    },
+    "dialogue-59-1.mp3": {
+      "hash": "cfde0d00c4d27dfb5bf93092dd3694700c6a556eeb1125596826634e498539d5",
+      "voice": "male",
+      "bytes": 13100
+    },
+    "dialogue-59-2.mp3": {
+      "hash": "5b8667eae688bec83c9e238dd5fe8fe1ab68abf6d8ed16254e7f0ed46f162db2",
+      "voice": "female",
+      "bytes": 15212
+    },
+    "dialogue-59-3.mp3": {
+      "hash": "e8f3b8d8ca2e2a9a72161039d07c4cf501c96fec4ad8e81c0aee218f6ea7be43",
+      "voice": "male",
+      "bytes": 10412
+    },
+    "dialogue-59-4.mp3": {
+      "hash": "ba03e558311062295a037170111d7529e29d57b093b0d8a17e8df9e5259ae632",
+      "voice": "female",
+      "bytes": 11756
+    },
+    "dialogue-60-1.mp3": {
+      "hash": "cfde0d00c4d27dfb5bf93092dd3694700c6a556eeb1125596826634e498539d5",
+      "voice": "male",
+      "bytes": 13100
+    },
+    "dialogue-60-2.mp3": {
+      "hash": "578615095be053c016963b2f02cdf0775f338c61e65240fe025c42b3b77749ca",
+      "voice": "female",
+      "bytes": 9836
+    },
+    "dialogue-60-3.mp3": {
+      "hash": "e8f3b8d8ca2e2a9a72161039d07c4cf501c96fec4ad8e81c0aee218f6ea7be43",
+      "voice": "male",
+      "bytes": 10412
+    },
+    "dialogue-60-4.mp3": {
+      "hash": "8a5c5d6e33bf019177e2eafee71f190b5bfe36f24e57bf237dfe21e1527f726b",
+      "voice": "female",
+      "bytes": 14252
+    },
+    "dialogue-61-1.mp3": {
+      "hash": "0c9717f7d1a42e54abff9df81fd5c7524bc51328204109e65c60ce93e4f7deb8",
+      "voice": "male",
+      "bytes": 12524
+    },
+    "dialogue-61-2.mp3": {
+      "hash": "5f361882f513d6c0962328c30c59194892e25f3f27a9c73076790c851781d83d",
+      "voice": "female",
+      "bytes": 13100
+    },
+    "dialogue-61-3.mp3": {
+      "hash": "b303b646356f654334b129d6047409ab0c31042d4dcb8ee90ffe188195970d0c",
+      "voice": "male",
+      "bytes": 15596
+    },
+    "dialogue-61-4.mp3": {
+      "hash": "24b976c7530d9c918f7568ca7cb7b831613d675d4f050e50436cac413984abd0",
+      "voice": "female",
+      "bytes": 11948
+    },
+    "dialogue-62-1.mp3": {
+      "hash": "0c9717f7d1a42e54abff9df81fd5c7524bc51328204109e65c60ce93e4f7deb8",
+      "voice": "male",
+      "bytes": 12524
+    },
+    "dialogue-62-2.mp3": {
+      "hash": "4a9d47539d27b61e3a77e823c32409cb553150e6a9a7e244c5da43d4ea503eb7",
+      "voice": "female",
+      "bytes": 16748
+    },
+    "dialogue-62-3.mp3": {
+      "hash": "b303b646356f654334b129d6047409ab0c31042d4dcb8ee90ffe188195970d0c",
+      "voice": "male",
+      "bytes": 15596
+    },
+    "dialogue-62-4.mp3": {
+      "hash": "41836bf6aeaa7d4ad3a2bba81707f5d09ab8107ddf3e20e4b9734b70dd4a17b4",
+      "voice": "female",
+      "bytes": 17132
+    },
+    "dialogue-63-1.mp3": {
+      "hash": "0c9717f7d1a42e54abff9df81fd5c7524bc51328204109e65c60ce93e4f7deb8",
+      "voice": "male",
+      "bytes": 12524
+    },
+    "dialogue-63-2.mp3": {
+      "hash": "536a757554e0754a30a0452ddab0af353fae656e678d61a1b3e9bab1c0089e1e",
+      "voice": "female",
+      "bytes": 16172
+    },
+    "dialogue-63-3.mp3": {
+      "hash": "b303b646356f654334b129d6047409ab0c31042d4dcb8ee90ffe188195970d0c",
+      "voice": "male",
+      "bytes": 15596
+    },
+    "dialogue-63-4.mp3": {
+      "hash": "2e81177b1bf8ca6fd2d803fc9c4b7a2431d9e08432a326c55b6ba531a5f9261c",
+      "voice": "female",
+      "bytes": 15596
+    },
+    "dialogue-64-1.mp3": {
+      "hash": "0c9717f7d1a42e54abff9df81fd5c7524bc51328204109e65c60ce93e4f7deb8",
+      "voice": "male",
+      "bytes": 12524
+    },
+    "dialogue-64-2.mp3": {
+      "hash": "89d4847c2951040cd85fdcad60120672f23abb72b62974069a3a2da4afc83aab",
+      "voice": "female",
+      "bytes": 27308
+    },
+    "dialogue-64-3.mp3": {
+      "hash": "b303b646356f654334b129d6047409ab0c31042d4dcb8ee90ffe188195970d0c",
+      "voice": "male",
+      "bytes": 15596
+    },
+    "dialogue-64-4.mp3": {
+      "hash": "26e39fe9f487d7daa62dca1b409c4d72e89af86b0186a7dce3a8372bea06bd96",
+      "voice": "female",
+      "bytes": 21740
+    },
+    "dialogue-65-1.mp3": {
+      "hash": "0c9717f7d1a42e54abff9df81fd5c7524bc51328204109e65c60ce93e4f7deb8",
+      "voice": "male",
+      "bytes": 12524
+    },
+    "dialogue-65-2.mp3": {
+      "hash": "22dce0bb31992c0763028de33d03710889df591faaa29dbfb44cd8e96eb69937",
+      "voice": "female",
+      "bytes": 17324
+    },
+    "dialogue-65-3.mp3": {
+      "hash": "b303b646356f654334b129d6047409ab0c31042d4dcb8ee90ffe188195970d0c",
+      "voice": "male",
+      "bytes": 15596
+    },
+    "dialogue-65-4.mp3": {
+      "hash": "571f1db1ca0f415bf9fe150932e0df7aef9a40ca6f329a8a4ebc5f83b1d9d99b",
+      "voice": "female",
+      "bytes": 18860
+    },
+    "dialogue-66-1.mp3": {
+      "hash": "0c9717f7d1a42e54abff9df81fd5c7524bc51328204109e65c60ce93e4f7deb8",
+      "voice": "male",
+      "bytes": 12524
+    },
+    "dialogue-66-2.mp3": {
+      "hash": "07c7a4afc17c901cd62f1365e725712e8084747e57cebd4f97615fa496e3bf64",
+      "voice": "female",
+      "bytes": 14252
+    },
+    "dialogue-66-3.mp3": {
+      "hash": "b303b646356f654334b129d6047409ab0c31042d4dcb8ee90ffe188195970d0c",
+      "voice": "male",
+      "bytes": 15596
+    },
+    "dialogue-66-4.mp3": {
+      "hash": "224e7902c0cb51598437ca8339ecf3d298e8e876889591a38686137664c01c77",
+      "voice": "female",
+      "bytes": 14252
+    },
+    "dialogue-67-1.mp3": {
+      "hash": "0c9717f7d1a42e54abff9df81fd5c7524bc51328204109e65c60ce93e4f7deb8",
+      "voice": "male",
+      "bytes": 12524
+    },
+    "dialogue-67-2.mp3": {
+      "hash": "e23d3f34cdac1f09df176e6e9c310f06b3f7ea6be73a74eab5b92d25a88515eb",
+      "voice": "female",
+      "bytes": 13100
+    },
+    "dialogue-67-3.mp3": {
+      "hash": "b303b646356f654334b129d6047409ab0c31042d4dcb8ee90ffe188195970d0c",
+      "voice": "male",
+      "bytes": 15596
+    },
+    "dialogue-67-4.mp3": {
+      "hash": "261c57daba4788206a135cde23a30ba8b25273afec1e144b78aac5372bb47622",
+      "voice": "female",
+      "bytes": 19244
+    },
+    "dialogue-68-1.mp3": {
+      "hash": "0c9717f7d1a42e54abff9df81fd5c7524bc51328204109e65c60ce93e4f7deb8",
+      "voice": "male",
+      "bytes": 12524
+    },
+    "dialogue-68-2.mp3": {
+      "hash": "280671b60a282757f0b5dfe4034fd8c28a93817732ab7e5c971f2dae2c557be7",
+      "voice": "female",
+      "bytes": 14060
+    },
+    "dialogue-68-3.mp3": {
+      "hash": "b303b646356f654334b129d6047409ab0c31042d4dcb8ee90ffe188195970d0c",
+      "voice": "male",
+      "bytes": 15596
+    },
+    "dialogue-68-4.mp3": {
+      "hash": "2a5005c632791a3ad877b50c93341281bd2d4e0120d93d1688f2acee5b84c18e",
+      "voice": "female",
+      "bytes": 16556
+    },
+    "dialogue-69-1.mp3": {
+      "hash": "0c9717f7d1a42e54abff9df81fd5c7524bc51328204109e65c60ce93e4f7deb8",
+      "voice": "male",
+      "bytes": 12524
+    },
+    "dialogue-69-2.mp3": {
+      "hash": "1e12fc61cad85706d52e0db417242adff1b9d8fadab3a4e69fbc78ca45d83b5f",
+      "voice": "female",
+      "bytes": 15020
+    },
+    "dialogue-69-3.mp3": {
+      "hash": "b303b646356f654334b129d6047409ab0c31042d4dcb8ee90ffe188195970d0c",
+      "voice": "male",
+      "bytes": 15596
+    },
+    "dialogue-69-4.mp3": {
+      "hash": "f7a194572640448dc4bc2d0fa07751c35da1aab723e8af5e47fbdf1262d9f044",
+      "voice": "female",
+      "bytes": 17324
+    },
+    "dialogue-70-1.mp3": {
+      "hash": "0c9717f7d1a42e54abff9df81fd5c7524bc51328204109e65c60ce93e4f7deb8",
+      "voice": "male",
+      "bytes": 12524
+    },
+    "dialogue-70-2.mp3": {
+      "hash": "99dabe7b156d5b328df710c36e7b8948a672bb5209879c320f1f2213259d9e60",
+      "voice": "female",
+      "bytes": 13676
+    },
+    "dialogue-70-3.mp3": {
+      "hash": "b303b646356f654334b129d6047409ab0c31042d4dcb8ee90ffe188195970d0c",
+      "voice": "male",
+      "bytes": 15596
+    },
+    "dialogue-70-4.mp3": {
+      "hash": "24eac9019b8bc9ebd3d626497086ec886bf87268b70ed544cf5beea76fc64c4b",
+      "voice": "female",
+      "bytes": 12908
+    },
+    "dialogue-71-1.mp3": {
+      "hash": "d6e0bcd96618183d8082b12c01036894d3eff8969956b73cc89bd8a3038d2856",
+      "voice": "male",
+      "bytes": 15980
+    },
+    "dialogue-71-2.mp3": {
+      "hash": "6586b27cba5b3a1d912742a8affed06cc98d9bc765392bdfb9ef95241646ab7f",
+      "voice": "female",
+      "bytes": 15788
+    },
+    "dialogue-71-3.mp3": {
+      "hash": "22d357f44da2faba957ea2aaefb0f019745312c893415342b4b5e275d099fa19",
+      "voice": "male",
+      "bytes": 15596
+    },
+    "dialogue-71-4.mp3": {
+      "hash": "87b215ea208299fcdd5d67fb083d40ccca0b4dabca6343289b58880853b87f01",
+      "voice": "female",
+      "bytes": 13676
+    },
+    "dialogue-72-1.mp3": {
+      "hash": "d6e0bcd96618183d8082b12c01036894d3eff8969956b73cc89bd8a3038d2856",
+      "voice": "male",
+      "bytes": 15980
+    },
+    "dialogue-72-2.mp3": {
+      "hash": "10aff4a5d06870db7c2f7a5ebbdd1980b221b9c6d7b4e4873f56db7cfa3e10a2",
+      "voice": "female",
+      "bytes": 12140
+    },
+    "dialogue-72-3.mp3": {
+      "hash": "22d357f44da2faba957ea2aaefb0f019745312c893415342b4b5e275d099fa19",
+      "voice": "male",
+      "bytes": 15596
+    },
+    "dialogue-72-4.mp3": {
+      "hash": "33961da1dc5e1d13c15f6d25c983e55b37ab47ff0b872699c68246cf5bff2c82",
+      "voice": "female",
+      "bytes": 13292
+    },
+    "dialogue-73-1.mp3": {
+      "hash": "d6e0bcd96618183d8082b12c01036894d3eff8969956b73cc89bd8a3038d2856",
+      "voice": "male",
+      "bytes": 15980
+    },
+    "dialogue-73-2.mp3": {
+      "hash": "20abc8f9f5879cca2424b5ebbea2e8b80609845d1d8259e577556b9902adf115",
+      "voice": "female",
+      "bytes": 14444
+    },
+    "dialogue-73-3.mp3": {
+      "hash": "22d357f44da2faba957ea2aaefb0f019745312c893415342b4b5e275d099fa19",
+      "voice": "male",
+      "bytes": 15596
+    },
+    "dialogue-73-4.mp3": {
+      "hash": "d916cc8cff960b83bb4c0305638631c5301e82dee01f7d77715e5c6e663d78aa",
+      "voice": "female",
+      "bytes": 14252
+    },
+    "dialogue-74-1.mp3": {
+      "hash": "d6e0bcd96618183d8082b12c01036894d3eff8969956b73cc89bd8a3038d2856",
+      "voice": "male",
+      "bytes": 15980
+    },
+    "dialogue-74-2.mp3": {
+      "hash": "66b58dcd6baf1018b67a5c4646f99d15c59588d49ac91f52c4e82aeb0027f6be",
+      "voice": "female",
+      "bytes": 14060
+    },
+    "dialogue-74-3.mp3": {
+      "hash": "22d357f44da2faba957ea2aaefb0f019745312c893415342b4b5e275d099fa19",
+      "voice": "male",
+      "bytes": 15596
+    },
+    "dialogue-74-4.mp3": {
+      "hash": "81b089a3947ec19846f6bda7cb999c02ddc67771047141981efbbdf4d60071ed",
+      "voice": "female",
+      "bytes": 15596
+    },
+    "dialogue-75-1.mp3": {
+      "hash": "d6e0bcd96618183d8082b12c01036894d3eff8969956b73cc89bd8a3038d2856",
+      "voice": "male",
+      "bytes": 15980
+    },
+    "dialogue-75-2.mp3": {
+      "hash": "8f5105ca189bfd681893a195bb3e8d39c87447167878631ec9ec64128e99cca9",
+      "voice": "female",
+      "bytes": 16364
+    },
+    "dialogue-75-3.mp3": {
+      "hash": "22d357f44da2faba957ea2aaefb0f019745312c893415342b4b5e275d099fa19",
+      "voice": "male",
+      "bytes": 15596
+    },
+    "dialogue-75-4.mp3": {
+      "hash": "c1db7b9c701e0bda4f1767927ca9e9f479e97102f5ccb3279f8f9ed470700aea",
+      "voice": "female",
+      "bytes": 17132
+    },
+    "dialogue-76-1.mp3": {
+      "hash": "d6e0bcd96618183d8082b12c01036894d3eff8969956b73cc89bd8a3038d2856",
+      "voice": "male",
+      "bytes": 15980
+    },
+    "dialogue-76-2.mp3": {
+      "hash": "027059495a5541090e60f976ed5a867dd145850b98fab920615b9bb9b77b02ab",
+      "voice": "female",
+      "bytes": 21740
+    },
+    "dialogue-76-3.mp3": {
+      "hash": "22d357f44da2faba957ea2aaefb0f019745312c893415342b4b5e275d099fa19",
+      "voice": "male",
+      "bytes": 15596
+    },
+    "dialogue-76-4.mp3": {
+      "hash": "6b90745a8ad512f450702693b6dc5995c1d6472bbb18a5c1522cbfbbc78a74bd",
+      "voice": "female",
+      "bytes": 15596
+    },
+    "dialogue-77-1.mp3": {
+      "hash": "d6e0bcd96618183d8082b12c01036894d3eff8969956b73cc89bd8a3038d2856",
+      "voice": "male",
+      "bytes": 15980
+    },
+    "dialogue-77-2.mp3": {
+      "hash": "0e6e9790a57f3d9da83a1b539c08dc0e19bd66ac11330378777813a7656775b6",
+      "voice": "female",
+      "bytes": 17132
+    },
+    "dialogue-77-3.mp3": {
+      "hash": "22d357f44da2faba957ea2aaefb0f019745312c893415342b4b5e275d099fa19",
+      "voice": "male",
+      "bytes": 15596
+    },
+    "dialogue-77-4.mp3": {
+      "hash": "13df9efb0a7f7f49cbd5ee4379a17a97c3a2cc292c5f5c13854f6096be12937b",
+      "voice": "female",
+      "bytes": 16940
+    },
+    "dialogue-78-1.mp3": {
+      "hash": "d6e0bcd96618183d8082b12c01036894d3eff8969956b73cc89bd8a3038d2856",
+      "voice": "male",
+      "bytes": 15980
+    },
+    "dialogue-78-2.mp3": {
+      "hash": "4a66728b17d1731bd8b859a6157ef3e5ef35fd0ccf13080bc63d1a1a7d479678",
+      "voice": "female",
+      "bytes": 20012
+    },
+    "dialogue-78-3.mp3": {
+      "hash": "22d357f44da2faba957ea2aaefb0f019745312c893415342b4b5e275d099fa19",
+      "voice": "male",
+      "bytes": 15596
+    },
+    "dialogue-78-4.mp3": {
+      "hash": "808e12d05aa98512fe6e782c06f8956db1b3e3dbbdc31275dca4601a588f6dfa",
+      "voice": "female",
+      "bytes": 16364
+    },
+    "dialogue-79-1.mp3": {
+      "hash": "d6e0bcd96618183d8082b12c01036894d3eff8969956b73cc89bd8a3038d2856",
+      "voice": "male",
+      "bytes": 15980
+    },
+    "dialogue-79-2.mp3": {
+      "hash": "5611c04e5c4b47484b240e8e69f2170351b442851028e169b803bb0f9849684e",
+      "voice": "female",
+      "bytes": 17516
+    },
+    "dialogue-79-3.mp3": {
+      "hash": "22d357f44da2faba957ea2aaefb0f019745312c893415342b4b5e275d099fa19",
+      "voice": "male",
+      "bytes": 15596
+    },
+    "dialogue-79-4.mp3": {
+      "hash": "ac809e3633ec39da79d27b3b9fcba231c76e7d4e3b8235408c4639cc7d4c760a",
+      "voice": "female",
+      "bytes": 15980
+    },
+    "dialogue-80-1.mp3": {
+      "hash": "d6e0bcd96618183d8082b12c01036894d3eff8969956b73cc89bd8a3038d2856",
+      "voice": "male",
+      "bytes": 15980
+    },
+    "dialogue-80-2.mp3": {
+      "hash": "ece4a85fcf4f8b2747bcc96710acd5141d240d3d396426adb0b876ec19008f28",
+      "voice": "female",
+      "bytes": 24236
+    },
+    "dialogue-80-3.mp3": {
+      "hash": "22d357f44da2faba957ea2aaefb0f019745312c893415342b4b5e275d099fa19",
+      "voice": "male",
+      "bytes": 15596
+    },
+    "dialogue-80-4.mp3": {
+      "hash": "b0bf8216768bb3f47c35d895a35ede8294b0f7603fa2c8e5f339e5f46855f1bc",
+      "voice": "female",
+      "bytes": 15212
+    },
+    "dialogue-81-1.mp3": {
+      "hash": "b75cd87a659f2fec90477b7ae6c4fa69534af3774f65dbba566c73071adc5497",
+      "voice": "male",
+      "bytes": 16172
+    },
+    "dialogue-81-2.mp3": {
+      "hash": "8a9e62d7beb0897e697beeda3e8193d6f850686dc8cc9049f74a7b53d4fe44cb",
+      "voice": "female",
+      "bytes": 18284
+    },
+    "dialogue-81-3.mp3": {
+      "hash": "41b9ae342c7db85c0b5f2fc371148e2e93aa9e62dae19929fba61d79e80846d5",
+      "voice": "male",
+      "bytes": 11948
+    },
+    "dialogue-81-4.mp3": {
+      "hash": "762871380a1015d4a6619f00275bcc33678d746842ebab6e730cd8f5e098ade7",
+      "voice": "female",
+      "bytes": 11180
+    },
+    "dialogue-82-1.mp3": {
+      "hash": "b75cd87a659f2fec90477b7ae6c4fa69534af3774f65dbba566c73071adc5497",
+      "voice": "male",
+      "bytes": 16172
+    },
+    "dialogue-82-2.mp3": {
+      "hash": "df80a03d9118460fdc01445509b8feceac1b488b0d843f94199017eb9d1a7ed3",
+      "voice": "female",
+      "bytes": 24236
+    },
+    "dialogue-82-3.mp3": {
+      "hash": "41b9ae342c7db85c0b5f2fc371148e2e93aa9e62dae19929fba61d79e80846d5",
+      "voice": "male",
+      "bytes": 11948
+    },
+    "dialogue-82-4.mp3": {
+      "hash": "feb6195f8c05bcc4354d0abc5692d7858abf09b07516d166d17c3194aced2478",
+      "voice": "female",
+      "bytes": 9644
+    },
+    "dialogue-83-1.mp3": {
+      "hash": "b75cd87a659f2fec90477b7ae6c4fa69534af3774f65dbba566c73071adc5497",
+      "voice": "male",
+      "bytes": 16172
+    },
+    "dialogue-83-2.mp3": {
+      "hash": "59c2e241be6728fd85f908572a66856645fd5ac9aa0b03c473f1a0ddfbec1483",
+      "voice": "female",
+      "bytes": 18092
+    },
+    "dialogue-83-3.mp3": {
+      "hash": "41b9ae342c7db85c0b5f2fc371148e2e93aa9e62dae19929fba61d79e80846d5",
+      "voice": "male",
+      "bytes": 11948
+    },
+    "dialogue-83-4.mp3": {
+      "hash": "e3761a476d0d5bd229fa5163cc6865b58b04b33204c88c61866d063bc3960355",
+      "voice": "female",
+      "bytes": 16364
+    },
+    "dialogue-84-1.mp3": {
+      "hash": "b75cd87a659f2fec90477b7ae6c4fa69534af3774f65dbba566c73071adc5497",
+      "voice": "male",
+      "bytes": 16172
+    },
+    "dialogue-84-2.mp3": {
+      "hash": "a21b8f9e3f8d5b0de40a59efac5dc6dec7d9f0843c455fc9628d0f0bd9feb814",
+      "voice": "female",
+      "bytes": 16556
+    },
+    "dialogue-84-3.mp3": {
+      "hash": "41b9ae342c7db85c0b5f2fc371148e2e93aa9e62dae19929fba61d79e80846d5",
+      "voice": "male",
+      "bytes": 11948
+    },
+    "dialogue-84-4.mp3": {
+      "hash": "e4f66f758b84de70998a26d0d28b05ecba37feb06493d5df2f9f9da8b9231426",
+      "voice": "female",
+      "bytes": 15788
+    },
+    "dialogue-85-1.mp3": {
+      "hash": "b75cd87a659f2fec90477b7ae6c4fa69534af3774f65dbba566c73071adc5497",
+      "voice": "male",
+      "bytes": 16172
+    },
+    "dialogue-85-2.mp3": {
+      "hash": "96299af5d6ad710b9f073eab4eee1a263ba4f4f3f77381ebc739330dd7fbd91a",
+      "voice": "female",
+      "bytes": 18860
+    },
+    "dialogue-85-3.mp3": {
+      "hash": "41b9ae342c7db85c0b5f2fc371148e2e93aa9e62dae19929fba61d79e80846d5",
+      "voice": "male",
+      "bytes": 11948
+    },
+    "dialogue-85-4.mp3": {
+      "hash": "3b828a410807d159b9d0c9271772dbb5261517250692e64e3979fc83f88f5056",
+      "voice": "female",
+      "bytes": 15980
+    },
+    "dialogue-86-1.mp3": {
+      "hash": "b75cd87a659f2fec90477b7ae6c4fa69534af3774f65dbba566c73071adc5497",
+      "voice": "male",
+      "bytes": 16172
+    },
+    "dialogue-86-2.mp3": {
+      "hash": "4fface32a4378122f088035b61e4a99a96381f44a71bb599da09d1ccdc69551d",
+      "voice": "female",
+      "bytes": 17516
+    },
+    "dialogue-86-3.mp3": {
+      "hash": "41b9ae342c7db85c0b5f2fc371148e2e93aa9e62dae19929fba61d79e80846d5",
+      "voice": "male",
+      "bytes": 11948
+    },
+    "dialogue-86-4.mp3": {
+      "hash": "337c572ebec4641d51bc14cfa7f6c1913e33ae03a190f4d57e5ff0b7b7c929e7",
+      "voice": "female",
+      "bytes": 17324
+    },
+    "dialogue-87-1.mp3": {
+      "hash": "b75cd87a659f2fec90477b7ae6c4fa69534af3774f65dbba566c73071adc5497",
+      "voice": "male",
+      "bytes": 16172
+    },
+    "dialogue-87-2.mp3": {
+      "hash": "e05301d6e4c251a3ae8a2ab3acd6d48bdb606eb8a228afec25e6801130c2ddef",
+      "voice": "female",
+      "bytes": 22700
+    },
+    "dialogue-87-3.mp3": {
+      "hash": "41b9ae342c7db85c0b5f2fc371148e2e93aa9e62dae19929fba61d79e80846d5",
+      "voice": "male",
+      "bytes": 11948
+    },
+    "dialogue-87-4.mp3": {
+      "hash": "5b32e4b5928d562868a98ea955dd23fde81cde410f28a7cd60124bc6f332b9d8",
+      "voice": "female",
+      "bytes": 15020
+    },
+    "dialogue-88-1.mp3": {
+      "hash": "b75cd87a659f2fec90477b7ae6c4fa69534af3774f65dbba566c73071adc5497",
+      "voice": "male",
+      "bytes": 16172
+    },
+    "dialogue-88-2.mp3": {
+      "hash": "3f3317813a5306aae6b496ddbaec7098a1673fe6fb44a9005d1cfad737d9dcc9",
+      "voice": "female",
+      "bytes": 12716
+    },
+    "dialogue-88-3.mp3": {
+      "hash": "41b9ae342c7db85c0b5f2fc371148e2e93aa9e62dae19929fba61d79e80846d5",
+      "voice": "male",
+      "bytes": 11948
+    },
+    "dialogue-88-4.mp3": {
+      "hash": "11e68f66eb77d6422637f48bd82d48180702710705336c6f8f621cd8f9b1c185",
+      "voice": "female",
+      "bytes": 20012
+    },
+    "dialogue-89-1.mp3": {
+      "hash": "b75cd87a659f2fec90477b7ae6c4fa69534af3774f65dbba566c73071adc5497",
+      "voice": "male",
+      "bytes": 16172
+    },
+    "dialogue-89-2.mp3": {
+      "hash": "9c5c1c1ee721b1dfa10f31100db02a3fa3863bccf861e1af420fb744bbf3844f",
+      "voice": "female",
+      "bytes": 15980
+    },
+    "dialogue-89-3.mp3": {
+      "hash": "41b9ae342c7db85c0b5f2fc371148e2e93aa9e62dae19929fba61d79e80846d5",
+      "voice": "male",
+      "bytes": 11948
+    },
+    "dialogue-89-4.mp3": {
+      "hash": "766d9fd57d4b5678e49bb4fd5e5b4b575ce893e290ecdfb6c475ea4382af3b49",
+      "voice": "female",
+      "bytes": 20588
+    },
+    "dialogue-90-1.mp3": {
+      "hash": "b75cd87a659f2fec90477b7ae6c4fa69534af3774f65dbba566c73071adc5497",
+      "voice": "male",
+      "bytes": 16172
+    },
+    "dialogue-90-2.mp3": {
+      "hash": "ddf96eea27a8b504b9907fbcfc083a4ea42c57b7ed3ab559692f9f38889c96a3",
+      "voice": "female",
+      "bytes": 29420
+    },
+    "dialogue-90-3.mp3": {
+      "hash": "41b9ae342c7db85c0b5f2fc371148e2e93aa9e62dae19929fba61d79e80846d5",
+      "voice": "male",
+      "bytes": 11948
+    },
+    "dialogue-90-4.mp3": {
+      "hash": "e43926f6de0bb836ae976338ccbae726774267683455e970fae0adc3ce9baac2",
+      "voice": "female",
+      "bytes": 15596
+    },
+    "dialogue-91-1.mp3": {
+      "hash": "a923d5defcf4fc7f73912c813e2208974af9d4d5018d8701748232cb458386cd",
+      "voice": "male",
+      "bytes": 10988
+    },
+    "dialogue-91-2.mp3": {
+      "hash": "446d5a5e8f5b8150f621596ef6017204d2021ecec349761aa0c8893d794497e5",
+      "voice": "female",
+      "bytes": 24620
+    },
+    "dialogue-91-3.mp3": {
+      "hash": "976156181034e6fbfd5f8a3813fe7eb09e5cdb8b32fbf0ab5da455e747fde012",
+      "voice": "male",
+      "bytes": 14444
+    },
+    "dialogue-91-4.mp3": {
+      "hash": "be178d11ca0026d18f0f96c510802cbe2eabb729ae838bb599a9381072f24ed7",
+      "voice": "female",
+      "bytes": 15788
+    },
+    "dialogue-92-1.mp3": {
+      "hash": "a923d5defcf4fc7f73912c813e2208974af9d4d5018d8701748232cb458386cd",
+      "voice": "male",
+      "bytes": 10988
+    },
+    "dialogue-92-2.mp3": {
+      "hash": "2e8448a868fb8c6570343955fbbb39692d6dad3345a7d6faab991cfdf61793a6",
+      "voice": "female",
+      "bytes": 21932
+    },
+    "dialogue-92-3.mp3": {
+      "hash": "976156181034e6fbfd5f8a3813fe7eb09e5cdb8b32fbf0ab5da455e747fde012",
+      "voice": "male",
+      "bytes": 14444
+    },
+    "dialogue-92-4.mp3": {
+      "hash": "01612af5edbd0de6e6b5615941bdf3111d21626731ad076b7a32153d46dcbf5f",
+      "voice": "female",
+      "bytes": 22316
+    },
+    "dialogue-93-1.mp3": {
+      "hash": "a923d5defcf4fc7f73912c813e2208974af9d4d5018d8701748232cb458386cd",
+      "voice": "male",
+      "bytes": 10988
+    },
+    "dialogue-93-2.mp3": {
+      "hash": "ee112a53d7ad29e76fb8949bedbbf5bb059aeb318f81741bcbc739f7781757b5",
+      "voice": "female",
+      "bytes": 21740
+    },
+    "dialogue-93-3.mp3": {
+      "hash": "976156181034e6fbfd5f8a3813fe7eb09e5cdb8b32fbf0ab5da455e747fde012",
+      "voice": "male",
+      "bytes": 14444
+    },
+    "dialogue-93-4.mp3": {
+      "hash": "c3a612c8f158b63699e39993eb7a476d5c2f4d149014bd146fafa88ad856dc9a",
+      "voice": "female",
+      "bytes": 18284
+    },
+    "dialogue-94-1.mp3": {
+      "hash": "a923d5defcf4fc7f73912c813e2208974af9d4d5018d8701748232cb458386cd",
+      "voice": "male",
+      "bytes": 10988
+    },
+    "dialogue-94-2.mp3": {
+      "hash": "5c6e91343f2113bf1413f66a61df14a97b8bb7020083c51e1fe7925d05da5e69",
+      "voice": "female",
+      "bytes": 19052
+    },
+    "dialogue-94-3.mp3": {
+      "hash": "976156181034e6fbfd5f8a3813fe7eb09e5cdb8b32fbf0ab5da455e747fde012",
+      "voice": "male",
+      "bytes": 14444
+    },
+    "dialogue-94-4.mp3": {
+      "hash": "0b7bddd5a19e2fc2bf18c5d986b611a9b4d45ab21c4732a248a2ee6260f915db",
+      "voice": "female",
+      "bytes": 19628
+    },
+    "dialogue-95-1.mp3": {
+      "hash": "a923d5defcf4fc7f73912c813e2208974af9d4d5018d8701748232cb458386cd",
+      "voice": "male",
+      "bytes": 10988
+    },
+    "dialogue-95-2.mp3": {
+      "hash": "55e84ab3d7ab07b75eb1c0d80e12f0c1d6cbe18e7825833ddf23e29ea169bb28",
+      "voice": "female",
+      "bytes": 16172
+    },
+    "dialogue-95-3.mp3": {
+      "hash": "976156181034e6fbfd5f8a3813fe7eb09e5cdb8b32fbf0ab5da455e747fde012",
+      "voice": "male",
+      "bytes": 14444
+    },
+    "dialogue-95-4.mp3": {
+      "hash": "e9226e6e8ab0a8f78cb75bf0ff88ae49e1e60e21a7a8798a0567231e534a10cc",
+      "voice": "female",
+      "bytes": 26540
+    },
+    "dialogue-96-1.mp3": {
+      "hash": "a923d5defcf4fc7f73912c813e2208974af9d4d5018d8701748232cb458386cd",
+      "voice": "male",
+      "bytes": 10988
+    },
+    "dialogue-96-2.mp3": {
+      "hash": "82ea8f1cc396c79af101e263e54b96d312266e1fe6e6d8e9c85d872d71620f0d",
+      "voice": "female",
+      "bytes": 18476
+    },
+    "dialogue-96-3.mp3": {
+      "hash": "976156181034e6fbfd5f8a3813fe7eb09e5cdb8b32fbf0ab5da455e747fde012",
+      "voice": "male",
+      "bytes": 14444
+    },
+    "dialogue-96-4.mp3": {
+      "hash": "4ffc3b44f71fbdc97541f877b57be0f0e13091a3f47ee2ddb263b3d586b157f6",
+      "voice": "female",
+      "bytes": 21932
+    },
+    "dialogue-97-1.mp3": {
+      "hash": "a923d5defcf4fc7f73912c813e2208974af9d4d5018d8701748232cb458386cd",
+      "voice": "male",
+      "bytes": 10988
+    },
+    "dialogue-97-2.mp3": {
+      "hash": "c339b80f87296a627e2f127a9d4300e57e8c1a700d4d74c6fe177c80599bbb89",
+      "voice": "female",
+      "bytes": 22316
+    },
+    "dialogue-97-3.mp3": {
+      "hash": "976156181034e6fbfd5f8a3813fe7eb09e5cdb8b32fbf0ab5da455e747fde012",
+      "voice": "male",
+      "bytes": 14444
+    },
+    "dialogue-97-4.mp3": {
+      "hash": "cc5da822c32ab5ad5d7f8cdd021d9f54a32cd0efbb4015f59cab2a465b7a3f49",
+      "voice": "female",
+      "bytes": 16748
+    },
+    "dialogue-98-1.mp3": {
+      "hash": "a923d5defcf4fc7f73912c813e2208974af9d4d5018d8701748232cb458386cd",
+      "voice": "male",
+      "bytes": 10988
+    },
+    "dialogue-98-2.mp3": {
+      "hash": "088702ecb71a33fec28eafb29ec35d6151fc90aa6fe2c93c312c11b32b1dcc63",
+      "voice": "female",
+      "bytes": 19820
+    },
+    "dialogue-98-3.mp3": {
+      "hash": "976156181034e6fbfd5f8a3813fe7eb09e5cdb8b32fbf0ab5da455e747fde012",
+      "voice": "male",
+      "bytes": 14444
+    },
+    "dialogue-98-4.mp3": {
+      "hash": "3c1c325b130ef5d63ba1d61760865be89c35d9f071a483ec146cdea1e2abeeef",
+      "voice": "female",
+      "bytes": 23852
+    },
+    "dialogue-99-1.mp3": {
+      "hash": "a923d5defcf4fc7f73912c813e2208974af9d4d5018d8701748232cb458386cd",
+      "voice": "male",
+      "bytes": 10988
+    },
+    "dialogue-99-2.mp3": {
+      "hash": "09524555ac5c51412ca2edcc570119dcf4b92fd605d85e0c382f8704557fe211",
+      "voice": "female",
+      "bytes": 17324
+    },
+    "dialogue-99-3.mp3": {
+      "hash": "976156181034e6fbfd5f8a3813fe7eb09e5cdb8b32fbf0ab5da455e747fde012",
+      "voice": "male",
+      "bytes": 14444
+    },
+    "dialogue-99-4.mp3": {
+      "hash": "428683876f003d07beccacdfc53b2c5423fd3caa02517b3853d628061f44c2ba",
+      "voice": "female",
+      "bytes": 22892
+    },
+    "gu-01-good-morning-example.mp3": {
+      "hash": "8daae64234df1d8486a6db7a3a2b11f18a7bc3bb93833007e736684be1cca81d",
+      "voice": "female",
+      "bytes": 10604
+    },
+    "gu-01-good-morning-word.mp3": {
+      "hash": "c4f1b936b66c04249b69242fac88a08396c6987fa1897176c08e223887ff8309",
+      "voice": "female",
+      "bytes": 6956
+    },
+    "gu-01-goodbye-example.mp3": {
+      "hash": "46dcc1b4b8b871bf806b1a516cea256801424d48bbb3f063311ae115b1ff79bc",
+      "voice": "female",
+      "bytes": 11372
+    },
+    "gu-01-goodbye-word.mp3": {
+      "hash": "075f4a6a3f6d753a88fc995c6036ad89ed10d024b1a7279cfae589153eabaedb",
+      "voice": "female",
+      "bytes": 14636
+    },
+    "gu-01-how-are-you-example.mp3": {
+      "hash": "c51785b462cc96dc74588c3ea9f045a8edb9392830b2c05a91a77686ab3b1019",
+      "voice": "female",
+      "bytes": 13484
+    },
+    "gu-01-how-are-you-word.mp3": {
+      "hash": "5aa00a677a94b10e5d5b7b4f80edb7652da47cb117c2bc4d6b059489e73331b8",
+      "voice": "female",
+      "bytes": 7340
+    },
+    "gu-01-i-am-fine-example.mp3": {
+      "hash": "50819a8dd305ec8201f5c987f40c4f8579fa347f9af5abd7b2add9a3b9fc09e2",
+      "voice": "female",
+      "bytes": 15020
+    },
+    "gu-01-i-am-fine-word.mp3": {
+      "hash": "68ee8a55245125407b808ef882a0a57df664f4effd9bd931ed369f366946ebdf",
+      "voice": "female",
+      "bytes": 19628
+    },
+    "gu-01-namaste-example.mp3": {
+      "hash": "c51785b462cc96dc74588c3ea9f045a8edb9392830b2c05a91a77686ab3b1019",
+      "voice": "female",
+      "bytes": 13484
+    },
+    "gu-01-namaste-word.mp3": {
+      "hash": "373f33ca4188f3048807358098fc0cbc900a3803b718b4632c8a79a79769393f",
+      "voice": "female",
+      "bytes": 7148
+    },
+    "gu-02-i-am-example.mp3": {
+      "hash": "3c4274f82cde5f56f7cd1df52169ac8171da5d00f0a111d624f39b25cab4538d",
+      "voice": "female",
+      "bytes": 7340
+    },
+    "gu-02-i-am-word.mp3": {
+      "hash": "32b2d8e4a5b694e8cc25f59502a6ea8510660c664a9c5b1a822dac5c6d3ad08c",
+      "voice": "female",
+      "bytes": 16556
+    },
+    "gu-02-my-name-is-example.mp3": {
+      "hash": "3968b6e3256d62ce9775d0d41aedf865aae3cfe0e527bce86842e98e8891bbcb",
+      "voice": "female",
+      "bytes": 11180
+    },
+    "gu-02-my-name-is-word.mp3": {
+      "hash": "95e234e8db00cc5397fe3c299631f431da4af7650e55afc13b639323f7227c0e",
+      "voice": "female",
+      "bytes": 20012
+    },
+    "gu-02-nice-to-meet-example.mp3": {
+      "hash": "d45f63ea7877d4deb9ad60913127f889af8ddccadd51b92e8d64fd4231e0ee6d",
+      "voice": "female",
+      "bytes": 14444
+    },
+    "gu-02-nice-to-meet-word.mp3": {
+      "hash": "749d9bdb5f2a809ca17d4e2578628ae8a2bc45f1c2b82aca03c5ffc68dda449e",
+      "voice": "female",
+      "bytes": 20972
+    },
+    "gu-02-where-from-example.mp3": {
+      "hash": "e90aefe01c09ccd5000647157e4574cb25356d2a05de17d0e75c826a9521eb86",
+      "voice": "female",
+      "bytes": 8684
+    },
+    "gu-02-where-from-word.mp3": {
+      "hash": "e90aefe01c09ccd5000647157e4574cb25356d2a05de17d0e75c826a9521eb86",
+      "voice": "female",
+      "bytes": 8684
+    },
+    "gu-02-your-name-example.mp3": {
+      "hash": "99d2724fe42b829edb1a353b91d4d2c94dce8dec9cbc6f0e2c1f8e487990ee2c",
+      "voice": "female",
+      "bytes": 12716
+    },
+    "gu-02-your-name-word.mp3": {
+      "hash": "99d2724fe42b829edb1a353b91d4d2c94dce8dec9cbc6f0e2c1f8e487990ee2c",
+      "voice": "female",
+      "bytes": 12716
+    },
+    "gu-03-brother-example.mp3": {
+      "hash": "b80e4b927ffca3a5eaf4fdd9ba237341e29ec37adb8ffda5cd94a7f6075e4782",
+      "voice": "female",
+      "bytes": 11948
+    },
+    "gu-03-brother-word.mp3": {
+      "hash": "d29073513387e6b1f65bfaea027372fe15d84de988d7100b8b3c171cfdc00378",
+      "voice": "female",
+      "bytes": 10220
+    },
+    "gu-03-family-example.mp3": {
+      "hash": "8ec0c62c621efce01b92109296f42a0044ba04cfd87b347c3c43b9d9e4cca116",
+      "voice": "female",
+      "bytes": 15596
+    },
+    "gu-03-family-word.mp3": {
+      "hash": "52a2b3bdabf14a9f3fedc5aa55983bb9c1cdc71f09bbd1acb17884734895a38f",
+      "voice": "female",
+      "bytes": 5420
+    },
+    "gu-03-father-example.mp3": {
+      "hash": "b2304067d1dc2bf24cadb425bff86e2140450ae8f08ff4d541491d9d1dbd7340",
+      "voice": "female",
+      "bytes": 13100
+    },
+    "gu-03-father-word.mp3": {
+      "hash": "40609be7cdca159c43da46f54158267f7942cf928f8d7858abb64af98cfd7c17",
+      "voice": "female",
+      "bytes": 4652
+    },
+    "gu-03-mother-example.mp3": {
+      "hash": "826147d08b2be571b54a645fc97e0648488000c3a9d8c4720fb78928f6eb6eab",
+      "voice": "female",
+      "bytes": 12908
+    },
+    "gu-03-mother-word.mp3": {
+      "hash": "6b043ce1a09e35ccea51c56e2d203aa623e5dd231f96883e05a44832e2ef4bd1",
+      "voice": "female",
+      "bytes": 3308
+    },
+    "gu-03-sister-example.mp3": {
+      "hash": "c93073c9438f323c8fcd1a3a0c5f724449fce9717c9e120830bc036a4ae01282",
+      "voice": "female",
+      "bytes": 14636
+    },
+    "gu-03-sister-word.mp3": {
+      "hash": "471ba16fed10c1b9dc5b711c033956b6e07190f4aa6c87bee7c3459e87e10004",
+      "voice": "female",
+      "bytes": 5036
+    },
+    "gu-04-children-example.mp3": {
+      "hash": "e1e52505f94bbc6834f4d443aa68ecbb4128a6fadf24ec83f8fe116284ff1fd9",
+      "voice": "female",
+      "bytes": 15788
+    },
+    "gu-04-children-word.mp3": {
+      "hash": "6d271432e7147d871e39cb2c41456dd61a5ede7e531b34eb7cac5a617d65c9f0",
+      "voice": "female",
+      "bytes": 6572
+    },
+    "gu-04-friend-example.mp3": {
+      "hash": "5484b3b41bcc35a063c904437a09cec0aec31b353fa4a1f4f0c294eda3758bfa",
+      "voice": "female",
+      "bytes": 10412
+    },
+    "gu-04-friend-word.mp3": {
+      "hash": "1be07c74f914405a6bcf59ca39ad66ebcb7d0ba2941a56367c79a92b30677094",
+      "voice": "female",
+      "bytes": 5036
+    },
+    "gu-04-grandfather-example.mp3": {
+      "hash": "e272bfcf5618210b7c9065a0d148987d42c6e885e91131918a1ca249385485d7",
+      "voice": "female",
+      "bytes": 15596
+    },
+    "gu-04-grandfather-word.mp3": {
+      "hash": "05cff8aea7525eeda7944db20a688d7ea7628afb1ef40ec318dd32a3de92bebe",
+      "voice": "female",
+      "bytes": 5612
+    },
+    "gu-04-grandmother-example.mp3": {
+      "hash": "017be52829c12f416b744e47875e2b6ccadc5b412734b1290a634e05ce00e2d1",
+      "voice": "female",
+      "bytes": 19436
+    },
+    "gu-04-grandmother-word.mp3": {
+      "hash": "c1ffd4fa5b4b00aac3f25640d0cf066576b54d94d5b090c8198d36fc32e7bcff",
+      "voice": "female",
+      "bytes": 5804
+    },
+    "gu-04-maternal-aunt-example.mp3": {
+      "hash": "085f1b522fba9881d7a5e1af66fb5587b1b75a6bce9477b9c7120086963285ef",
+      "voice": "female",
+      "bytes": 13484
+    },
+    "gu-04-maternal-aunt-word.mp3": {
+      "hash": "77fbe9f8ae7b2406291643357f484d24d9e8f6fab382e7a6cc99698fd5733612",
+      "voice": "female",
+      "bytes": 5612
+    },
+    "gu-05-excuse-me-example.mp3": {
+      "hash": "5d2a6543894a239dace5940abb963fb4e6fb95bfdabf40ab228a94e5d7fd27cc",
+      "voice": "female",
+      "bytes": 22124
+    },
+    "gu-05-excuse-me-word.mp3": {
+      "hash": "a2846b20c98d2ba5c44905c349c0f44fd9b54fc3671d42ce5d3dcb003c333971",
+      "voice": "female",
+      "bytes": 19628
+    },
+    "gu-05-please-example.mp3": {
+      "hash": "6a960df5bb64482a9b860a3404ca22dbcbc69d71e0398b080df6c70767105027",
+      "voice": "female",
+      "bytes": 13484
+    },
+    "gu-05-please-word.mp3": {
+      "hash": "88b37850b54354c2d6601246d63fac9818cfa88c9cc3982e3921f26cbe26cc53",
+      "voice": "female",
+      "bytes": 10988
+    },
+    "gu-05-sorry-example.mp3": {
+      "hash": "bab500cbb39db2c5e5ca996577ec15e892b81f573c2b53cc67a701c1d998a209",
+      "voice": "female",
+      "bytes": 16748
+    },
+    "gu-05-sorry-word.mp3": {
+      "hash": "72567f8e0e3d99fb0d4c06226a1c7b5d1b20d73d87f670f9ce78721180d0e474",
+      "voice": "female",
+      "bytes": 18476
+    },
+    "gu-05-thank-you-example.mp3": {
+      "hash": "a690860242d8f99b9d313bcff97498aae48a94c9f1faeca56fbffcb792ac3651",
+      "voice": "female",
+      "bytes": 17324
+    },
+    "gu-05-thank-you-word.mp3": {
+      "hash": "560b90927c5b193e2129ac463a606849725c15066a5878bfa169a57d7d339615",
+      "voice": "female",
+      "bytes": 9836
+    },
+    "gu-05-welcome-example.mp3": {
+      "hash": "1816ea1364dde0d86e7e27fdbac1233f6bd1b036814461b97954c3a0a4250060",
+      "voice": "female",
+      "bytes": 23084
+    },
+    "gu-05-welcome-word.mp3": {
+      "hash": "006808aeedb2a0cdd927ceec5cf18c78f874b9fd6267f1353c1840ce95a55be2",
+      "voice": "female",
+      "bytes": 21932
+    },
+    "gu-06-what-example.mp3": {
+      "hash": "f14a0decd706f14ae23e76fdf67341dc71d73eba88f7ba776d2ad2d0bdb30852",
+      "voice": "female",
+      "bytes": 6188
+    },
+    "gu-06-what-word.mp3": {
+      "hash": "86bc5bdc4bd590f951ba3ad88e2abcf6752ff0245fde78154b7b1532d6ae0820",
+      "voice": "female",
+      "bytes": 13484
+    },
+    "gu-06-when-example.mp3": {
+      "hash": "c7cb333691c60a5debc1c4670235ab95115a4b6807596e73e60384779c0dbfff",
+      "voice": "female",
+      "bytes": 10220
+    },
+    "gu-06-when-word.mp3": {
+      "hash": "c863311d75df17a6e76422cbbe7f42c573a16a0013f277b01bdae3afdcc6129e",
+      "voice": "female",
+      "bytes": 9452
+    },
+    "gu-06-where-example.mp3": {
+      "hash": "91fd0451caf9cd76631b75e1092fd2b42384dda81c63761a2013c748dce62a64",
+      "voice": "female",
+      "bytes": 11180
+    },
+    "gu-06-where-word.mp3": {
+      "hash": "ae572731646a45ba4fad56da52f30154bf9f145e585ef3d8b8226d502fe5f41d",
+      "voice": "female",
+      "bytes": 11372
+    },
+    "gu-06-who-example.mp3": {
+      "hash": "16e08ba7af1b6e48f58c57b29f63e1f2d9608ed3acf4ffde6cfb849d8316a572",
+      "voice": "female",
+      "bytes": 6188
+    },
+    "gu-06-who-word.mp3": {
+      "hash": "a3a995446579da8484a14615951b9ec6be21acb10e9d6c7fa9957793bfe3062b",
+      "voice": "female",
+      "bytes": 3116
+    },
+    "gu-06-why-example.mp3": {
+      "hash": "f84d67ebf916498e617dc02cd37fd38cf161d21b2a3a83870e33492318c99e77",
+      "voice": "female",
+      "bytes": 13484
+    },
+    "gu-06-why-word.mp3": {
+      "hash": "38b9a0dbf1e28d1939900e63911aeea9a5ee6deb30e62f5443f96a3e7cc21ef0",
+      "voice": "female",
+      "bytes": 11756
+    },
+    "gu-07-flatbread-example.mp3": {
+      "hash": "416f0335b3ffd40e0fa21316f4d60d004c70a55c889af70cbdcb20ea7fc2982c",
+      "voice": "female",
+      "bytes": 9260
+    },
+    "gu-07-flatbread-word.mp3": {
+      "hash": "43f51beb4ed881b19dd2bfcbb3aa1158da57c643b874397d1d68fb99bd5fa99f",
+      "voice": "female",
+      "bytes": 5612
+    },
+    "gu-07-milk-example.mp3": {
+      "hash": "33bed19c65fdd7f5c8a227fd194859952416f378307db6a27517774f0f15ef5d",
+      "voice": "female",
+      "bytes": 16172
+    },
+    "gu-07-milk-word.mp3": {
+      "hash": "9a80912695fcd9ff2ecd394b8bb7233ac8a37de9bcb0af32d0ed022cef201666",
+      "voice": "female",
+      "bytes": 5228
+    },
+    "gu-07-rice-example.mp3": {
+      "hash": "4642eb764023c8ebf2c5ecd8c24006f624b466adaf0ea3f929d5bcfc87d1b35b",
+      "voice": "female",
+      "bytes": 10988
+    },
+    "gu-07-rice-word.mp3": {
+      "hash": "88202a7818dff5dc002370360a6339a6b1c38d9f82a9f03fa43bd71df7550a27",
+      "voice": "female",
+      "bytes": 4844
+    },
+    "gu-07-tea-example.mp3": {
+      "hash": "bd814f8e192f7062fd98e2299547c3cf784af4ad08c8fb7fbc4e47e61df2e6df",
+      "voice": "female",
+      "bytes": 8108
+    },
+    "gu-07-tea-word.mp3": {
+      "hash": "3805664ccead0fd8af8597b84ceadc37f87fd259eb5293e13ec084366c8aaa24",
+      "voice": "female",
+      "bytes": 10220
+    },
+    "gu-07-water-example.mp3": {
+      "hash": "ba33274e2cb53f89280d5d25ee2a7c9c83f877168da0023c2488418094a25924",
+      "voice": "female",
+      "bytes": 12716
+    },
+    "gu-07-water-word.mp3": {
+      "hash": "8d33f5e396ef1574562bccf1fd2fad70ed3055d7920a81097646296ad7ce1e14",
+      "voice": "female",
+      "bytes": 4268
+    },
+    "gu-08-drink-example.mp3": {
+      "hash": "b41458f3cda72deb483397791834e27eb9e2ac60ab23ef7313dafd03bd11db6f",
+      "voice": "female",
+      "bytes": 11948
+    },
+    "gu-08-drink-word.mp3": {
+      "hash": "ea37219611ba585ed53d56e9f765f786d40c37d7c8cfb55306caf31a3959bba1",
+      "voice": "female",
+      "bytes": 12716
+    },
+    "gu-08-eat-example.mp3": {
+      "hash": "684162a5a020bbcd16133fda9bc37b9239c0158a6a601612d2d898b5cfab6e34",
+      "voice": "female",
+      "bytes": 9836
+    },
+    "gu-08-eat-word.mp3": {
+      "hash": "7a4f3a6e578e858ff4275e9e803b44121578be3934e2e11351d5d92058c77dd5",
+      "voice": "female",
+      "bytes": 15020
+    },
+    "gu-08-hungry-example.mp3": {
+      "hash": "3d0579a2420b9dbe64a03b688e72896ba57152dbb64ac8c1a15c2901308f4434",
+      "voice": "female",
+      "bytes": 20012
+    },
+    "gu-08-hungry-word.mp3": {
+      "hash": "1fa9cf9213c83ff4c72e7b58c1bf33d339c17cefd46a226e4a11fb9023f92e7e",
+      "voice": "female",
+      "bytes": 22892
+    },
+    "gu-08-more-example.mp3": {
+      "hash": "a05874846ffcb088ec845c28355850575c42566f27cf6d0ad420d94a72d8c8b2",
+      "voice": "female",
+      "bytes": 11180
+    },
+    "gu-08-more-word.mp3": {
+      "hash": "234d3ff3496fbf30dbe84fb66febf48a90409e025fc4097305053ecd4252b988",
+      "voice": "female",
+      "bytes": 12908
+    },
+    "gu-08-tasty-example.mp3": {
+      "hash": "a30dd9f334a5145a70dfb7e86bdbf2968c397e31390e524b62ea1a32365d4831",
+      "voice": "female",
+      "bytes": 14252
+    },
+    "gu-08-tasty-word.mp3": {
+      "hash": "a96c134380780c8537dc0fdc503f2b39da7606c2085194f3bf617b0a73dc750c",
+      "voice": "female",
+      "bytes": 5612
+    },
+    "gu-09-five-example.mp3": {
+      "hash": "c649d07ba7c235e6c1e79b585b1421aa5d39a1a55b3e1f11b9988abeb91851ec",
+      "voice": "female",
+      "bytes": 11948
+    },
+    "gu-09-five-word.mp3": {
+      "hash": "e0598d05f660d37161d37426390ad070010be5265377ac1272a6980f922e635e",
+      "voice": "female",
+      "bytes": 6380
+    },
+    "gu-09-four-example.mp3": {
+      "hash": "9ddcfef74ff4ba2deef6eeebb5fc7904f43885097f2f4b5b3d55f9020920500d",
+      "voice": "female",
+      "bytes": 15404
+    },
+    "gu-09-four-word.mp3": {
+      "hash": "81eddee35f7374572d2a2d41c7b2e777e23c943d3059adffd4bebc057f7abd6f",
+      "voice": "female",
+      "bytes": 10604
+    },
+    "gu-09-one-example.mp3": {
+      "hash": "a48202d33562c65152fb246b6c5eb2559eec5e2777dfff3a781a76be56d4e2f1",
+      "voice": "female",
+      "bytes": 14252
+    },
+    "gu-09-one-word.mp3": {
+      "hash": "1a93c9990ccba69e5c27d90ff8d3e1ba213ff865591ebbcf17a4b4c1194f83f9",
+      "voice": "female",
+      "bytes": 11180
+    },
+    "gu-09-three-example.mp3": {
+      "hash": "d31e5727aa8949c6e9565fe7e8665cda62ed07723fb1b676788e42e28839ddc4",
+      "voice": "female",
+      "bytes": 13292
+    },
+    "gu-09-three-word.mp3": {
+      "hash": "7ef67fc5c0060c6764898449ee630a776612fb4a6dfe82b26c22fef9ac3ad098",
+      "voice": "female",
+      "bytes": 3116
+    },
+    "gu-09-two-example.mp3": {
+      "hash": "b9959aeb8ee139837a555fd2abfc3cff275982245138b52d6ecad3e94de5806d",
+      "voice": "female",
+      "bytes": 14252
+    },
+    "gu-09-two-word.mp3": {
+      "hash": "5df9654f270d40b31e76839dfcbf5da31d10672605b5ed00e7861acb2b16c83a",
+      "voice": "female",
+      "bytes": 11564
+    },
+    "gu-10-eight-example.mp3": {
+      "hash": "bf95ec73e4ffb931a9a53445f20568f9d862fe1d280856b593265b1a6d4a3c67",
+      "voice": "female",
+      "bytes": 19244
+    },
+    "gu-10-eight-word.mp3": {
+      "hash": "18d270f27f21e5cdbb7a7bc97529439c173f0bbace84fc8ab7f9ce77b5b2ee7b",
+      "voice": "female",
+      "bytes": 6764
+    },
+    "gu-10-nine-example.mp3": {
+      "hash": "b907ed23f1087a5dbd503a9dd2ddd9bfdb22584b0c6bf49c09af9eb16ae51626",
+      "voice": "female",
+      "bytes": 12332
+    },
+    "gu-10-nine-word.mp3": {
+      "hash": "e13c8d02e50804fdee4423b82771effdfe4d0c49ad2dfd44fc7ba1075ceacc42",
+      "voice": "female",
+      "bytes": 9644
+    },
+    "gu-10-seven-example.mp3": {
+      "hash": "cf037cdc0a6746890f0973aaf26c3eaf881756fd6eecf85a324062af337ae7e2",
+      "voice": "female",
+      "bytes": 14444
+    },
+    "gu-10-seven-word.mp3": {
+      "hash": "15392021ae43a769c81189d84b14a4d945e535baf0d02e63d1933cfd58bfc8f9",
+      "voice": "female",
+      "bytes": 4652
+    },
+    "gu-10-six-example.mp3": {
+      "hash": "075008c7f82678c7818777a4ed78b96de402a6d05f6637d762ec135f7fad21e8",
+      "voice": "female",
+      "bytes": 26348
+    },
+    "gu-10-six-word.mp3": {
+      "hash": "d02ef57802edce317e878dd318039f8d03fe780aefbaa0c4f52bce4aad9283ea",
+      "voice": "female",
+      "bytes": 11372
+    },
+    "gu-10-ten-example.mp3": {
+      "hash": "133e15b6e29b5473c007849d2946bbeac271374ead8e2c47a824a043dcf261e9",
+      "voice": "female",
+      "bytes": 16556
+    },
+    "gu-10-ten-word.mp3": {
+      "hash": "2a1af7bdf22e6a27b6a3df352ec37c7faa6035c3b9c7791b3c3abcdcee198092",
+      "voice": "female",
+      "bytes": 3692
+    },
+    "gu-100-complete-story-a-example.mp3": {
+      "hash": "fc090bd0081be19d2edfe3c5c5fed0b1e5936d5457428f4f1e18a4672d0f2594",
+      "voice": "female",
+      "bytes": 31916
+    },
+    "gu-100-complete-story-a-word.mp3": {
+      "hash": "fc090bd0081be19d2edfe3c5c5fed0b1e5936d5457428f4f1e18a4672d0f2594",
+      "voice": "female",
+      "bytes": 31916
+    },
+    "gu-100-complete-story-b-example.mp3": {
+      "hash": "9316b1bc399dced2bb536eb0774e21f74309880edc5b41d548550a9a14111c4d",
+      "voice": "female",
+      "bytes": 28268
+    },
+    "gu-100-complete-story-b-word.mp3": {
+      "hash": "9316b1bc399dced2bb536eb0774e21f74309880edc5b41d548550a9a14111c4d",
+      "voice": "female",
+      "bytes": 28268
+    },
+    "gu-101-give-opinion-a-example.mp3": {
+      "hash": "34a66ad8781189412267a48354a9917120854740ed3dd1de6fb8bc1707d3c001",
+      "voice": "female",
+      "bytes": 17132
+    },
+    "gu-101-give-opinion-a-word.mp3": {
+      "hash": "34a66ad8781189412267a48354a9917120854740ed3dd1de6fb8bc1707d3c001",
+      "voice": "female",
+      "bytes": 17132
+    },
+    "gu-101-give-opinion-b-example.mp3": {
+      "hash": "3a02ff0d486d9eb14674d6e01b8fc9ec8f60cedf031d59e4292ed79765c3aa62",
+      "voice": "female",
+      "bytes": 16364
+    },
+    "gu-101-give-opinion-b-word.mp3": {
+      "hash": "3a02ff0d486d9eb14674d6e01b8fc9ec8f60cedf031d59e4292ed79765c3aa62",
+      "voice": "female",
+      "bytes": 16364
+    },
+    "gu-102-polite-disagreement-a-example.mp3": {
+      "hash": "33a50cfd68fac2894e1a207b583e9e057e6dad3c3b8515fe4788f57026267495",
+      "voice": "female",
+      "bytes": 25004
+    },
+    "gu-102-polite-disagreement-a-word.mp3": {
+      "hash": "33a50cfd68fac2894e1a207b583e9e057e6dad3c3b8515fe4788f57026267495",
+      "voice": "female",
+      "bytes": 25004
+    },
+    "gu-102-polite-disagreement-b-example.mp3": {
+      "hash": "2bdc4e671ac5c461ce1214c28a3daea496f80b78cd3875b795b8d18ea8c1400c",
+      "voice": "female",
+      "bytes": 20396
+    },
+    "gu-102-polite-disagreement-b-word.mp3": {
+      "hash": "2bdc4e671ac5c461ce1214c28a3daea496f80b78cd3875b795b8d18ea8c1400c",
+      "voice": "female",
+      "bytes": 20396
+    },
+    "gu-103-ask-reason-a-example.mp3": {
+      "hash": "e569d1575ea7e0db3c1232118179cbd24b5900e32c405dd3327b299df5227b59",
+      "voice": "female",
+      "bytes": 13676
+    },
+    "gu-103-ask-reason-a-word.mp3": {
+      "hash": "e569d1575ea7e0db3c1232118179cbd24b5900e32c405dd3327b299df5227b59",
+      "voice": "female",
+      "bytes": 13676
+    },
+    "gu-103-ask-reason-b-example.mp3": {
+      "hash": "08083be2f739c7abcbd6e217f526a253a51b44538dccc9a58af1e8db60c9103b",
+      "voice": "female",
+      "bytes": 15788
+    },
+    "gu-103-ask-reason-b-word.mp3": {
+      "hash": "08083be2f739c7abcbd6e217f526a253a51b44538dccc9a58af1e8db60c9103b",
+      "voice": "female",
+      "bytes": 15788
+    },
+    "gu-104-service-problem-a-example.mp3": {
+      "hash": "54f18f14b9df8dc4dda26938eb37df7ae87eadf4c6558787937518c4bc5e6db2",
+      "voice": "female",
+      "bytes": 20972
+    },
+    "gu-104-service-problem-a-word.mp3": {
+      "hash": "54f18f14b9df8dc4dda26938eb37df7ae87eadf4c6558787937518c4bc5e6db2",
+      "voice": "female",
+      "bytes": 20972
+    },
+    "gu-104-service-problem-b-example.mp3": {
+      "hash": "2b22a1914d1551257a10333084737a364cfde37193eb66a575c2933a3f9de012",
+      "voice": "female",
+      "bytes": 15788
+    },
+    "gu-104-service-problem-b-word.mp3": {
+      "hash": "2b22a1914d1551257a10333084737a364cfde37193eb66a575c2933a3f9de012",
+      "voice": "female",
+      "bytes": 15788
+    },
+    "gu-105-wrong-order-a-example.mp3": {
+      "hash": "4b96cdd3b5aa54127ef3cf87cb24e19a1dcb42f9abc5cca33774a3f1c307929c",
+      "voice": "female",
+      "bytes": 16172
+    },
+    "gu-105-wrong-order-a-word.mp3": {
+      "hash": "4b96cdd3b5aa54127ef3cf87cb24e19a1dcb42f9abc5cca33774a3f1c307929c",
+      "voice": "female",
+      "bytes": 16172
+    },
+    "gu-105-wrong-order-b-example.mp3": {
+      "hash": "749dd00b4a1eb84d6cdc7a07ba7a1c54fb50acaefcee98b9ae4eb37e4f81648c",
+      "voice": "female",
+      "bytes": 27308
+    },
+    "gu-105-wrong-order-b-word.mp3": {
+      "hash": "749dd00b4a1eb84d6cdc7a07ba7a1c54fb50acaefcee98b9ae4eb37e4f81648c",
+      "voice": "female",
+      "bytes": 27308
+    },
+    "gu-106-product-return-a-example.mp3": {
+      "hash": "d180d51991664617ae6b6204174dc0de331673186020c19aeb3b2d91c9e4d3d9",
+      "voice": "female",
+      "bytes": 24428
+    },
+    "gu-106-product-return-a-word.mp3": {
+      "hash": "d180d51991664617ae6b6204174dc0de331673186020c19aeb3b2d91c9e4d3d9",
+      "voice": "female",
+      "bytes": 24428
+    },
+    "gu-106-product-return-b-example.mp3": {
+      "hash": "c69bbff89ba43ba43c5a87559554b00a54f4710b8a455c345a9761b3571c49f4",
+      "voice": "female",
+      "bytes": 24236
+    },
+    "gu-106-product-return-b-word.mp3": {
+      "hash": "c69bbff89ba43ba43c5a87559554b00a54f4710b8a455c345a9761b3571c49f4",
+      "voice": "female",
+      "bytes": 24236
+    },
+    "gu-107-neighbor-noise-a-example.mp3": {
+      "hash": "3bef76b01e38a6053726585970c60991dd482808a5e2a1ea1b0df3c474f2d6a7",
+      "voice": "female",
+      "bytes": 21164
+    },
+    "gu-107-neighbor-noise-a-word.mp3": {
+      "hash": "3bef76b01e38a6053726585970c60991dd482808a5e2a1ea1b0df3c474f2d6a7",
+      "voice": "female",
+      "bytes": 21164
+    },
+    "gu-107-neighbor-noise-b-example.mp3": {
+      "hash": "1a51921cc1408c5a10a98682a2aaa62b39b7393e4bf964481fa204eaf5e90a36",
+      "voice": "female",
+      "bytes": 19820
+    },
+    "gu-107-neighbor-noise-b-word.mp3": {
+      "hash": "1a51921cc1408c5a10a98682a2aaa62b39b7393e4bf964481fa204eaf5e90a36",
+      "voice": "female",
+      "bytes": 19820
+    },
+    "gu-108-misunderstanding-a-example.mp3": {
+      "hash": "0cdebc476f71bbfffae376e4fbc6791ef8cfe937d69b4ed0136f24c7772d876a",
+      "voice": "female",
+      "bytes": 21164
+    },
+    "gu-108-misunderstanding-a-word.mp3": {
+      "hash": "0cdebc476f71bbfffae376e4fbc6791ef8cfe937d69b4ed0136f24c7772d876a",
+      "voice": "female",
+      "bytes": 21164
+    },
+    "gu-108-misunderstanding-b-example.mp3": {
+      "hash": "5938f46552baecbeea3268cd8d327d3f1d408cca8cffdafd41fe1d3920e05738",
+      "voice": "female",
+      "bytes": 23660
+    },
+    "gu-108-misunderstanding-b-word.mp3": {
+      "hash": "5938f46552baecbeea3268cd8d327d3f1d408cca8cffdafd41fe1d3920e05738",
+      "voice": "female",
+      "bytes": 23660
+    },
+    "gu-109-propose-solution-a-example.mp3": {
+      "hash": "2b9c04f85444effcfc7920e225169cb898d724ac841b70df1dca7167ef50946d",
+      "voice": "female",
+      "bytes": 21356
+    },
+    "gu-109-propose-solution-a-word.mp3": {
+      "hash": "2b9c04f85444effcfc7920e225169cb898d724ac841b70df1dca7167ef50946d",
+      "voice": "female",
+      "bytes": 21356
+    },
+    "gu-109-propose-solution-b-example.mp3": {
+      "hash": "5e386e9c9c180ff4f0d74ee3a3b801d7828e8c21b32f0554d724938075b08de3",
+      "voice": "female",
+      "bytes": 19628
+    },
+    "gu-109-propose-solution-b-word.mp3": {
+      "hash": "5e386e9c9c180ff4f0d74ee3a3b801d7828e8c21b32f0554d724938075b08de3",
+      "voice": "female",
+      "bytes": 19628
+    },
+    "gu-11-now-example.mp3": {
+      "hash": "9797bfca558d7213e60731c4c5b26846de01b229b39347aed74a1bac5263ed28",
+      "voice": "female",
+      "bytes": 10604
+    },
+    "gu-11-now-word.mp3": {
+      "hash": "37b408bfee581028de318029bfd71b1eb6d2c72ef74e6b170ad476ece62f06cd",
+      "voice": "female",
+      "bytes": 11948
+    },
+    "gu-11-today-example.mp3": {
+      "hash": "da28e899015553eaabe5db34c933bf1f810c5806ffe7359a588c901712b3515c",
+      "voice": "female",
+      "bytes": 18668
+    },
+    "gu-11-today-word.mp3": {
+      "hash": "9beb1d5d364d86d6489efe643aef35f72819aa7856b290df8ddf99cf3dccd880",
+      "voice": "female",
+      "bytes": 10796
+    },
+    "gu-11-tomorrow-example.mp3": {
+      "hash": "9aa74ea2852414e802b2df1e80513fc630713629306e899f12b7f2bf4fcbab64",
+      "voice": "female",
+      "bytes": 10220
+    },
+    "gu-11-tomorrow-word.mp3": {
+      "hash": "448335f8346f103754cfb962af5abd3f11ccfcbb6df2b0d70900e64e3df584f3",
+      "voice": "female",
+      "bytes": 6956
+    },
+    "gu-11-what-time-example.mp3": {
+      "hash": "0218646a90dfd2e6e3f19c0c1c53d40ca892939d898494b64165b0715a73ea27",
+      "voice": "female",
+      "bytes": 12332
+    },
+    "gu-11-what-time-word.mp3": {
+      "hash": "5ab0be155ff5d4daf9633a7180a62775616367be69cb1a5fbe0ddcd9470bdd85",
+      "voice": "female",
+      "bytes": 8876
+    },
+    "gu-11-yesterday-example.mp3": {
+      "hash": "4d0430a384636538032b45ee6bda06e8e8b1114f43f4af0ed5bcdf24a5a3fe30",
+      "voice": "female",
+      "bytes": 24236
+    },
+    "gu-11-yesterday-word.mp3": {
+      "hash": "24f45a607e413d11f66f2d650d2891dac12715523641b70207c66fb483d12544",
+      "voice": "female",
+      "bytes": 15596
+    },
+    "gu-110-resolve-problem-a-example.mp3": {
+      "hash": "cc29b6a9d8dca9c943a42d5fa956e9e906e0d25878a09143464d43bd8110b246",
+      "voice": "female",
+      "bytes": 30572
+    },
+    "gu-110-resolve-problem-a-word.mp3": {
+      "hash": "cc29b6a9d8dca9c943a42d5fa956e9e906e0d25878a09143464d43bd8110b246",
+      "voice": "female",
+      "bytes": 30572
+    },
+    "gu-110-resolve-problem-b-example.mp3": {
+      "hash": "ba03050fe8d17d6589eb60f36b4f66d86ee51a93b3cb85828f0f38261adbf6bf",
+      "voice": "female",
+      "bytes": 23468
+    },
+    "gu-110-resolve-problem-b-word.mp3": {
+      "hash": "ba03050fe8d17d6589eb60f36b4f66d86ee51a93b3cb85828f0f38261adbf6bf",
+      "voice": "female",
+      "bytes": 23468
+    },
+    "gu-111-travel-delay-a-example.mp3": {
+      "hash": "39d88bbee611b3d057d62149b7fdb961d31e56b7cd318b77ede7a05ba61f0c57",
+      "voice": "female",
+      "bytes": 17900
+    },
+    "gu-111-travel-delay-a-word.mp3": {
+      "hash": "39d88bbee611b3d057d62149b7fdb961d31e56b7cd318b77ede7a05ba61f0c57",
+      "voice": "female",
+      "bytes": 17900
+    },
+    "gu-111-travel-delay-b-example.mp3": {
+      "hash": "c2cc5233f65f9391e49a196f56066fe50441d1be7f5dc6d101c50fec2138ebad",
+      "voice": "female",
+      "bytes": 19628
+    },
+    "gu-111-travel-delay-b-word.mp3": {
+      "hash": "c2cc5233f65f9391e49a196f56066fe50441d1be7f5dc6d101c50fec2138ebad",
+      "voice": "female",
+      "bytes": 19628
+    },
+    "gu-112-hotel-issue-a-example.mp3": {
+      "hash": "8b31e8075acf302696b5ce9c4490b68643724e8b0e94bc971528d951fb2107ed",
+      "voice": "female",
+      "bytes": 21356
+    },
+    "gu-112-hotel-issue-a-word.mp3": {
+      "hash": "8b31e8075acf302696b5ce9c4490b68643724e8b0e94bc971528d951fb2107ed",
+      "voice": "female",
+      "bytes": 21356
+    },
+    "gu-112-hotel-issue-b-example.mp3": {
+      "hash": "efc97b502650df74c06481875b0172003ac7ce91e4f497200cf1ee5831a703e4",
+      "voice": "female",
+      "bytes": 27884
+    },
+    "gu-112-hotel-issue-b-word.mp3": {
+      "hash": "efc97b502650df74c06481875b0172003ac7ce91e4f497200cf1ee5831a703e4",
+      "voice": "female",
+      "bytes": 27884
+    },
+    "gu-113-bank-question-a-example.mp3": {
+      "hash": "af4e2ace807ff7ed7d76639d865ab41617ac6b4f723bf421cee3f5287ac59af2",
+      "voice": "female",
+      "bytes": 22700
+    },
+    "gu-113-bank-question-a-word.mp3": {
+      "hash": "af4e2ace807ff7ed7d76639d865ab41617ac6b4f723bf421cee3f5287ac59af2",
+      "voice": "female",
+      "bytes": 22700
+    },
+    "gu-113-bank-question-b-example.mp3": {
+      "hash": "0788f34b2002e8c1a048a5c77bdeb322d0292cc58be1fc758b383a692008a6a5",
+      "voice": "female",
+      "bytes": 29804
+    },
+    "gu-113-bank-question-b-word.mp3": {
+      "hash": "0788f34b2002e8c1a048a5c77bdeb322d0292cc58be1fc758b383a692008a6a5",
+      "voice": "female",
+      "bytes": 29804
+    },
+    "gu-114-rental-discussion-a-example.mp3": {
+      "hash": "1012c6542e311420363f7e3bb92d5cdd539a2d8390c609392854cdef15172482",
+      "voice": "female",
+      "bytes": 29804
+    },
+    "gu-114-rental-discussion-a-word.mp3": {
+      "hash": "1012c6542e311420363f7e3bb92d5cdd539a2d8390c609392854cdef15172482",
+      "voice": "female",
+      "bytes": 29804
+    },
+    "gu-114-rental-discussion-b-example.mp3": {
+      "hash": "6c90effd351e242bdb3910c21375cdb42b2f224bc60e00229fa9a770e23098ca",
+      "voice": "female",
+      "bytes": 25580
+    },
+    "gu-114-rental-discussion-b-word.mp3": {
+      "hash": "6c90effd351e242bdb3910c21375cdb42b2f224bc60e00229fa9a770e23098ca",
+      "voice": "female",
+      "bytes": 25580
+    },
+    "gu-115-work-update-a-example.mp3": {
+      "hash": "2a6dfecd9eff0d0f9d9030ecdc5255d78f4873dded720d063e04af16a429c9f2",
+      "voice": "female",
+      "bytes": 19628
+    },
+    "gu-115-work-update-a-word.mp3": {
+      "hash": "2a6dfecd9eff0d0f9d9030ecdc5255d78f4873dded720d063e04af16a429c9f2",
+      "voice": "female",
+      "bytes": 19628
+    },
+    "gu-115-work-update-b-example.mp3": {
+      "hash": "e00d14a0587fa2fafb0cc9a9b66a4e5120bfaf5b9d72a58bca7471e4e6c769e7",
+      "voice": "female",
+      "bytes": 29420
+    },
+    "gu-115-work-update-b-word.mp3": {
+      "hash": "e00d14a0587fa2fafb0cc9a9b66a4e5120bfaf5b9d72a58bca7471e4e6c769e7",
+      "voice": "female",
+      "bytes": 29420
+    },
+    "gu-116-community-help-a-example.mp3": {
+      "hash": "ea962cecec9ce4c6a0d7d02f17e4804fe4c9a1aa4c760c5b717ba7579922ce3e",
+      "voice": "female",
+      "bytes": 23468
+    },
+    "gu-116-community-help-a-word.mp3": {
+      "hash": "ea962cecec9ce4c6a0d7d02f17e4804fe4c9a1aa4c760c5b717ba7579922ce3e",
+      "voice": "female",
+      "bytes": 23468
+    },
+    "gu-116-community-help-b-example.mp3": {
+      "hash": "44c9b46f9838e9b36cb3e938bc7abb95cd0b4c76a7944770d6863368d816e7cf",
+      "voice": "female",
+      "bytes": 21164
+    },
+    "gu-116-community-help-b-word.mp3": {
+      "hash": "44c9b46f9838e9b36cb3e938bc7abb95cd0b4c76a7944770d6863368d816e7cf",
+      "voice": "female",
+      "bytes": 21164
+    },
+    "gu-117-event-planning-a-example.mp3": {
+      "hash": "97d2b96c092111728c42a459a2d542be4e3158af497c30fbc8aebe6605b6e721",
+      "voice": "female",
+      "bytes": 33452
+    },
+    "gu-117-event-planning-a-word.mp3": {
+      "hash": "97d2b96c092111728c42a459a2d542be4e3158af497c30fbc8aebe6605b6e721",
+      "voice": "female",
+      "bytes": 33452
+    },
+    "gu-117-event-planning-b-example.mp3": {
+      "hash": "edf628d7f91736629e84a6cfbb2b30a3467847c3820f4b1701167144499282a6",
+      "voice": "female",
+      "bytes": 30956
+    },
+    "gu-117-event-planning-b-word.mp3": {
+      "hash": "edf628d7f91736629e84a6cfbb2b30a3467847c3820f4b1701167144499282a6",
+      "voice": "female",
+      "bytes": 30956
+    },
+    "gu-118-conversation-repair-a-example.mp3": {
+      "hash": "e4d5c745fa14b74f09bcdca2fd2fc0156c3763f729221c300217ceded2303105",
+      "voice": "female",
+      "bytes": 27308
+    },
+    "gu-118-conversation-repair-a-word.mp3": {
+      "hash": "e4d5c745fa14b74f09bcdca2fd2fc0156c3763f729221c300217ceded2303105",
+      "voice": "female",
+      "bytes": 27308
+    },
+    "gu-118-conversation-repair-b-example.mp3": {
+      "hash": "31ac6bd1545163e0e8b77bc4cde54c01a0ded7f5a69f9b1776ada585c037222d",
+      "voice": "female",
+      "bytes": 30956
+    },
+    "gu-118-conversation-repair-b-word.mp3": {
+      "hash": "31ac6bd1545163e0e8b77bc4cde54c01a0ded7f5a69f9b1776ada585c037222d",
+      "voice": "female",
+      "bytes": 30956
+    },
+    "gu-119-mixed-errands-a-example.mp3": {
+      "hash": "5abd3e42170cba295f6422ea2008f489d3456aa04628dcd32c9fccd48af4cf77",
+      "voice": "female",
+      "bytes": 21164
+    },
+    "gu-119-mixed-errands-a-word.mp3": {
+      "hash": "5abd3e42170cba295f6422ea2008f489d3456aa04628dcd32c9fccd48af4cf77",
+      "voice": "female",
+      "bytes": 21164
+    },
+    "gu-119-mixed-errands-b-example.mp3": {
+      "hash": "d91c71ad44e79f3d7880e8eeb7bc018ff75da96f1691320be49dc1290f1c5b63",
+      "voice": "female",
+      "bytes": 23084
+    },
+    "gu-119-mixed-errands-b-word.mp3": {
+      "hash": "d91c71ad44e79f3d7880e8eeb7bc018ff75da96f1691320be49dc1290f1c5b63",
+      "voice": "female",
+      "bytes": 23084
+    },
+    "gu-12-bathroom-example.mp3": {
+      "hash": "ea44b330178b6e46e657e10c31a4e9f124fe5050c64026b08d09b6d957f1e12f",
+      "voice": "female",
+      "bytes": 9644
+    },
+    "gu-12-bathroom-word.mp3": {
+      "hash": "a77c1c4e3dc040ac466b644bed665c155ffbf11f301e47199fa19eda4e2e455a",
+      "voice": "female",
+      "bytes": 6956
+    },
+    "gu-12-door-example.mp3": {
+      "hash": "80f15d218406801d29f5cc46f50e923e5a180abe2a8fc8a3709b1a3fa9386759",
+      "voice": "female",
+      "bytes": 13484
+    },
+    "gu-12-door-word.mp3": {
+      "hash": "eedfbec108ccf62f098406483a1331c9e2e67390cd784e2f34a9bafd560b1bc4",
+      "voice": "female",
+      "bytes": 7724
+    },
+    "gu-12-home-example.mp3": {
+      "hash": "7d68ff7e65b4a7a05ccafec70fb41a135b43e03e8a7e4eb7065412a3e60989f4",
+      "voice": "female",
+      "bytes": 10028
+    },
+    "gu-12-home-word.mp3": {
+      "hash": "05d2712d3486ba45ed1016b5da041151c01a3d6c6578a48a5e21fc64376475f1",
+      "voice": "female",
+      "bytes": 8492
+    },
+    "gu-12-kitchen-example.mp3": {
+      "hash": "edf9861b4f57f374fa988dcea90902f5661d0a878979e7ad6f04b8b499bd7c5b",
+      "voice": "female",
+      "bytes": 11756
+    },
+    "gu-12-kitchen-word.mp3": {
+      "hash": "b53bbdd77c7b4367c8cbd9aeac0f84cf3ce9ca29fef2eed5a817b1df89419bf4",
+      "voice": "female",
+      "bytes": 13100
+    },
+    "gu-12-room-example.mp3": {
+      "hash": "f3588994c59abeb6e41a6dda744b9e9bf394b2a7211879049189e5816d94204d",
+      "voice": "female",
+      "bytes": 15596
+    },
+    "gu-12-room-word.mp3": {
+      "hash": "ceee5b4cdbade8d9826a9c4449cc2e6bf4282f8279369a33dcc345f63c421302",
+      "voice": "female",
+      "bytes": 11564
+    },
+    "gu-120-mastery-scenario-a-example.mp3": {
+      "hash": "11fef36678054b4d8e30d351ca33d99e16d5590eee70ccdb4e8417206ebbaa42",
+      "voice": "female",
+      "bytes": 41516
+    },
+    "gu-120-mastery-scenario-a-word.mp3": {
+      "hash": "11fef36678054b4d8e30d351ca33d99e16d5590eee70ccdb4e8417206ebbaa42",
+      "voice": "female",
+      "bytes": 41516
+    },
+    "gu-120-mastery-scenario-b-example.mp3": {
+      "hash": "6b0b62a04e09200defe14415cb5aff7c5dc3130b412e22608f0b23dd51a5ff2d",
+      "voice": "female",
+      "bytes": 25004
+    },
+    "gu-120-mastery-scenario-b-word.mp3": {
+      "hash": "6b0b62a04e09200defe14415cb5aff7c5dc3130b412e22608f0b23dd51a5ff2d",
+      "voice": "female",
+      "bytes": 25004
+    },
+    "gu-13-bathe-example.mp3": {
+      "hash": "fda019d8f832420b5fd3f67b40c0bd60c13bd2f161514048f335d0bd17c72188",
+      "voice": "female",
+      "bytes": 11948
+    },
+    "gu-13-bathe-word.mp3": {
+      "hash": "2c7cba20f686fc4a9d6cfb50fb5007810b8c53fb26f71b3ab7a3fb5ed04ab94b",
+      "voice": "female",
+      "bytes": 14828
+    },
+    "gu-13-come-example.mp3": {
+      "hash": "afc67a023ccf8cc1d618736643d7df351f7cdd0417bea1684e578437dabecc71",
+      "voice": "female",
+      "bytes": 8300
+    },
+    "gu-13-come-word.mp3": {
+      "hash": "53ad0b5afea1719f7b8c22e21f752be491199717c3051ce4a0861f4067ea28b2",
+      "voice": "female",
+      "bytes": 15788
+    },
+    "gu-13-sleep-example.mp3": {
+      "hash": "582f41223a33b4f636fbb6463dee8753ae9769b69101804c1d2f7e6aaffa5002",
+      "voice": "female",
+      "bytes": 14060
+    },
+    "gu-13-sleep-word.mp3": {
+      "hash": "1cdad5f3fc92c837e4332ba396f755fc67a23bb8cf6baddae53413df956468c1",
+      "voice": "female",
+      "bytes": 12908
+    },
+    "gu-13-wake-up-example.mp3": {
+      "hash": "cf037cdc0a6746890f0973aaf26c3eaf881756fd6eecf85a324062af337ae7e2",
+      "voice": "female",
+      "bytes": 14444
+    },
+    "gu-13-wake-up-word.mp3": {
+      "hash": "6ea17d9301334697d862863f7c96c0fce3ed0ec6697290d4dcb643afa6c35e7e",
+      "voice": "female",
+      "bytes": 8684
+    },
+    "gu-13-work-example.mp3": {
+      "hash": "d17b9bc38206dfa62ec1238e97cc3666d1dddcce0b9f36958c58bedde4e7c716",
+      "voice": "female",
+      "bytes": 12908
+    },
+    "gu-13-work-word.mp3": {
+      "hash": "cc259ede5a048306921a7d4889c263ece528c170f243ffb0d781528908fb128b",
+      "voice": "female",
+      "bytes": 15788
+    },
+    "gu-14-cheap-example.mp3": {
+      "hash": "9b19e8ddb367ee9f355858ed8c23664708006770fedf5debf27ceb635778eeff",
+      "voice": "female",
+      "bytes": 11180
+    },
+    "gu-14-cheap-word.mp3": {
+      "hash": "1bfcb1b7c05d4a51cbed2fdc988b5f4647183f39c952e1d8fd949ed366d61746",
+      "voice": "female",
+      "bytes": 14060
+    },
+    "gu-14-expensive-example.mp3": {
+      "hash": "55074cc0f58a21477ff32a638d275be49bb7370699408238941a24a70c61d6f0",
+      "voice": "female",
+      "bytes": 12716
+    },
+    "gu-14-expensive-word.mp3": {
+      "hash": "4ab602d28f1d1ac401b172aded6c9caf33ff16ea5db6b494a52e10e8cf851ef9",
+      "voice": "female",
+      "bytes": 11564
+    },
+    "gu-14-how-much-example.mp3": {
+      "hash": "8fed92803f44b7ca8ab4152955a4a1561b5e6f9020ba15f8553e330f6abe302d",
+      "voice": "female",
+      "bytes": 13484
+    },
+    "gu-14-how-much-word.mp3": {
+      "hash": "611ebab95abcedca68bee96e1e43fea1c01d174c91df72f756a1e8d8d1688529",
+      "voice": "female",
+      "bytes": 12716
+    },
+    "gu-14-i-want-example.mp3": {
+      "hash": "3cfe46b0b84476a73921cbdc07bd1362c56ea1f11550b4f389c4b60e1419a300",
+      "voice": "female",
+      "bytes": 8492
+    },
+    "gu-14-i-want-word.mp3": {
+      "hash": "0361f2d641e68c58affee045a64a16f420610c4bb71d34465d09ca17f3829d5b",
+      "voice": "female",
+      "bytes": 17900
+    },
+    "gu-14-money-example.mp3": {
+      "hash": "c0d06643328bed4d5df47a0103598b5563d8b3107d6d40fb234a687b94a08a1e",
+      "voice": "female",
+      "bytes": 14636
+    },
+    "gu-14-money-word.mp3": {
+      "hash": "f5348ff1ca35cf015dbc271ac603a4de9163dbbacfa4c1ff8bd46f7ed3011376",
+      "voice": "female",
+      "bytes": 5420
+    },
+    "gu-15-bag-example.mp3": {
+      "hash": "022a15867ed1824013bdaf53414e3a935f160df2e698cdd45d8a2c1db355169c",
+      "voice": "female",
+      "bytes": 14252
+    },
+    "gu-15-bag-word.mp3": {
+      "hash": "d486cfcf848a1a3b69d915d3efadf2369e4867d76223a0e25a5a02533ab75362",
+      "voice": "female",
+      "bytes": 10604
+    },
+    "gu-15-big-example.mp3": {
+      "hash": "f59a40f808cac932809ffb0dcc80460a8208e8793fb8cb882d675a6ab5e5e5dc",
+      "voice": "female",
+      "bytes": 12716
+    },
+    "gu-15-big-word.mp3": {
+      "hash": "e19c0f58febdf29340e01fcff3af706296e22c6c1d371e3adc786dca5d49c705",
+      "voice": "female",
+      "bytes": 10796
+    },
+    "gu-15-color-example.mp3": {
+      "hash": "3e7bd6440e9b51068609c5f11cf02f838f7c1ec7a51661e3cdca195ef58f57f1",
+      "voice": "female",
+      "bytes": 13676
+    },
+    "gu-15-color-word.mp3": {
+      "hash": "40b973af2c826524406e548939cff5ab4c6a09ff389efab3db4eeb662c3a2491",
+      "voice": "female",
+      "bytes": 3692
+    },
+    "gu-15-give-example.mp3": {
+      "hash": "c6f82ae9ea6b87ace18afc6f600aeada92731314f516c439fcee5c296b85cf79",
+      "voice": "female",
+      "bytes": 13484
+    },
+    "gu-15-give-word.mp3": {
+      "hash": "fb836b0de37c275b98bd72cee9f7968ba8a295529aac59913b0b76244daa579b",
+      "voice": "female",
+      "bytes": 15020
+    },
+    "gu-15-small-example.mp3": {
+      "hash": "a2b7595ce48b0d5880fff7087db2dea00675158df7d232638f3b43ded1990173",
+      "voice": "female",
+      "bytes": 13484
+    },
+    "gu-15-small-word.mp3": {
+      "hash": "990cb2d318a6e66f39e6574eb83e461ddcdc143037cfed08b602e03a4f2721bc",
+      "voice": "female",
+      "bytes": 13100
+    },
+    "gu-16-bus-example.mp3": {
+      "hash": "a35d1e09aed6fc9666018364cb1c76536a078c8d6e834346aafc61a5be8b499b",
+      "voice": "female",
+      "bytes": 15596
+    },
+    "gu-16-bus-word.mp3": {
+      "hash": "1e102b66eaa7b60cfdff1b5b66a55dcd4a2ac66a77a37a6db16d4f6736c95479",
+      "voice": "female",
+      "bytes": 3500
+    },
+    "gu-16-left-example.mp3": {
+      "hash": "4cf7ed93e4c425be2c1dc65edc82169ab03729872d59465206261398217ecec1",
+      "voice": "female",
+      "bytes": 16172
+    },
+    "gu-16-left-word.mp3": {
+      "hash": "df6a017a16aa375e2798bf0609afd2f596e7e48dc9ba76180c041573eee007a0",
+      "voice": "female",
+      "bytes": 11948
+    },
+    "gu-16-right-example.mp3": {
+      "hash": "d0a1a8a12ba7fbf54527fdaac3bcaf2f112fd3bc8edb43bfcf19e353bc4d9858",
+      "voice": "female",
+      "bytes": 10796
+    },
+    "gu-16-right-word.mp3": {
+      "hash": "464a538ab95c8664018cfbf55c6c31f7524a9370789042b997748a35c3f2f04e",
+      "voice": "female",
+      "bytes": 10988
+    },
+    "gu-16-station-example.mp3": {
+      "hash": "baefb8027bde44da63b7e4f76acc7c62907c030b2202cff8e680cbf81e74593d",
+      "voice": "female",
+      "bytes": 18668
+    },
+    "gu-16-station-word.mp3": {
+      "hash": "bdd2de9f26e84033594190bbf9837433ec2fc31aa8fdbad427e794bab98e243b",
+      "voice": "female",
+      "bytes": 8108
+    },
+    "gu-16-train-example.mp3": {
+      "hash": "6cf6866e29e5658333d6df300a79cb613fe72441b7446643f058cae3a53a55e3",
+      "voice": "female",
+      "bytes": 12716
+    },
+    "gu-16-train-word.mp3": {
+      "hash": "343ba2973fc7ea96c20c75a5eeffce4cdf9bc089d9c6a12038115b542de8f0f8",
+      "voice": "female",
+      "bytes": 12332
+    },
+    "gu-17-far-example.mp3": {
+      "hash": "1fd93ab241f5e98bb5ea61994fb16e78ccffe8efbe9ed17b8f3db95e60d613f1",
+      "voice": "female",
+      "bytes": 20204
+    },
+    "gu-17-far-word.mp3": {
+      "hash": "4d31ab92e4293e341aa36cc58b36a328779b3dd660a29a05dcdb92a4bdc18b56",
+      "voice": "female",
+      "bytes": 7148
+    },
+    "gu-17-help-example.mp3": {
+      "hash": "9c61590c8eb89ee1e3fe023e224120299d662a7a8fdca9b1fcb3f71e6ce1aa20",
+      "voice": "female",
+      "bytes": 16748
+    },
+    "gu-17-help-word.mp3": {
+      "hash": "f5cea6b395c6b2ff0d2ffbbd49610c100adf3f99838155ed762e8fc4b3e015f9",
+      "voice": "female",
+      "bytes": 5612
+    },
+    "gu-17-near-example.mp3": {
+      "hash": "84ed4007224c0e672b921e7d33d83ef29df21dc098ebc284b5bb28030f192dd0",
+      "voice": "female",
+      "bytes": 13484
+    },
+    "gu-17-near-word.mp3": {
+      "hash": "e46b21b77a7201ac04867f6842362ce2ce672ff6673c67efe7b7b647a997cb0a",
+      "voice": "female",
+      "bytes": 10220
+    },
+    "gu-17-stop-example.mp3": {
+      "hash": "f77c6690381c7a66666d22b8d085a571bbe9dcb67dec34400f07249dbe04914c",
+      "voice": "female",
+      "bytes": 16748
+    },
+    "gu-17-stop-word.mp3": {
+      "hash": "402348f4f7275fbb7fd4f8b707b493de97b6da59cffdcfaf598162f78ec44b24",
+      "voice": "female",
+      "bytes": 18860
+    },
+    "gu-17-straight-example.mp3": {
+      "hash": "08ccb9c5e2d3c756720ab8aa98537e16ed1347fd197e6f175233d973a77d8c2a",
+      "voice": "female",
+      "bytes": 11372
+    },
+    "gu-17-straight-word.mp3": {
+      "hash": "a9c1497e3e7d4f59c7872cbf5982807b8b0fc830d125d06aff85100109971b54",
+      "voice": "female",
+      "bytes": 5228
+    },
+    "gu-18-bad-example.mp3": {
+      "hash": "589583b58703f98cda24b48e11c8d154c418addbee855f2d7fc007921567296c",
+      "voice": "female",
+      "bytes": 19628
+    },
+    "gu-18-bad-word.mp3": {
+      "hash": "e712dcb2426d112bf4b7b5acf93e69f30979b850ef6f54802cbb0f3589db0a81",
+      "voice": "female",
+      "bytes": 9836
+    },
+    "gu-18-good-example.mp3": {
+      "hash": "fb13f470eee5dc0b60afb8fabaf772ff852c2f3c0a886f3d1d18a93775688cb5",
+      "voice": "female",
+      "bytes": 14060
+    },
+    "gu-18-good-word.mp3": {
+      "hash": "acd0ebba0863f337b856475577e585f9f3d3865176c3e1372decd4f061922786",
+      "voice": "female",
+      "bytes": 13292
+    },
+    "gu-18-happy-example.mp3": {
+      "hash": "36d591437e94e45fd888005faabe86be5dd126475a916368ce5ba5c8d795c4fb",
+      "voice": "female",
+      "bytes": 11372
+    },
+    "gu-18-happy-word.mp3": {
+      "hash": "df4db112efe969e4bec3de8ebdd73f9159e19966d6dd95799aa2510cf23a7e79",
+      "voice": "female",
+      "bytes": 9260
+    },
+    "gu-18-sad-example.mp3": {
+      "hash": "db19940c6ca5cb45b7059da9345bee82b763f6dc0837d42095741be0a74d7e02",
+      "voice": "female",
+      "bytes": 13100
+    },
+    "gu-18-sad-word.mp3": {
+      "hash": "1e42eb708ebd63de702f6d6f317076cb316138fb32b7a5f95f6a5857ce3b119b",
+      "voice": "female",
+      "bytes": 5228
+    },
+    "gu-18-tired-example.mp3": {
+      "hash": "4529bc757a075f77f48cbdd06b3446282956ec60b8cd93ab840b8ee4dec7b201",
+      "voice": "female",
+      "bytes": 12140
+    },
+    "gu-18-tired-word.mp3": {
+      "hash": "a6c319fa12b97e7e63e4d5348ebe3b583e379ed3f5c333258008da2f1df6106b",
+      "voice": "female",
+      "bytes": 14060
+    },
+    "gu-19-dont-understand-example.mp3": {
+      "hash": "a35a4f2cfccc0bbf6674a35c39e65eb3e54dfd9612718b0d259d5964a2818f05",
+      "voice": "female",
+      "bytes": 21356
+    },
+    "gu-19-dont-understand-word.mp3": {
+      "hash": "207a72d2bac74a69da9e75c7c3551e82cff78abf92d6e799c038ccfaf364b7fa",
+      "voice": "female",
+      "bytes": 13676
+    },
+    "gu-19-no-example.mp3": {
+      "hash": "b491aa8fe2de093d305e5a298b264321c7cf90d08484ae4d4e8e0f19e5f245cd",
+      "voice": "female",
+      "bytes": 15404
+    },
+    "gu-19-no-word.mp3": {
+      "hash": "e2f101812d1fadaafd6ef945449f6315fcdc29139d460d429bc14a90fb2641b5",
+      "voice": "female",
+      "bytes": 3692
+    },
+    "gu-19-okay-example.mp3": {
+      "hash": "2e29209b2dd82661b5a537d87cb1d96997f468c8d6a28701ea2e0403258051a4",
+      "voice": "female",
+      "bytes": 13292
+    },
+    "gu-19-okay-word.mp3": {
+      "hash": "c31b5259aca65a3c0cb7da79e54131f6774ebbad708786ff1baf86983a910260",
+      "voice": "female",
+      "bytes": 13676
+    },
+    "gu-19-understand-example.mp3": {
+      "hash": "a0f55ee095e9abd621e8418daf4b0b6b2e130b36e1effc8995dd704e20060652",
+      "voice": "female",
+      "bytes": 12908
+    },
+    "gu-19-understand-word.mp3": {
+      "hash": "6c0d79968e52573407db3805be85655e93d5a59db435a49673a6c40fdbd6490e",
+      "voice": "female",
+      "bytes": 20204
+    },
+    "gu-19-yes-example.mp3": {
+      "hash": "9ae3dbcb35ddb1c6c7fcd54464062cfd12659e8924f036604c0d9c395becbede",
+      "voice": "female",
+      "bytes": 10028
+    },
+    "gu-19-yes-word.mp3": {
+      "hash": "33c2152423dcba746849c649bf8471fd78d78fe9e31fde7fb1b11b9e29d53e48",
+      "voice": "female",
+      "bytes": 3116
+    },
+    "gu-20-call-later-example.mp3": {
+      "hash": "a963173bf4b58b949cd0428330c49d014cb4b6d46c107648f3507eeb16eedc92",
+      "voice": "female",
+      "bytes": 13868
+    },
+    "gu-20-call-later-word.mp3": {
+      "hash": "34f4e9619798b3365e77d4919fa6c589a63902037bd428fb943b2e5b5c9f09f6",
+      "voice": "female",
+      "bytes": 21932
+    },
+    "gu-20-come-here-example.mp3": {
+      "hash": "6ff2f4f2a812b6467a0209663826652dd9487641be33df0c161619f231d7d225",
+      "voice": "female",
+      "bytes": 16172
+    },
+    "gu-20-come-here-word.mp3": {
+      "hash": "006c95286a1870539e053c4262e8c68cdae56d036e2d2fd5e277ea4469b43620",
+      "voice": "female",
+      "bytes": 17324
+    },
+    "gu-20-lets-go-example.mp3": {
+      "hash": "2e29209b2dd82661b5a537d87cb1d96997f468c8d6a28701ea2e0403258051a4",
+      "voice": "female",
+      "bytes": 13292
+    },
+    "gu-20-lets-go-word.mp3": {
+      "hash": "dedf9d68b47fcdcdf1f1c94f27d5edc9b835a2965d20ef9be97bd3ba2fe5b662",
+      "voice": "female",
+      "bytes": 15212
+    },
+    "gu-20-sit-example.mp3": {
+      "hash": "059c70580f6b862c2d1f5a5f7cdb0984e29e47915b84c1c6b2874941e8abe87f",
+      "voice": "female",
+      "bytes": 7148
+    },
+    "gu-20-sit-word.mp3": {
+      "hash": "38926d7fe101f6c185d2741b53056ca2029d7fc641815444bacd29d33e7f185c",
+      "voice": "female",
+      "bytes": 14636
+    },
+    "gu-20-wait-example.mp3": {
+      "hash": "888c4746e85f2b46b745db2739194aade6270cc1532169a55699eba6ef9b80ea",
+      "voice": "female",
+      "bytes": 11372
+    },
+    "gu-20-wait-word.mp3": {
+      "hash": "755931af1329b057455fe68d2c57733a559cc292eda9f46707fd108d66105872",
+      "voice": "female",
+      "bytes": 7148
+    },
+    "gu-21-21-say-hello-a-example.mp3": {
+      "hash": "f320ef29f2b002929767df38327fad6ba12a7181db224f7caa20e75357e2b24d",
+      "voice": "female",
+      "bytes": 6380
+    },
+    "gu-21-21-say-hello-a-word.mp3": {
+      "hash": "f320ef29f2b002929767df38327fad6ba12a7181db224f7caa20e75357e2b24d",
+      "voice": "female",
+      "bytes": 6380
+    },
+    "gu-21-21-say-hello-b-example.mp3": {
+      "hash": "8cab700e29e680c8f557ceb8edc808111d104453a81447c339e6883dd99ac809",
+      "voice": "female",
+      "bytes": 5036
+    },
+    "gu-21-21-say-hello-b-word.mp3": {
+      "hash": "8cab700e29e680c8f557ceb8edc808111d104453a81447c339e6883dd99ac809",
+      "voice": "female",
+      "bytes": 5036
+    },
+    "gu-22-22-answer-how-are-you-a-example.mp3": {
+      "hash": "491c08a133fc960b73e1cb2d165fbbc592eb1588ee290a90661c9d580d593823",
+      "voice": "female",
+      "bytes": 8300
+    },
+    "gu-22-22-answer-how-are-you-a-word.mp3": {
+      "hash": "491c08a133fc960b73e1cb2d165fbbc592eb1588ee290a90661c9d580d593823",
+      "voice": "female",
+      "bytes": 8300
+    },
+    "gu-22-22-answer-how-are-you-b-example.mp3": {
+      "hash": "5aa00a677a94b10e5d5b7b4f80edb7652da47cb117c2bc4d6b059489e73331b8",
+      "voice": "female",
+      "bytes": 7340
+    },
+    "gu-22-22-answer-how-are-you-b-word.mp3": {
+      "hash": "5aa00a677a94b10e5d5b7b4f80edb7652da47cb117c2bc4d6b059489e73331b8",
+      "voice": "female",
+      "bytes": 7340
+    },
+    "gu-23-23-share-your-name-a-example.mp3": {
+      "hash": "3968b6e3256d62ce9775d0d41aedf865aae3cfe0e527bce86842e98e8891bbcb",
+      "voice": "female",
+      "bytes": 11180
+    },
+    "gu-23-23-share-your-name-a-word.mp3": {
+      "hash": "3968b6e3256d62ce9775d0d41aedf865aae3cfe0e527bce86842e98e8891bbcb",
+      "voice": "female",
+      "bytes": 11180
+    },
+    "gu-23-23-share-your-name-b-example.mp3": {
+      "hash": "99d2724fe42b829edb1a353b91d4d2c94dce8dec9cbc6f0e2c1f8e487990ee2c",
+      "voice": "female",
+      "bytes": 12716
+    },
+    "gu-23-23-share-your-name-b-word.mp3": {
+      "hash": "99d2724fe42b829edb1a353b91d4d2c94dce8dec9cbc6f0e2c1f8e487990ee2c",
+      "voice": "female",
+      "bytes": 12716
+    },
+    "gu-24-24-say-where-you-live-a-example.mp3": {
+      "hash": "703085c2ae3082d25f9131e31ca3fa88d3efa9b5f50de689f8ca9fdbe49bb53c",
+      "voice": "female",
+      "bytes": 14252
+    },
+    "gu-24-24-say-where-you-live-a-word.mp3": {
+      "hash": "703085c2ae3082d25f9131e31ca3fa88d3efa9b5f50de689f8ca9fdbe49bb53c",
+      "voice": "female",
+      "bytes": 14252
+    },
+    "gu-24-24-say-where-you-live-b-example.mp3": {
+      "hash": "a6ada5dcb183ba97a9ab9e1423090c1fa8a06e391072a7d496be9fcc47598443",
+      "voice": "female",
+      "bytes": 10220
+    },
+    "gu-24-24-say-where-you-live-b-word.mp3": {
+      "hash": "a6ada5dcb183ba97a9ab9e1423090c1fa8a06e391072a7d496be9fcc47598443",
+      "voice": "female",
+      "bytes": 10220
+    },
+    "gu-25-25-ask-what-this-is-a-example.mp3": {
+      "hash": "f14a0decd706f14ae23e76fdf67341dc71d73eba88f7ba776d2ad2d0bdb30852",
+      "voice": "female",
+      "bytes": 6188
+    },
+    "gu-25-25-ask-what-this-is-a-word.mp3": {
+      "hash": "f14a0decd706f14ae23e76fdf67341dc71d73eba88f7ba776d2ad2d0bdb30852",
+      "voice": "female",
+      "bytes": 6188
+    },
+    "gu-25-25-ask-what-this-is-b-example.mp3": {
+      "hash": "e59223a4526dc604e0188cbcec7a6982c8afbc5dbb722be3fb416a7a0ae472d5",
+      "voice": "female",
+      "bytes": 9260
+    },
+    "gu-25-25-ask-what-this-is-b-word.mp3": {
+      "hash": "e59223a4526dc604e0188cbcec7a6982c8afbc5dbb722be3fb416a7a0ae472d5",
+      "voice": "female",
+      "bytes": 9260
+    },
+    "gu-26-26-ask-for-help-a-example.mp3": {
+      "hash": "d9e95d7f6e70426272deb6bf04f4f0f54e90bc5a9d97b6eff8bed4c2be2ec475",
+      "voice": "female",
+      "bytes": 14444
+    },
+    "gu-26-26-ask-for-help-a-word.mp3": {
+      "hash": "d9e95d7f6e70426272deb6bf04f4f0f54e90bc5a9d97b6eff8bed4c2be2ec475",
+      "voice": "female",
+      "bytes": 14444
+    },
+    "gu-26-26-ask-for-help-b-example.mp3": {
+      "hash": "6cb93207996981f64b9c30ab3431bc922ad929bbe8e457d7a78c81ffdf44441b",
+      "voice": "female",
+      "bytes": 8876
+    },
+    "gu-26-26-ask-for-help-b-word.mp3": {
+      "hash": "6cb93207996981f64b9c30ab3431bc922ad929bbe8e457d7a78c81ffdf44441b",
+      "voice": "female",
+      "bytes": 8876
+    },
+    "gu-27-27-say-thank-you-a-example.mp3": {
+      "hash": "07122411f9a4bca3dabe7b4c7cf64d41be70e2bd69bf11a91d7d89b525da7ecc",
+      "voice": "female",
+      "bytes": 7916
+    },
+    "gu-27-27-say-thank-you-a-word.mp3": {
+      "hash": "07122411f9a4bca3dabe7b4c7cf64d41be70e2bd69bf11a91d7d89b525da7ecc",
+      "voice": "female",
+      "bytes": 7916
+    },
+    "gu-27-27-say-thank-you-b-example.mp3": {
+      "hash": "1ddbf14167f81995f2cd0b0c4718ca83b306ecbcda6ba6fb55cb2f44abf4b9c0",
+      "voice": "female",
+      "bytes": 5228
+    },
+    "gu-27-27-say-thank-you-b-word.mp3": {
+      "hash": "1ddbf14167f81995f2cd0b0c4718ca83b306ecbcda6ba6fb55cb2f44abf4b9c0",
+      "voice": "female",
+      "bytes": 5228
+    },
+    "gu-28-28-apologize-politely-a-example.mp3": {
+      "hash": "fb24cc4ae1f704149a47782a7e2008736d0ce99d08db820a6b84a93dfd42a4fd",
+      "voice": "female",
+      "bytes": 7340
+    },
+    "gu-28-28-apologize-politely-a-word.mp3": {
+      "hash": "fb24cc4ae1f704149a47782a7e2008736d0ce99d08db820a6b84a93dfd42a4fd",
+      "voice": "female",
+      "bytes": 7340
+    },
+    "gu-28-28-apologize-politely-b-example.mp3": {
+      "hash": "feb6195f8c05bcc4354d0abc5692d7858abf09b07516d166d17c3194aced2478",
+      "voice": "female",
+      "bytes": 9644
+    },
+    "gu-28-28-apologize-politely-b-word.mp3": {
+      "hash": "feb6195f8c05bcc4354d0abc5692d7858abf09b07516d166d17c3194aced2478",
+      "voice": "female",
+      "bytes": 9644
+    },
+    "gu-29-29-ask-to-repeat-a-example.mp3": {
+      "hash": "9dec04e9bbe345397738f58c242a399b1df67662c8c2c1edcbaadb675ed9b201",
+      "voice": "female",
+      "bytes": 8684
+    },
+    "gu-29-29-ask-to-repeat-a-word.mp3": {
+      "hash": "9dec04e9bbe345397738f58c242a399b1df67662c8c2c1edcbaadb675ed9b201",
+      "voice": "female",
+      "bytes": 8684
+    },
+    "gu-29-29-ask-to-repeat-b-example.mp3": {
+      "hash": "ef5ed52406394a1327ca462a679ee0f5a633283029ad7f684b2071cc0df69f46",
+      "voice": "female",
+      "bytes": 12716
+    },
+    "gu-29-29-ask-to-repeat-b-word.mp3": {
+      "hash": "ef5ed52406394a1327ca462a679ee0f5a633283029ad7f684b2071cc0df69f46",
+      "voice": "female",
+      "bytes": 12716
+    },
+    "gu-30-30-say-goodbye-a-example.mp3": {
+      "hash": "d6701ae73eefef41c465414ef70461b58b2d914add420c207994613364d7fbf4",
+      "voice": "female",
+      "bytes": 5228
+    },
+    "gu-30-30-say-goodbye-a-word.mp3": {
+      "hash": "d6701ae73eefef41c465414ef70461b58b2d914add420c207994613364d7fbf4",
+      "voice": "female",
+      "bytes": 5228
+    },
+    "gu-30-30-say-goodbye-b-example.mp3": {
+      "hash": "5fe687853cfbd2419cbe25b4b5939be099a8f5e14997bf63b9058419b84e850f",
+      "voice": "female",
+      "bytes": 6764
+    },
+    "gu-30-30-say-goodbye-b-word.mp3": {
+      "hash": "5fe687853cfbd2419cbe25b4b5939be099a8f5e14997bf63b9058419b84e850f",
+      "voice": "female",
+      "bytes": 6764
+    },
+    "gu-31-31-introduce-family-a-example.mp3": {
+      "hash": "44a045cb77e7a4b1b30d6ff085845b05096d361ba3555c171551b7a88c720988",
+      "voice": "female",
+      "bytes": 11564
+    },
+    "gu-31-31-introduce-family-a-word.mp3": {
+      "hash": "44a045cb77e7a4b1b30d6ff085845b05096d361ba3555c171551b7a88c720988",
+      "voice": "female",
+      "bytes": 11564
+    },
+    "gu-31-31-introduce-family-b-example.mp3": {
+      "hash": "d04c19a468b495962574e3b3313d1997722f1504710892099b899fc8bf10bbe0",
+      "voice": "female",
+      "bytes": 12140
+    },
+    "gu-31-31-introduce-family-b-word.mp3": {
+      "hash": "d04c19a468b495962574e3b3313d1997722f1504710892099b899fc8bf10bbe0",
+      "voice": "female",
+      "bytes": 12140
+    },
+    "gu-32-32-count-family-members-a-example.mp3": {
+      "hash": "690e7d01775f877322e761d6dbace6b6768bc0cb0ff895f48e6e59dcacae80af",
+      "voice": "female",
+      "bytes": 23660
+    },
+    "gu-32-32-count-family-members-a-word.mp3": {
+      "hash": "690e7d01775f877322e761d6dbace6b6768bc0cb0ff895f48e6e59dcacae80af",
+      "voice": "female",
+      "bytes": 23660
+    },
+    "gu-32-32-count-family-members-b-example.mp3": {
+      "hash": "e30658fe0c27de81e11e087e9dd67819c073eb8b0974c5e4bdeabb915521dc9f",
+      "voice": "female",
+      "bytes": 20972
+    },
+    "gu-32-32-count-family-members-b-word.mp3": {
+      "hash": "e30658fe0c27de81e11e087e9dd67819c073eb8b0974c5e4bdeabb915521dc9f",
+      "voice": "female",
+      "bytes": 20972
+    },
+    "gu-33-33-ask-who-is-home-a-example.mp3": {
+      "hash": "f18c71eb55a07372931cef8b45dd0351a79e942446fe4d84a70c457880673b3b",
+      "voice": "female",
+      "bytes": 9068
+    },
+    "gu-33-33-ask-who-is-home-a-word.mp3": {
+      "hash": "f18c71eb55a07372931cef8b45dd0351a79e942446fe4d84a70c457880673b3b",
+      "voice": "female",
+      "bytes": 9068
+    },
+    "gu-33-33-ask-who-is-home-b-example.mp3": {
+      "hash": "f4e58255e9ef14957b8dcdc67fe2de0c5049be35c649838a311d08dab19444af",
+      "voice": "female",
+      "bytes": 8876
+    },
+    "gu-33-33-ask-who-is-home-b-word.mp3": {
+      "hash": "f4e58255e9ef14957b8dcdc67fe2de0c5049be35c649838a311d08dab19444af",
+      "voice": "female",
+      "bytes": 8876
+    },
+    "gu-34-34-describe-a-room-a-example.mp3": {
+      "hash": "934770b2b07be40df1de47865428a7f8fcd3a1141386bd73759c3f9e1a6f6cd9",
+      "voice": "female",
+      "bytes": 10028
+    },
+    "gu-34-34-describe-a-room-a-word.mp3": {
+      "hash": "934770b2b07be40df1de47865428a7f8fcd3a1141386bd73759c3f9e1a6f6cd9",
+      "voice": "female",
+      "bytes": 10028
+    },
+    "gu-34-34-describe-a-room-b-example.mp3": {
+      "hash": "ea44b330178b6e46e657e10c31a4e9f124fe5050c64026b08d09b6d957f1e12f",
+      "voice": "female",
+      "bytes": 9644
+    },
+    "gu-34-34-describe-a-room-b-word.mp3": {
+      "hash": "ea44b330178b6e46e657e10c31a4e9f124fe5050c64026b08d09b6d957f1e12f",
+      "voice": "female",
+      "bytes": 9644
+    },
+    "gu-35-35-find-household-items-a-example.mp3": {
+      "hash": "aec64e03eb6575bfa9320fe43b398b9ab0a91f3562e9c777fabef8ac00a60f77",
+      "voice": "female",
+      "bytes": 12140
+    },
+    "gu-35-35-find-household-items-a-word.mp3": {
+      "hash": "aec64e03eb6575bfa9320fe43b398b9ab0a91f3562e9c777fabef8ac00a60f77",
+      "voice": "female",
+      "bytes": 12140
+    },
+    "gu-35-35-find-household-items-b-example.mp3": {
+      "hash": "a5b29f93c4e3a9909ec8a33bba6a16a0d51ddb4f28fd39b91bed2f16366f2e18",
+      "voice": "female",
+      "bytes": 13100
+    },
+    "gu-35-35-find-household-items-b-word.mp3": {
+      "hash": "a5b29f93c4e3a9909ec8a33bba6a16a0d51ddb4f28fd39b91bed2f16366f2e18",
+      "voice": "female",
+      "bytes": 13100
+    },
+    "gu-36-36-talk-about-routines-a-example.mp3": {
+      "hash": "26a7ae01b9e58a76927610ffbf8ee426874d053d87f0c8eb91b8c59ac737963e",
+      "voice": "female",
+      "bytes": 15404
+    },
+    "gu-36-36-talk-about-routines-a-word.mp3": {
+      "hash": "26a7ae01b9e58a76927610ffbf8ee426874d053d87f0c8eb91b8c59ac737963e",
+      "voice": "female",
+      "bytes": 15404
+    },
+    "gu-36-36-talk-about-routines-b-example.mp3": {
+      "hash": "cf037cdc0a6746890f0973aaf26c3eaf881756fd6eecf85a324062af337ae7e2",
+      "voice": "female",
+      "bytes": 14444
+    },
+    "gu-36-36-talk-about-routines-b-word.mp3": {
+      "hash": "cf037cdc0a6746890f0973aaf26c3eaf881756fd6eecf85a324062af337ae7e2",
+      "voice": "female",
+      "bytes": 14444
+    },
+    "gu-37-37-share-housework-a-example.mp3": {
+      "hash": "5d9d7e829b9a063b7bb2ac21ec0e30f40dc16ef3f982923439544bda7c54ec7e",
+      "voice": "female",
+      "bytes": 8684
+    },
+    "gu-37-37-share-housework-a-word.mp3": {
+      "hash": "5d9d7e829b9a063b7bb2ac21ec0e30f40dc16ef3f982923439544bda7c54ec7e",
+      "voice": "female",
+      "bytes": 8684
+    },
+    "gu-37-37-share-housework-b-example.mp3": {
+      "hash": "556bc4864ae3af2434e899c216280173c871713a7a815e293d2112a3ee989663",
+      "voice": "female",
+      "bytes": 12140
+    },
+    "gu-37-37-share-housework-b-word.mp3": {
+      "hash": "556bc4864ae3af2434e899c216280173c871713a7a815e293d2112a3ee989663",
+      "voice": "female",
+      "bytes": 12140
+    },
+    "gu-38-38-welcome-a-guest-a-example.mp3": {
+      "hash": "3adeea34f13bdef30262e78cb866cd0ea08a11ba2e7ce6e353b2eed2d9626ac2",
+      "voice": "female",
+      "bytes": 10412
+    },
+    "gu-38-38-welcome-a-guest-a-word.mp3": {
+      "hash": "3adeea34f13bdef30262e78cb866cd0ea08a11ba2e7ce6e353b2eed2d9626ac2",
+      "voice": "female",
+      "bytes": 10412
+    },
+    "gu-38-38-welcome-a-guest-b-example.mp3": {
+      "hash": "059c70580f6b862c2d1f5a5f7cdb0984e29e47915b84c1c6b2874941e8abe87f",
+      "voice": "female",
+      "bytes": 7148
+    },
+    "gu-38-38-welcome-a-guest-b-word.mp3": {
+      "hash": "059c70580f6b862c2d1f5a5f7cdb0984e29e47915b84c1c6b2874941e8abe87f",
+      "voice": "female",
+      "bytes": 7148
+    },
+    "gu-39-39-ask-about-family-a-example.mp3": {
+      "hash": "c59262f2cb83d95b85bbef0db074d58da06e81c7c41f7ec88bef0e63d6ba1570",
+      "voice": "female",
+      "bytes": 13100
+    },
+    "gu-39-39-ask-about-family-a-word.mp3": {
+      "hash": "c59262f2cb83d95b85bbef0db074d58da06e81c7c41f7ec88bef0e63d6ba1570",
+      "voice": "female",
+      "bytes": 13100
+    },
+    "gu-39-39-ask-about-family-b-example.mp3": {
+      "hash": "3417ef9fb9058cfb75aa773c267f211f069f1796451f3b0fb158b092a7c191e1",
+      "voice": "female",
+      "bytes": 12332
+    },
+    "gu-39-39-ask-about-family-b-word.mp3": {
+      "hash": "3417ef9fb9058cfb75aa773c267f211f069f1796451f3b0fb158b092a7c191e1",
+      "voice": "female",
+      "bytes": 12332
+    },
+    "gu-40-40-make-home-plans-a-example.mp3": {
+      "hash": "eff9fe51f927611f6d9c503f9a2ab4fc2f940bbe9297ab29b0074f24a4ace359",
+      "voice": "female",
+      "bytes": 15596
+    },
+    "gu-40-40-make-home-plans-a-word.mp3": {
+      "hash": "eff9fe51f927611f6d9c503f9a2ab4fc2f940bbe9297ab29b0074f24a4ace359",
+      "voice": "female",
+      "bytes": 15596
+    },
+    "gu-40-40-make-home-plans-b-example.mp3": {
+      "hash": "7430f657a0edf76a41f2305caa202f925d16412e59a8dd4ebdf74db0ca94dc06",
+      "voice": "female",
+      "bytes": 15596
+    },
+    "gu-40-40-make-home-plans-b-word.mp3": {
+      "hash": "7430f657a0edf76a41f2305caa202f925d16412e59a8dd4ebdf74db0ca94dc06",
+      "voice": "female",
+      "bytes": 15596
+    },
+    "gu-41-41-offer-water-a-example.mp3": {
+      "hash": "ec3345fa39adf0afe7b49a0fd9f8385ecc3b5c42ad5ab339a00ea49cec2184c3",
+      "voice": "female",
+      "bytes": 6572
+    },
+    "gu-41-41-offer-water-a-word.mp3": {
+      "hash": "ec3345fa39adf0afe7b49a0fd9f8385ecc3b5c42ad5ab339a00ea49cec2184c3",
+      "voice": "female",
+      "bytes": 6572
+    },
+    "gu-41-41-offer-water-b-example.mp3": {
+      "hash": "5b1377c54cd6615c7bc3126dc06e855165191bee277c2359b492287f43ade1b6",
+      "voice": "female",
+      "bytes": 15980
+    },
+    "gu-41-41-offer-water-b-word.mp3": {
+      "hash": "5b1377c54cd6615c7bc3126dc06e855165191bee277c2359b492287f43ade1b6",
+      "voice": "female",
+      "bytes": 15980
+    },
+    "gu-42-42-offer-tea-a-example.mp3": {
+      "hash": "23e5639d59d956f1bfd656604406e4446617d8577e51a28e78d5228c0216a1d9",
+      "voice": "female",
+      "bytes": 6572
+    },
+    "gu-42-42-offer-tea-a-word.mp3": {
+      "hash": "23e5639d59d956f1bfd656604406e4446617d8577e51a28e78d5228c0216a1d9",
+      "voice": "female",
+      "bytes": 6572
+    },
+    "gu-42-42-offer-tea-b-example.mp3": {
+      "hash": "d25de24c3f371ef942ebeba654422515a220e0279588233b5a20f7b1e9dde53b",
+      "voice": "female",
+      "bytes": 17132
+    },
+    "gu-42-42-offer-tea-b-word.mp3": {
+      "hash": "d25de24c3f371ef942ebeba654422515a220e0279588233b5a20f7b1e9dde53b",
+      "voice": "female",
+      "bytes": 17132
+    },
+    "gu-43-43-ask-about-hunger-a-example.mp3": {
+      "hash": "21c032b72324e537f7aff25275360d7f2d57d14372d4a8363c16bfc0b219d854",
+      "voice": "female",
+      "bytes": 13868
+    },
+    "gu-43-43-ask-about-hunger-a-word.mp3": {
+      "hash": "21c032b72324e537f7aff25275360d7f2d57d14372d4a8363c16bfc0b219d854",
+      "voice": "female",
+      "bytes": 13868
+    },
+    "gu-43-43-ask-about-hunger-b-example.mp3": {
+      "hash": "b31f67f3fbeeb4bf0a290f1a890c744d66a8816770ccb884f04421fa87215870",
+      "voice": "female",
+      "bytes": 19820
+    },
+    "gu-43-43-ask-about-hunger-b-word.mp3": {
+      "hash": "b31f67f3fbeeb4bf0a290f1a890c744d66a8816770ccb884f04421fa87215870",
+      "voice": "female",
+      "bytes": 19820
+    },
+    "gu-44-44-describe-taste-a-example.mp3": {
+      "hash": "8c8ed3abc48af6971cd5a58fda139f8f064e00136d7e0aad0318dcf6e71ea9e3",
+      "voice": "female",
+      "bytes": 9260
+    },
+    "gu-44-44-describe-taste-a-word.mp3": {
+      "hash": "8c8ed3abc48af6971cd5a58fda139f8f064e00136d7e0aad0318dcf6e71ea9e3",
+      "voice": "female",
+      "bytes": 9260
+    },
+    "gu-44-44-describe-taste-b-example.mp3": {
+      "hash": "20cb663ee034f5fb54f6fb821b3a8ce127374ff483f6526ab53f85647530ac14",
+      "voice": "female",
+      "bytes": 15212
+    },
+    "gu-44-44-describe-taste-b-word.mp3": {
+      "hash": "20cb663ee034f5fb54f6fb821b3a8ce127374ff483f6526ab53f85647530ac14",
+      "voice": "female",
+      "bytes": 15212
+    },
+    "gu-45-45-request-less-spice-a-example.mp3": {
+      "hash": "722ae77be60c09bd1cfc772c1d4573e36399126ce6e1b3f5ab55084434d29e50",
+      "voice": "female",
+      "bytes": 13292
+    },
+    "gu-45-45-request-less-spice-a-word.mp3": {
+      "hash": "722ae77be60c09bd1cfc772c1d4573e36399126ce6e1b3f5ab55084434d29e50",
+      "voice": "female",
+      "bytes": 13292
+    },
+    "gu-45-45-request-less-spice-b-example.mp3": {
+      "hash": "3c7b978acdcdb203d4d229d0e6741c161ace35fc79a88f7a822dd396b68130ac",
+      "voice": "female",
+      "bytes": 19436
+    },
+    "gu-45-45-request-less-spice-b-word.mp3": {
+      "hash": "3c7b978acdcdb203d4d229d0e6741c161ace35fc79a88f7a822dd396b68130ac",
+      "voice": "female",
+      "bytes": 19436
+    },
+    "gu-46-46-order-a-meal-a-example.mp3": {
+      "hash": "7ded776a7b244c2ab6caea680c7e517f5458065976ccc375fefa416fd5221b76",
+      "voice": "female",
+      "bytes": 18860
+    },
+    "gu-46-46-order-a-meal-a-word.mp3": {
+      "hash": "7ded776a7b244c2ab6caea680c7e517f5458065976ccc375fefa416fd5221b76",
+      "voice": "female",
+      "bytes": 18860
+    },
+    "gu-46-46-order-a-meal-b-example.mp3": {
+      "hash": "eff2586e8cf1be43b9591d08563ae868621d09a95267e6b603aee8d622dd864e",
+      "voice": "female",
+      "bytes": 12908
+    },
+    "gu-46-46-order-a-meal-b-word.mp3": {
+      "hash": "eff2586e8cf1be43b9591d08563ae868621d09a95267e6b603aee8d622dd864e",
+      "voice": "female",
+      "bytes": 12908
+    },
+    "gu-47-47-ask-for-more-a-example.mp3": {
+      "hash": "58bb41a593166712254c4d9f823ca84aa1a10ef59af9ffeab41c00aa6a714d54",
+      "voice": "female",
+      "bytes": 15980
+    },
+    "gu-47-47-ask-for-more-a-word.mp3": {
+      "hash": "58bb41a593166712254c4d9f823ca84aa1a10ef59af9ffeab41c00aa6a714d54",
+      "voice": "female",
+      "bytes": 15980
+    },
+    "gu-47-47-ask-for-more-b-example.mp3": {
+      "hash": "fe3c871c6b3e0e18a6ea31dfa145710f7081c6d569810f79cc9ec01884f350e0",
+      "voice": "female",
+      "bytes": 10604
+    },
+    "gu-47-47-ask-for-more-b-word.mp3": {
+      "hash": "fe3c871c6b3e0e18a6ea31dfa145710f7081c6d569810f79cc9ec01884f350e0",
+      "voice": "female",
+      "bytes": 10604
+    },
+    "gu-48-48-decline-politely-a-example.mp3": {
+      "hash": "b058b1346c69db450deeba815ca9d814319eb2e456539c35ea24d4c518979276",
+      "voice": "female",
+      "bytes": 10796
+    },
+    "gu-48-48-decline-politely-a-word.mp3": {
+      "hash": "b058b1346c69db450deeba815ca9d814319eb2e456539c35ea24d4c518979276",
+      "voice": "female",
+      "bytes": 10796
+    },
+    "gu-48-48-decline-politely-b-example.mp3": {
+      "hash": "f0463c5b2ea2c2009d8d4b6ef362a26f9cd658b13a9e810a74f4a0bd03f5c6ff",
+      "voice": "female",
+      "bytes": 20972
+    },
+    "gu-48-48-decline-politely-b-word.mp3": {
+      "hash": "f0463c5b2ea2c2009d8d4b6ef362a26f9cd658b13a9e810a74f4a0bd03f5c6ff",
+      "voice": "female",
+      "bytes": 20972
+    },
+    "gu-49-49-ask-for-the-bill-a-example.mp3": {
+      "hash": "facb2731c18eb56c0382654a5c2b99af8bea936d87ca535c1124a886bb44e484",
+      "voice": "female",
+      "bytes": 9836
+    },
+    "gu-49-49-ask-for-the-bill-a-word.mp3": {
+      "hash": "facb2731c18eb56c0382654a5c2b99af8bea936d87ca535c1124a886bb44e484",
+      "voice": "female",
+      "bytes": 9836
+    },
+    "gu-49-49-ask-for-the-bill-b-example.mp3": {
+      "hash": "4874a7d65aecaede861c51b090ee4de2b1f42547704a00fd845b458164cb0d8c",
+      "voice": "female",
+      "bytes": 13292
+    },
+    "gu-49-49-ask-for-the-bill-b-word.mp3": {
+      "hash": "4874a7d65aecaede861c51b090ee4de2b1f42547704a00fd845b458164cb0d8c",
+      "voice": "female",
+      "bytes": 13292
+    },
+    "gu-50-50-praise-the-meal-a-example.mp3": {
+      "hash": "7c7996e8eff6265d22d08fa287c77be38b03dc163414e6feb201a1a4061c8e03",
+      "voice": "female",
+      "bytes": 16556
+    },
+    "gu-50-50-praise-the-meal-a-word.mp3": {
+      "hash": "7c7996e8eff6265d22d08fa287c77be38b03dc163414e6feb201a1a4061c8e03",
+      "voice": "female",
+      "bytes": 16556
+    },
+    "gu-50-50-praise-the-meal-b-example.mp3": {
+      "hash": "68f032a2922f49c42af5693bac95a99818808c6caf7b023df57b945c48883fcb",
+      "voice": "female",
+      "bytes": 16172
+    },
+    "gu-50-50-praise-the-meal-b-word.mp3": {
+      "hash": "68f032a2922f49c42af5693bac95a99818808c6caf7b023df57b945c48883fcb",
+      "voice": "female",
+      "bytes": 16172
+    },
+    "gu-51-51-ask-the-price-a-example.mp3": {
+      "hash": "30d4a743367a35f5eb2dfc9313139422e3a1af0ea3892dea6eebf2c06c589f65",
+      "voice": "female",
+      "bytes": 12140
+    },
+    "gu-51-51-ask-the-price-a-word.mp3": {
+      "hash": "30d4a743367a35f5eb2dfc9313139422e3a1af0ea3892dea6eebf2c06c589f65",
+      "voice": "female",
+      "bytes": 12140
+    },
+    "gu-51-51-ask-the-price-b-example.mp3": {
+      "hash": "489e93701bb93e694694f07be1b28de8754a107459bd94900c813d8b8f3b9ce9",
+      "voice": "female",
+      "bytes": 16556
+    },
+    "gu-51-51-ask-the-price-b-word.mp3": {
+      "hash": "489e93701bb93e694694f07be1b28de8754a107459bd94900c813d8b8f3b9ce9",
+      "voice": "female",
+      "bytes": 16556
+    },
+    "gu-52-52-ask-for-a-size-a-example.mp3": {
+      "hash": "29e9a5a6e07666271e03378d0dd0e14180294bb33fcc3bfdeb63e48ab8522f3d",
+      "voice": "female",
+      "bytes": 17324
+    },
+    "gu-52-52-ask-for-a-size-a-word.mp3": {
+      "hash": "29e9a5a6e07666271e03378d0dd0e14180294bb33fcc3bfdeb63e48ab8522f3d",
+      "voice": "female",
+      "bytes": 17324
+    },
+    "gu-52-52-ask-for-a-size-b-example.mp3": {
+      "hash": "64f48c236c25c03e7eb84fcfb583ebcfc811f7038e870a230d541f25c8530e20",
+      "voice": "female",
+      "bytes": 18860
+    },
+    "gu-52-52-ask-for-a-size-b-word.mp3": {
+      "hash": "64f48c236c25c03e7eb84fcfb583ebcfc811f7038e870a230d541f25c8530e20",
+      "voice": "female",
+      "bytes": 18860
+    },
+    "gu-53-53-choose-a-color-a-example.mp3": {
+      "hash": "25de24b53e6ce4d26c23b4c0c1bb36cd499ceb02696ab6ab82b0888072a24987",
+      "voice": "female",
+      "bytes": 13100
+    },
+    "gu-53-53-choose-a-color-a-word.mp3": {
+      "hash": "25de24b53e6ce4d26c23b4c0c1bb36cd499ceb02696ab6ab82b0888072a24987",
+      "voice": "female",
+      "bytes": 13100
+    },
+    "gu-53-53-choose-a-color-b-example.mp3": {
+      "hash": "ad5d8f11ac7c8a2ba3960ad157f8b21bd27b9cb531bbac80a8cfd4d1afd0b12d",
+      "voice": "female",
+      "bytes": 16940
+    },
+    "gu-53-53-choose-a-color-b-word.mp3": {
+      "hash": "ad5d8f11ac7c8a2ba3960ad157f8b21bd27b9cb531bbac80a8cfd4d1afd0b12d",
+      "voice": "female",
+      "bytes": 16940
+    },
+    "gu-54-54-check-availability-a-example.mp3": {
+      "hash": "e77daf807d3aec05a62050f4c4fccaf61751ef5ce1188b13237827c8e63cf7ac",
+      "voice": "female",
+      "bytes": 13100
+    },
+    "gu-54-54-check-availability-a-word.mp3": {
+      "hash": "e77daf807d3aec05a62050f4c4fccaf61751ef5ce1188b13237827c8e63cf7ac",
+      "voice": "female",
+      "bytes": 13100
+    },
+    "gu-54-54-check-availability-b-example.mp3": {
+      "hash": "06c8d8bf2f8d9dc7ab965d34803b8771b6801b4483e83275739cd23f499cbe78",
+      "voice": "female",
+      "bytes": 11564
+    },
+    "gu-54-54-check-availability-b-word.mp3": {
+      "hash": "06c8d8bf2f8d9dc7ab965d34803b8771b6801b4483e83275739cd23f499cbe78",
+      "voice": "female",
+      "bytes": 11564
+    },
+    "gu-55-55-ask-for-a-quantity-a-example.mp3": {
+      "hash": "03fab9f828a4b3c69d4de7f41a6725cb3f6b085d76057514948fcab66e1a741b",
+      "voice": "female",
+      "bytes": 15020
+    },
+    "gu-55-55-ask-for-a-quantity-a-word.mp3": {
+      "hash": "03fab9f828a4b3c69d4de7f41a6725cb3f6b085d76057514948fcab66e1a741b",
+      "voice": "female",
+      "bytes": 15020
+    },
+    "gu-55-55-ask-for-a-quantity-b-example.mp3": {
+      "hash": "d525c87dda41ae0ce026894032fb291c394c4c0ee1443accf6ccd066def01f63",
+      "voice": "female",
+      "bytes": 11372
+    },
+    "gu-55-55-ask-for-a-quantity-b-word.mp3": {
+      "hash": "d525c87dda41ae0ce026894032fb291c394c4c0ee1443accf6ccd066def01f63",
+      "voice": "female",
+      "bytes": 11372
+    },
+    "gu-56-56-compare-items-a-example.mp3": {
+      "hash": "3e989741cc4f73dce5aa58bec829dd3349820a35aeeecb4bf954632d9daa3499",
+      "voice": "female",
+      "bytes": 17324
+    },
+    "gu-56-56-compare-items-a-word.mp3": {
+      "hash": "3e989741cc4f73dce5aa58bec829dd3349820a35aeeecb4bf954632d9daa3499",
+      "voice": "female",
+      "bytes": 17324
+    },
+    "gu-56-56-compare-items-b-example.mp3": {
+      "hash": "8b47fc6d442a169fed80008b5931ade48b72c3448c08b84236484ddcd1f8deb7",
+      "voice": "female",
+      "bytes": 10988
+    },
+    "gu-56-56-compare-items-b-word.mp3": {
+      "hash": "8b47fc6d442a169fed80008b5931ade48b72c3448c08b84236484ddcd1f8deb7",
+      "voice": "female",
+      "bytes": 10988
+    },
+    "gu-57-57-ask-for-a-discount-a-example.mp3": {
+      "hash": "699ee8f5e091881845e0bb0e8f646115ee794c1d3003c76eab9fa6697649264a",
+      "voice": "female",
+      "bytes": 14636
+    },
+    "gu-57-57-ask-for-a-discount-a-word.mp3": {
+      "hash": "699ee8f5e091881845e0bb0e8f646115ee794c1d3003c76eab9fa6697649264a",
+      "voice": "female",
+      "bytes": 14636
+    },
+    "gu-57-57-ask-for-a-discount-b-example.mp3": {
+      "hash": "4d416259e6d1ee259cb65569039c186f9a4bdef9ba35997ac6d894d63b647744",
+      "voice": "female",
+      "bytes": 11756
+    },
+    "gu-57-57-ask-for-a-discount-b-word.mp3": {
+      "hash": "4d416259e6d1ee259cb65569039c186f9a4bdef9ba35997ac6d894d63b647744",
+      "voice": "female",
+      "bytes": 11756
+    },
+    "gu-58-58-choose-payment-a-example.mp3": {
+      "hash": "e1cdb4207e316ff1d56accbb6f363555af8fe36cfa6002bb33da4ef253f25cfa",
+      "voice": "female",
+      "bytes": 13484
+    },
+    "gu-58-58-choose-payment-a-word.mp3": {
+      "hash": "e1cdb4207e316ff1d56accbb6f363555af8fe36cfa6002bb33da4ef253f25cfa",
+      "voice": "female",
+      "bytes": 13484
+    },
+    "gu-58-58-choose-payment-b-example.mp3": {
+      "hash": "f84f67bb0c0d539f274935d6a3f60c381913332ca2576c71a8076627fd485963",
+      "voice": "female",
+      "bytes": 13484
+    },
+    "gu-58-58-choose-payment-b-word.mp3": {
+      "hash": "f84f67bb0c0d539f274935d6a3f60c381913332ca2576c71a8076627fd485963",
+      "voice": "female",
+      "bytes": 13484
+    },
+    "gu-59-59-request-a-service-a-example.mp3": {
+      "hash": "5b8667eae688bec83c9e238dd5fe8fe1ab68abf6d8ed16254e7f0ed46f162db2",
+      "voice": "female",
+      "bytes": 15212
+    },
+    "gu-59-59-request-a-service-a-word.mp3": {
+      "hash": "5b8667eae688bec83c9e238dd5fe8fe1ab68abf6d8ed16254e7f0ed46f162db2",
+      "voice": "female",
+      "bytes": 15212
+    },
+    "gu-59-59-request-a-service-b-example.mp3": {
+      "hash": "ba03e558311062295a037170111d7529e29d57b093b0d8a17e8df9e5259ae632",
+      "voice": "female",
+      "bytes": 11756
+    },
+    "gu-59-59-request-a-service-b-word.mp3": {
+      "hash": "ba03e558311062295a037170111d7529e29d57b093b0d8a17e8df9e5259ae632",
+      "voice": "female",
+      "bytes": 11756
+    },
+    "gu-60-60-exchange-an-item-a-example.mp3": {
+      "hash": "578615095be053c016963b2f02cdf0775f338c61e65240fe025c42b3b77749ca",
+      "voice": "female",
+      "bytes": 9836
+    },
+    "gu-60-60-exchange-an-item-a-word.mp3": {
+      "hash": "578615095be053c016963b2f02cdf0775f338c61e65240fe025c42b3b77749ca",
+      "voice": "female",
+      "bytes": 9836
+    },
+    "gu-60-60-exchange-an-item-b-example.mp3": {
+      "hash": "8a5c5d6e33bf019177e2eafee71f190b5bfe36f24e57bf237dfe21e1527f726b",
+      "voice": "female",
+      "bytes": 14252
+    },
+    "gu-60-60-exchange-an-item-b-word.mp3": {
+      "hash": "8a5c5d6e33bf019177e2eafee71f190b5bfe36f24e57bf237dfe21e1527f726b",
+      "voice": "female",
+      "bytes": 14252
+    },
+    "gu-61-61-ask-where-a-place-is-a-example.mp3": {
+      "hash": "5f361882f513d6c0962328c30c59194892e25f3f27a9c73076790c851781d83d",
+      "voice": "female",
+      "bytes": 13100
+    },
+    "gu-61-61-ask-where-a-place-is-a-word.mp3": {
+      "hash": "5f361882f513d6c0962328c30c59194892e25f3f27a9c73076790c851781d83d",
+      "voice": "female",
+      "bytes": 13100
+    },
+    "gu-61-61-ask-where-a-place-is-b-example.mp3": {
+      "hash": "24b976c7530d9c918f7568ca7cb7b831613d675d4f050e50436cac413984abd0",
+      "voice": "female",
+      "bytes": 11948
+    },
+    "gu-61-61-ask-where-a-place-is-b-word.mp3": {
+      "hash": "24b976c7530d9c918f7568ca7cb7b831613d675d4f050e50436cac413984abd0",
+      "voice": "female",
+      "bytes": 11948
+    },
+    "gu-62-62-follow-basic-directions-a-example.mp3": {
+      "hash": "4a9d47539d27b61e3a77e823c32409cb553150e6a9a7e244c5da43d4ea503eb7",
+      "voice": "female",
+      "bytes": 16748
+    },
+    "gu-62-62-follow-basic-directions-a-word.mp3": {
+      "hash": "4a9d47539d27b61e3a77e823c32409cb553150e6a9a7e244c5da43d4ea503eb7",
+      "voice": "female",
+      "bytes": 16748
+    },
+    "gu-62-62-follow-basic-directions-b-example.mp3": {
+      "hash": "41836bf6aeaa7d4ad3a2bba81707f5d09ab8107ddf3e20e4b9734b70dd4a17b4",
+      "voice": "female",
+      "bytes": 17132
+    },
+    "gu-62-62-follow-basic-directions-b-word.mp3": {
+      "hash": "41836bf6aeaa7d4ad3a2bba81707f5d09ab8107ddf3e20e4b9734b70dd4a17b4",
+      "voice": "female",
+      "bytes": 17132
+    },
+    "gu-63-63-check-the-right-bus-a-example.mp3": {
+      "hash": "536a757554e0754a30a0452ddab0af353fae656e678d61a1b3e9bab1c0089e1e",
+      "voice": "female",
+      "bytes": 16172
+    },
+    "gu-63-63-check-the-right-bus-a-word.mp3": {
+      "hash": "536a757554e0754a30a0452ddab0af353fae656e678d61a1b3e9bab1c0089e1e",
+      "voice": "female",
+      "bytes": 16172
+    },
+    "gu-63-63-check-the-right-bus-b-example.mp3": {
+      "hash": "2e81177b1bf8ca6fd2d803fc9c4b7a2431d9e08432a326c55b6ba531a5f9261c",
+      "voice": "female",
+      "bytes": 15596
+    },
+    "gu-63-63-check-the-right-bus-b-word.mp3": {
+      "hash": "2e81177b1bf8ca6fd2d803fc9c4b7a2431d9e08432a326c55b6ba531a5f9261c",
+      "voice": "female",
+      "bytes": 15596
+    },
+    "gu-64-64-buy-a-ticket-a-example.mp3": {
+      "hash": "89d4847c2951040cd85fdcad60120672f23abb72b62974069a3a2da4afc83aab",
+      "voice": "female",
+      "bytes": 27308
+    },
+    "gu-64-64-buy-a-ticket-a-word.mp3": {
+      "hash": "89d4847c2951040cd85fdcad60120672f23abb72b62974069a3a2da4afc83aab",
+      "voice": "female",
+      "bytes": 27308
+    },
+    "gu-64-64-buy-a-ticket-b-example.mp3": {
+      "hash": "26e39fe9f487d7daa62dca1b409c4d72e89af86b0186a7dce3a8372bea06bd96",
+      "voice": "female",
+      "bytes": 21740
+    },
+    "gu-64-64-buy-a-ticket-b-word.mp3": {
+      "hash": "26e39fe9f487d7daa62dca1b409c4d72e89af86b0186a7dce3a8372bea06bd96",
+      "voice": "female",
+      "bytes": 21740
+    },
+    "gu-65-65-ask-departure-time-a-example.mp3": {
+      "hash": "22dce0bb31992c0763028de33d03710889df591faaa29dbfb44cd8e96eb69937",
+      "voice": "female",
+      "bytes": 17324
+    },
+    "gu-65-65-ask-departure-time-a-word.mp3": {
+      "hash": "22dce0bb31992c0763028de33d03710889df591faaa29dbfb44cd8e96eb69937",
+      "voice": "female",
+      "bytes": 17324
+    },
+    "gu-65-65-ask-departure-time-b-example.mp3": {
+      "hash": "571f1db1ca0f415bf9fe150932e0df7aef9a40ca6f329a8a4ebc5f83b1d9d99b",
+      "voice": "female",
+      "bytes": 18860
+    },
+    "gu-65-65-ask-departure-time-b-word.mp3": {
+      "hash": "571f1db1ca0f415bf9fe150932e0df7aef9a40ca6f329a8a4ebc5f83b1d9d99b",
+      "voice": "female",
+      "bytes": 18860
+    },
+    "gu-66-66-tell-a-driver-destination-a-example.mp3": {
+      "hash": "07c7a4afc17c901cd62f1365e725712e8084747e57cebd4f97615fa496e3bf64",
+      "voice": "female",
+      "bytes": 14252
+    },
+    "gu-66-66-tell-a-driver-destination-a-word.mp3": {
+      "hash": "07c7a4afc17c901cd62f1365e725712e8084747e57cebd4f97615fa496e3bf64",
+      "voice": "female",
+      "bytes": 14252
+    },
+    "gu-66-66-tell-a-driver-destination-b-example.mp3": {
+      "hash": "224e7902c0cb51598437ca8339ecf3d298e8e876889591a38686137664c01c77",
+      "voice": "female",
+      "bytes": 14252
+    },
+    "gu-66-66-tell-a-driver-destination-b-word.mp3": {
+      "hash": "224e7902c0cb51598437ca8339ecf3d298e8e876889591a38686137664c01c77",
+      "voice": "female",
+      "bytes": 14252
+    },
+    "gu-67-67-clarify-distance-a-example.mp3": {
+      "hash": "e23d3f34cdac1f09df176e6e9c310f06b3f7ea6be73a74eab5b92d25a88515eb",
+      "voice": "female",
+      "bytes": 13100
+    },
+    "gu-67-67-clarify-distance-a-word.mp3": {
+      "hash": "e23d3f34cdac1f09df176e6e9c310f06b3f7ea6be73a74eab5b92d25a88515eb",
+      "voice": "female",
+      "bytes": 13100
+    },
+    "gu-67-67-clarify-distance-b-example.mp3": {
+      "hash": "261c57daba4788206a135cde23a30ba8b25273afec1e144b78aac5372bb47622",
+      "voice": "female",
+      "bytes": 19244
+    },
+    "gu-67-67-clarify-distance-b-word.mp3": {
+      "hash": "261c57daba4788206a135cde23a30ba8b25273afec1e144b78aac5372bb47622",
+      "voice": "female",
+      "bytes": 19244
+    },
+    "gu-68-68-handle-a-wrong-turn-a-example.mp3": {
+      "hash": "280671b60a282757f0b5dfe4034fd8c28a93817732ab7e5c971f2dae2c557be7",
+      "voice": "female",
+      "bytes": 14060
+    },
+    "gu-68-68-handle-a-wrong-turn-a-word.mp3": {
+      "hash": "280671b60a282757f0b5dfe4034fd8c28a93817732ab7e5c971f2dae2c557be7",
+      "voice": "female",
+      "bytes": 14060
+    },
+    "gu-68-68-handle-a-wrong-turn-b-example.mp3": {
+      "hash": "2a5005c632791a3ad877b50c93341281bd2d4e0120d93d1688f2acee5b84c18e",
+      "voice": "female",
+      "bytes": 16556
+    },
+    "gu-68-68-handle-a-wrong-turn-b-word.mp3": {
+      "hash": "2a5005c632791a3ad877b50c93341281bd2d4e0120d93d1688f2acee5b84c18e",
+      "voice": "female",
+      "bytes": 16556
+    },
+    "gu-69-69-report-a-delay-a-example.mp3": {
+      "hash": "1e12fc61cad85706d52e0db417242adff1b9d8fadab3a4e69fbc78ca45d83b5f",
+      "voice": "female",
+      "bytes": 15020
+    },
+    "gu-69-69-report-a-delay-a-word.mp3": {
+      "hash": "1e12fc61cad85706d52e0db417242adff1b9d8fadab3a4e69fbc78ca45d83b5f",
+      "voice": "female",
+      "bytes": 15020
+    },
+    "gu-69-69-report-a-delay-b-example.mp3": {
+      "hash": "f7a194572640448dc4bc2d0fa07751c35da1aab723e8af5e47fbdf1262d9f044",
+      "voice": "female",
+      "bytes": 17324
+    },
+    "gu-69-69-report-a-delay-b-word.mp3": {
+      "hash": "f7a194572640448dc4bc2d0fa07751c35da1aab723e8af5e47fbdf1262d9f044",
+      "voice": "female",
+      "bytes": 17324
+    },
+    "gu-70-70-confirm-arrival-a-example.mp3": {
+      "hash": "99dabe7b156d5b328df710c36e7b8948a672bb5209879c320f1f2213259d9e60",
+      "voice": "female",
+      "bytes": 13676
+    },
+    "gu-70-70-confirm-arrival-a-word.mp3": {
+      "hash": "99dabe7b156d5b328df710c36e7b8948a672bb5209879c320f1f2213259d9e60",
+      "voice": "female",
+      "bytes": 13676
+    },
+    "gu-70-70-confirm-arrival-b-example.mp3": {
+      "hash": "24eac9019b8bc9ebd3d626497086ec886bf87268b70ed544cf5beea76fc64c4b",
+      "voice": "female",
+      "bytes": 12908
+    },
+    "gu-70-70-confirm-arrival-b-word.mp3": {
+      "hash": "24eac9019b8bc9ebd3d626497086ec886bf87268b70ed544cf5beea76fc64c4b",
+      "voice": "female",
+      "bytes": 12908
+    },
+    "gu-71-feeling-today-a-example.mp3": {
+      "hash": "6586b27cba5b3a1d912742a8affed06cc98d9bc765392bdfb9ef95241646ab7f",
+      "voice": "female",
+      "bytes": 15788
+    },
+    "gu-71-feeling-today-a-word.mp3": {
+      "hash": "6586b27cba5b3a1d912742a8affed06cc98d9bc765392bdfb9ef95241646ab7f",
+      "voice": "female",
+      "bytes": 15788
+    },
+    "gu-71-feeling-today-b-example.mp3": {
+      "hash": "87b215ea208299fcdd5d67fb083d40ccca0b4dabca6343289b58880853b87f01",
+      "voice": "female",
+      "bytes": 13676
+    },
+    "gu-71-feeling-today-b-word.mp3": {
+      "hash": "87b215ea208299fcdd5d67fb083d40ccca0b4dabca6343289b58880853b87f01",
+      "voice": "female",
+      "bytes": 13676
+    },
+    "gu-72-headache-rest-a-example.mp3": {
+      "hash": "10aff4a5d06870db7c2f7a5ebbdd1980b221b9c6d7b4e4873f56db7cfa3e10a2",
+      "voice": "female",
+      "bytes": 12140
+    },
+    "gu-72-headache-rest-a-word.mp3": {
+      "hash": "10aff4a5d06870db7c2f7a5ebbdd1980b221b9c6d7b4e4873f56db7cfa3e10a2",
+      "voice": "female",
+      "bytes": 12140
+    },
+    "gu-72-headache-rest-b-example.mp3": {
+      "hash": "33961da1dc5e1d13c15f6d25c983e55b37ab47ff0b872699c68246cf5bff2c82",
+      "voice": "female",
+      "bytes": 13292
+    },
+    "gu-72-headache-rest-b-word.mp3": {
+      "hash": "33961da1dc5e1d13c15f6d25c983e55b37ab47ff0b872699c68246cf5bff2c82",
+      "voice": "female",
+      "bytes": 13292
+    },
+    "gu-73-cold-symptoms-a-example.mp3": {
+      "hash": "20abc8f9f5879cca2424b5ebbea2e8b80609845d1d8259e577556b9902adf115",
+      "voice": "female",
+      "bytes": 14444
+    },
+    "gu-73-cold-symptoms-a-word.mp3": {
+      "hash": "20abc8f9f5879cca2424b5ebbea2e8b80609845d1d8259e577556b9902adf115",
+      "voice": "female",
+      "bytes": 14444
+    },
+    "gu-73-cold-symptoms-b-example.mp3": {
+      "hash": "d916cc8cff960b83bb4c0305638631c5301e82dee01f7d77715e5c6e663d78aa",
+      "voice": "female",
+      "bytes": 14252
+    },
+    "gu-73-cold-symptoms-b-word.mp3": {
+      "hash": "d916cc8cff960b83bb4c0305638631c5301e82dee01f7d77715e5c6e663d78aa",
+      "voice": "female",
+      "bytes": 14252
+    },
+    "gu-74-medicine-advice-a-example.mp3": {
+      "hash": "66b58dcd6baf1018b67a5c4646f99d15c59588d49ac91f52c4e82aeb0027f6be",
+      "voice": "female",
+      "bytes": 14060
+    },
+    "gu-74-medicine-advice-a-word.mp3": {
+      "hash": "66b58dcd6baf1018b67a5c4646f99d15c59588d49ac91f52c4e82aeb0027f6be",
+      "voice": "female",
+      "bytes": 14060
+    },
+    "gu-74-medicine-advice-b-example.mp3": {
+      "hash": "81b089a3947ec19846f6bda7cb999c02ddc67771047141981efbbdf4d60071ed",
+      "voice": "female",
+      "bytes": 15596
+    },
+    "gu-74-medicine-advice-b-word.mp3": {
+      "hash": "81b089a3947ec19846f6bda7cb999c02ddc67771047141981efbbdf4d60071ed",
+      "voice": "female",
+      "bytes": 15596
+    },
+    "gu-75-doctor-appointment-a-example.mp3": {
+      "hash": "8f5105ca189bfd681893a195bb3e8d39c87447167878631ec9ec64128e99cca9",
+      "voice": "female",
+      "bytes": 16364
+    },
+    "gu-75-doctor-appointment-a-word.mp3": {
+      "hash": "8f5105ca189bfd681893a195bb3e8d39c87447167878631ec9ec64128e99cca9",
+      "voice": "female",
+      "bytes": 16364
+    },
+    "gu-75-doctor-appointment-b-example.mp3": {
+      "hash": "c1db7b9c701e0bda4f1767927ca9e9f479e97102f5ccb3279f8f9ed470700aea",
+      "voice": "female",
+      "bytes": 17132
+    },
+    "gu-75-doctor-appointment-b-word.mp3": {
+      "hash": "c1db7b9c701e0bda4f1767927ca9e9f479e97102f5ccb3279f8f9ed470700aea",
+      "voice": "female",
+      "bytes": 17132
+    },
+    "gu-76-food-allergy-a-example.mp3": {
+      "hash": "027059495a5541090e60f976ed5a867dd145850b98fab920615b9bb9b77b02ab",
+      "voice": "female",
+      "bytes": 21740
+    },
+    "gu-76-food-allergy-a-word.mp3": {
+      "hash": "027059495a5541090e60f976ed5a867dd145850b98fab920615b9bb9b77b02ab",
+      "voice": "female",
+      "bytes": 21740
+    },
+    "gu-76-food-allergy-b-example.mp3": {
+      "hash": "6b90745a8ad512f450702693b6dc5995c1d6472bbb18a5c1522cbfbbc78a74bd",
+      "voice": "female",
+      "bytes": 15596
+    },
+    "gu-76-food-allergy-b-word.mp3": {
+      "hash": "6b90745a8ad512f450702693b6dc5995c1d6472bbb18a5c1522cbfbbc78a74bd",
+      "voice": "female",
+      "bytes": 15596
+    },
+    "gu-77-tired-stressed-a-example.mp3": {
+      "hash": "0e6e9790a57f3d9da83a1b539c08dc0e19bd66ac11330378777813a7656775b6",
+      "voice": "female",
+      "bytes": 17132
+    },
+    "gu-77-tired-stressed-a-word.mp3": {
+      "hash": "0e6e9790a57f3d9da83a1b539c08dc0e19bd66ac11330378777813a7656775b6",
+      "voice": "female",
+      "bytes": 17132
+    },
+    "gu-77-tired-stressed-b-example.mp3": {
+      "hash": "13df9efb0a7f7f49cbd5ee4379a17a97c3a2cc292c5f5c13854f6096be12937b",
+      "voice": "female",
+      "bytes": 16940
+    },
+    "gu-77-tired-stressed-b-word.mp3": {
+      "hash": "13df9efb0a7f7f49cbd5ee4379a17a97c3a2cc292c5f5c13854f6096be12937b",
+      "voice": "female",
+      "bytes": 16940
+    },
+    "gu-78-cheer-someone-a-example.mp3": {
+      "hash": "4a66728b17d1731bd8b859a6157ef3e5ef35fd0ccf13080bc63d1a1a7d479678",
+      "voice": "female",
+      "bytes": 20012
+    },
+    "gu-78-cheer-someone-a-word.mp3": {
+      "hash": "4a66728b17d1731bd8b859a6157ef3e5ef35fd0ccf13080bc63d1a1a7d479678",
+      "voice": "female",
+      "bytes": 20012
+    },
+    "gu-78-cheer-someone-b-example.mp3": {
+      "hash": "808e12d05aa98512fe6e782c06f8956db1b3e3dbbdc31275dca4601a588f6dfa",
+      "voice": "female",
+      "bytes": 16364
+    },
+    "gu-78-cheer-someone-b-word.mp3": {
+      "hash": "808e12d05aa98512fe6e782c06f8956db1b3e3dbbdc31275dca4601a588f6dfa",
+      "voice": "female",
+      "bytes": 16364
+    },
+    "gu-79-feeling-better-a-example.mp3": {
+      "hash": "5611c04e5c4b47484b240e8e69f2170351b442851028e169b803bb0f9849684e",
+      "voice": "female",
+      "bytes": 17516
+    },
+    "gu-79-feeling-better-a-word.mp3": {
+      "hash": "5611c04e5c4b47484b240e8e69f2170351b442851028e169b803bb0f9849684e",
+      "voice": "female",
+      "bytes": 17516
+    },
+    "gu-79-feeling-better-b-example.mp3": {
+      "hash": "ac809e3633ec39da79d27b3b9fcba231c76e7d4e3b8235408c4639cc7d4c760a",
+      "voice": "female",
+      "bytes": 15980
+    },
+    "gu-79-feeling-better-b-word.mp3": {
+      "hash": "ac809e3633ec39da79d27b3b9fcba231c76e7d4e3b8235408c4639cc7d4c760a",
+      "voice": "female",
+      "bytes": 15980
+    },
+    "gu-80-health-follow-up-a-example.mp3": {
+      "hash": "ece4a85fcf4f8b2747bcc96710acd5141d240d3d396426adb0b876ec19008f28",
+      "voice": "female",
+      "bytes": 24236
+    },
+    "gu-80-health-follow-up-a-word.mp3": {
+      "hash": "ece4a85fcf4f8b2747bcc96710acd5141d240d3d396426adb0b876ec19008f28",
+      "voice": "female",
+      "bytes": 24236
+    },
+    "gu-80-health-follow-up-b-example.mp3": {
+      "hash": "b0bf8216768bb3f47c35d895a35ede8294b0f7603fa2c8e5f339e5f46855f1bc",
+      "voice": "female",
+      "bytes": 15212
+    },
+    "gu-80-health-follow-up-b-word.mp3": {
+      "hash": "b0bf8216768bb3f47c35d895a35ede8294b0f7603fa2c8e5f339e5f46855f1bc",
+      "voice": "female",
+      "bytes": 15212
+    },
+    "gu-81-answering-phone-a-example.mp3": {
+      "hash": "8a9e62d7beb0897e697beeda3e8193d6f850686dc8cc9049f74a7b53d4fe44cb",
+      "voice": "female",
+      "bytes": 18284
+    },
+    "gu-81-answering-phone-a-word.mp3": {
+      "hash": "8a9e62d7beb0897e697beeda3e8193d6f850686dc8cc9049f74a7b53d4fe44cb",
+      "voice": "female",
+      "bytes": 18284
+    },
+    "gu-81-answering-phone-b-example.mp3": {
+      "hash": "762871380a1015d4a6619f00275bcc33678d746842ebab6e730cd8f5e098ade7",
+      "voice": "female",
+      "bytes": 11180
+    },
+    "gu-81-answering-phone-b-word.mp3": {
+      "hash": "762871380a1015d4a6619f00275bcc33678d746842ebab6e730cd8f5e098ade7",
+      "voice": "female",
+      "bytes": 11180
+    },
+    "gu-82-wrong-number-a-example.mp3": {
+      "hash": "df80a03d9118460fdc01445509b8feceac1b488b0d843f94199017eb9d1a7ed3",
+      "voice": "female",
+      "bytes": 24236
+    },
+    "gu-82-wrong-number-a-word.mp3": {
+      "hash": "df80a03d9118460fdc01445509b8feceac1b488b0d843f94199017eb9d1a7ed3",
+      "voice": "female",
+      "bytes": 24236
+    },
+    "gu-82-wrong-number-b-example.mp3": {
+      "hash": "feb6195f8c05bcc4354d0abc5692d7858abf09b07516d166d17c3194aced2478",
+      "voice": "female",
+      "bytes": 9644
+    },
+    "gu-82-wrong-number-b-word.mp3": {
+      "hash": "feb6195f8c05bcc4354d0abc5692d7858abf09b07516d166d17c3194aced2478",
+      "voice": "female",
+      "bytes": 9644
+    },
+    "gu-83-leave-message-a-example.mp3": {
+      "hash": "59c2e241be6728fd85f908572a66856645fd5ac9aa0b03c473f1a0ddfbec1483",
+      "voice": "female",
+      "bytes": 18092
+    },
+    "gu-83-leave-message-a-word.mp3": {
+      "hash": "59c2e241be6728fd85f908572a66856645fd5ac9aa0b03c473f1a0ddfbec1483",
+      "voice": "female",
+      "bytes": 18092
+    },
+    "gu-83-leave-message-b-example.mp3": {
+      "hash": "e3761a476d0d5bd229fa5163cc6865b58b04b33204c88c61866d063bc3960355",
+      "voice": "female",
+      "bytes": 16364
+    },
+    "gu-83-leave-message-b-word.mp3": {
+      "hash": "e3761a476d0d5bd229fa5163cc6865b58b04b33204c88c61866d063bc3960355",
+      "voice": "female",
+      "bytes": 16364
+    },
+    "gu-84-invite-tea-a-example.mp3": {
+      "hash": "a21b8f9e3f8d5b0de40a59efac5dc6dec7d9f0843c455fc9628d0f0bd9feb814",
+      "voice": "female",
+      "bytes": 16556
+    },
+    "gu-84-invite-tea-a-word.mp3": {
+      "hash": "a21b8f9e3f8d5b0de40a59efac5dc6dec7d9f0843c455fc9628d0f0bd9feb814",
+      "voice": "female",
+      "bytes": 16556
+    },
+    "gu-84-invite-tea-b-example.mp3": {
+      "hash": "e4f66f758b84de70998a26d0d28b05ecba37feb06493d5df2f9f9da8b9231426",
+      "voice": "female",
+      "bytes": 15788
+    },
+    "gu-84-invite-tea-b-word.mp3": {
+      "hash": "e4f66f758b84de70998a26d0d28b05ecba37feb06493d5df2f9f9da8b9231426",
+      "voice": "female",
+      "bytes": 15788
+    },
+    "gu-85-decline-invitation-a-example.mp3": {
+      "hash": "96299af5d6ad710b9f073eab4eee1a263ba4f4f3f77381ebc739330dd7fbd91a",
+      "voice": "female",
+      "bytes": 18860
+    },
+    "gu-85-decline-invitation-a-word.mp3": {
+      "hash": "96299af5d6ad710b9f073eab4eee1a263ba4f4f3f77381ebc739330dd7fbd91a",
+      "voice": "female",
+      "bytes": 18860
+    },
+    "gu-85-decline-invitation-b-example.mp3": {
+      "hash": "3b828a410807d159b9d0c9271772dbb5261517250692e64e3979fc83f88f5056",
+      "voice": "female",
+      "bytes": 15980
+    },
+    "gu-85-decline-invitation-b-word.mp3": {
+      "hash": "3b828a410807d159b9d0c9271772dbb5261517250692e64e3979fc83f88f5056",
+      "voice": "female",
+      "bytes": 15980
+    },
+    "gu-86-confirm-plans-a-example.mp3": {
+      "hash": "4fface32a4378122f088035b61e4a99a96381f44a71bb599da09d1ccdc69551d",
+      "voice": "female",
+      "bytes": 17516
+    },
+    "gu-86-confirm-plans-a-word.mp3": {
+      "hash": "4fface32a4378122f088035b61e4a99a96381f44a71bb599da09d1ccdc69551d",
+      "voice": "female",
+      "bytes": 17516
+    },
+    "gu-86-confirm-plans-b-example.mp3": {
+      "hash": "337c572ebec4641d51bc14cfa7f6c1913e33ae03a190f4d57e5ff0b7b7c929e7",
+      "voice": "female",
+      "bytes": 17324
+    },
+    "gu-86-confirm-plans-b-word.mp3": {
+      "hash": "337c572ebec4641d51bc14cfa7f6c1913e33ae03a190f4d57e5ff0b7b7c929e7",
+      "voice": "female",
+      "bytes": 17324
+    },
+    "gu-87-running-late-a-example.mp3": {
+      "hash": "e05301d6e4c251a3ae8a2ab3acd6d48bdb606eb8a228afec25e6801130c2ddef",
+      "voice": "female",
+      "bytes": 22700
+    },
+    "gu-87-running-late-a-word.mp3": {
+      "hash": "e05301d6e4c251a3ae8a2ab3acd6d48bdb606eb8a228afec25e6801130c2ddef",
+      "voice": "female",
+      "bytes": 22700
+    },
+    "gu-87-running-late-b-example.mp3": {
+      "hash": "5b32e4b5928d562868a98ea955dd23fde81cde410f28a7cd60124bc6f332b9d8",
+      "voice": "female",
+      "bytes": 15020
+    },
+    "gu-87-running-late-b-word.mp3": {
+      "hash": "5b32e4b5928d562868a98ea955dd23fde81cde410f28a7cd60124bc6f332b9d8",
+      "voice": "female",
+      "bytes": 15020
+    },
+    "gu-88-change-location-a-example.mp3": {
+      "hash": "3f3317813a5306aae6b496ddbaec7098a1673fe6fb44a9005d1cfad737d9dcc9",
+      "voice": "female",
+      "bytes": 12716
+    },
+    "gu-88-change-location-a-word.mp3": {
+      "hash": "3f3317813a5306aae6b496ddbaec7098a1673fe6fb44a9005d1cfad737d9dcc9",
+      "voice": "female",
+      "bytes": 12716
+    },
+    "gu-88-change-location-b-example.mp3": {
+      "hash": "11e68f66eb77d6422637f48bd82d48180702710705336c6f8f621cd8f9b1c185",
+      "voice": "female",
+      "bytes": 20012
+    },
+    "gu-88-change-location-b-word.mp3": {
+      "hash": "11e68f66eb77d6422637f48bd82d48180702710705336c6f8f621cd8f9b1c185",
+      "voice": "female",
+      "bytes": 20012
+    },
+    "gu-89-group-plan-a-example.mp3": {
+      "hash": "9c5c1c1ee721b1dfa10f31100db02a3fa3863bccf861e1af420fb744bbf3844f",
+      "voice": "female",
+      "bytes": 15980
+    },
+    "gu-89-group-plan-a-word.mp3": {
+      "hash": "9c5c1c1ee721b1dfa10f31100db02a3fa3863bccf861e1af420fb744bbf3844f",
+      "voice": "female",
+      "bytes": 15980
+    },
+    "gu-89-group-plan-b-example.mp3": {
+      "hash": "766d9fd57d4b5678e49bb4fd5e5b4b575ce893e290ecdfb6c475ea4382af3b49",
+      "voice": "female",
+      "bytes": 20588
+    },
+    "gu-89-group-plan-b-word.mp3": {
+      "hash": "766d9fd57d4b5678e49bb4fd5e5b4b575ce893e290ecdfb6c475ea4382af3b49",
+      "voice": "female",
+      "bytes": 20588
+    },
+    "gu-90-reschedule-call-a-example.mp3": {
+      "hash": "ddf96eea27a8b504b9907fbcfc083a4ea42c57b7ed3ab559692f9f38889c96a3",
+      "voice": "female",
+      "bytes": 29420
+    },
+    "gu-90-reschedule-call-a-word.mp3": {
+      "hash": "ddf96eea27a8b504b9907fbcfc083a4ea42c57b7ed3ab559692f9f38889c96a3",
+      "voice": "female",
+      "bytes": 29420
+    },
+    "gu-90-reschedule-call-b-example.mp3": {
+      "hash": "e43926f6de0bb836ae976338ccbae726774267683455e970fae0adc3ce9baac2",
+      "voice": "female",
+      "bytes": 15596
+    },
+    "gu-90-reschedule-call-b-word.mp3": {
+      "hash": "e43926f6de0bb836ae976338ccbae726774267683455e970fae0adc3ce9baac2",
+      "voice": "female",
+      "bytes": 15596
+    },
+    "gu-91-describe-person-a-example.mp3": {
+      "hash": "446d5a5e8f5b8150f621596ef6017204d2021ecec349761aa0c8893d794497e5",
+      "voice": "female",
+      "bytes": 24620
+    },
+    "gu-91-describe-person-a-word.mp3": {
+      "hash": "446d5a5e8f5b8150f621596ef6017204d2021ecec349761aa0c8893d794497e5",
+      "voice": "female",
+      "bytes": 24620
+    },
+    "gu-91-describe-person-b-example.mp3": {
+      "hash": "be178d11ca0026d18f0f96c510802cbe2eabb729ae838bb599a9381072f24ed7",
+      "voice": "female",
+      "bytes": 15788
+    },
+    "gu-91-describe-person-b-word.mp3": {
+      "hash": "be178d11ca0026d18f0f96c510802cbe2eabb729ae838bb599a9381072f24ed7",
+      "voice": "female",
+      "bytes": 15788
+    },
+    "gu-92-describe-home-a-example.mp3": {
+      "hash": "2e8448a868fb8c6570343955fbbb39692d6dad3345a7d6faab991cfdf61793a6",
+      "voice": "female",
+      "bytes": 21932
+    },
+    "gu-92-describe-home-a-word.mp3": {
+      "hash": "2e8448a868fb8c6570343955fbbb39692d6dad3345a7d6faab991cfdf61793a6",
+      "voice": "female",
+      "bytes": 21932
+    },
+    "gu-92-describe-home-b-example.mp3": {
+      "hash": "01612af5edbd0de6e6b5615941bdf3111d21626731ad076b7a32153d46dcbf5f",
+      "voice": "female",
+      "bytes": 22316
+    },
+    "gu-92-describe-home-b-word.mp3": {
+      "hash": "01612af5edbd0de6e6b5615941bdf3111d21626731ad076b7a32153d46dcbf5f",
+      "voice": "female",
+      "bytes": 22316
+    },
+    "gu-93-lost-object-a-example.mp3": {
+      "hash": "ee112a53d7ad29e76fb8949bedbbf5bb059aeb318f81741bcbc739f7781757b5",
+      "voice": "female",
+      "bytes": 21740
+    },
+    "gu-93-lost-object-a-word.mp3": {
+      "hash": "ee112a53d7ad29e76fb8949bedbbf5bb059aeb318f81741bcbc739f7781757b5",
+      "voice": "female",
+      "bytes": 21740
+    },
+    "gu-93-lost-object-b-example.mp3": {
+      "hash": "c3a612c8f158b63699e39993eb7a476d5c2f4d149014bd146fafa88ad856dc9a",
+      "voice": "female",
+      "bytes": 18284
+    },
+    "gu-93-lost-object-b-word.mp3": {
+      "hash": "c3a612c8f158b63699e39993eb7a476d5c2f4d149014bd146fafa88ad856dc9a",
+      "voice": "female",
+      "bytes": 18284
+    },
+    "gu-94-neighborhood-change-a-example.mp3": {
+      "hash": "5c6e91343f2113bf1413f66a61df14a97b8bb7020083c51e1fe7925d05da5e69",
+      "voice": "female",
+      "bytes": 19052
+    },
+    "gu-94-neighborhood-change-a-word.mp3": {
+      "hash": "5c6e91343f2113bf1413f66a61df14a97b8bb7020083c51e1fe7925d05da5e69",
+      "voice": "female",
+      "bytes": 19052
+    },
+    "gu-94-neighborhood-change-b-example.mp3": {
+      "hash": "0b7bddd5a19e2fc2bf18c5d986b611a9b4d45ab21c4732a248a2ee6260f915db",
+      "voice": "female",
+      "bytes": 19628
+    },
+    "gu-94-neighborhood-change-b-word.mp3": {
+      "hash": "0b7bddd5a19e2fc2bf18c5d986b611a9b4d45ab21c4732a248a2ee6260f915db",
+      "voice": "female",
+      "bytes": 19628
+    },
+    "gu-95-weekend-story-a-example.mp3": {
+      "hash": "55e84ab3d7ab07b75eb1c0d80e12f0c1d6cbe18e7825833ddf23e29ea169bb28",
+      "voice": "female",
+      "bytes": 16172
+    },
+    "gu-95-weekend-story-a-word.mp3": {
+      "hash": "55e84ab3d7ab07b75eb1c0d80e12f0c1d6cbe18e7825833ddf23e29ea169bb28",
+      "voice": "female",
+      "bytes": 16172
+    },
+    "gu-95-weekend-story-b-example.mp3": {
+      "hash": "e9226e6e8ab0a8f78cb75bf0ff88ae49e1e60e21a7a8798a0567231e534a10cc",
+      "voice": "female",
+      "bytes": 26540
+    },
+    "gu-95-weekend-story-b-word.mp3": {
+      "hash": "e9226e6e8ab0a8f78cb75bf0ff88ae49e1e60e21a7a8798a0567231e534a10cc",
+      "voice": "female",
+      "bytes": 26540
+    },
+    "gu-96-funny-mistake-a-example.mp3": {
+      "hash": "82ea8f1cc396c79af101e263e54b96d312266e1fe6e6d8e9c85d872d71620f0d",
+      "voice": "female",
+      "bytes": 18476
+    },
+    "gu-96-funny-mistake-a-word.mp3": {
+      "hash": "82ea8f1cc396c79af101e263e54b96d312266e1fe6e6d8e9c85d872d71620f0d",
+      "voice": "female",
+      "bytes": 18476
+    },
+    "gu-96-funny-mistake-b-example.mp3": {
+      "hash": "4ffc3b44f71fbdc97541f877b57be0f0e13091a3f47ee2ddb263b3d586b157f6",
+      "voice": "female",
+      "bytes": 21932
+    },
+    "gu-96-funny-mistake-b-word.mp3": {
+      "hash": "4ffc3b44f71fbdc97541f877b57be0f0e13091a3f47ee2ddb263b3d586b157f6",
+      "voice": "female",
+      "bytes": 21932
+    },
+    "gu-97-unexpected-visitor-a-example.mp3": {
+      "hash": "c339b80f87296a627e2f127a9d4300e57e8c1a700d4d74c6fe177c80599bbb89",
+      "voice": "female",
+      "bytes": 22316
+    },
+    "gu-97-unexpected-visitor-a-word.mp3": {
+      "hash": "c339b80f87296a627e2f127a9d4300e57e8c1a700d4d74c6fe177c80599bbb89",
+      "voice": "female",
+      "bytes": 22316
+    },
+    "gu-97-unexpected-visitor-b-example.mp3": {
+      "hash": "cc5da822c32ab5ad5d7f8cdd021d9f54a32cd0efbb4015f59cab2a465b7a3f49",
+      "voice": "female",
+      "bytes": 16748
+    },
+    "gu-97-unexpected-visitor-b-word.mp3": {
+      "hash": "cc5da822c32ab5ad5d7f8cdd021d9f54a32cd0efbb4015f59cab2a465b7a3f49",
+      "voice": "female",
+      "bytes": 16748
+    },
+    "gu-98-explain-route-a-example.mp3": {
+      "hash": "088702ecb71a33fec28eafb29ec35d6151fc90aa6fe2c93c312c11b32b1dcc63",
+      "voice": "female",
+      "bytes": 19820
+    },
+    "gu-98-explain-route-a-word.mp3": {
+      "hash": "088702ecb71a33fec28eafb29ec35d6151fc90aa6fe2c93c312c11b32b1dcc63",
+      "voice": "female",
+      "bytes": 19820
+    },
+    "gu-98-explain-route-b-example.mp3": {
+      "hash": "3c1c325b130ef5d63ba1d61760865be89c35d9f071a483ec146cdea1e2abeeef",
+      "voice": "female",
+      "bytes": 23852
+    },
+    "gu-98-explain-route-b-word.mp3": {
+      "hash": "3c1c325b130ef5d63ba1d61760865be89c35d9f071a483ec146cdea1e2abeeef",
+      "voice": "female",
+      "bytes": 23852
+    },
+    "gu-99-story-clarification-a-example.mp3": {
+      "hash": "09524555ac5c51412ca2edcc570119dcf4b92fd605d85e0c382f8704557fe211",
+      "voice": "female",
+      "bytes": 17324
+    },
+    "gu-99-story-clarification-a-word.mp3": {
+      "hash": "09524555ac5c51412ca2edcc570119dcf4b92fd605d85e0c382f8704557fe211",
+      "voice": "female",
+      "bytes": 17324
+    },
+    "gu-99-story-clarification-b-example.mp3": {
+      "hash": "428683876f003d07beccacdfc53b2c5423fd3caa02517b3853d628061f44c2ba",
+      "voice": "female",
+      "bytes": 22892
+    },
+    "gu-99-story-clarification-b-word.mp3": {
+      "hash": "428683876f003d07beccacdfc53b2c5423fd3caa02517b3853d628061f44c2ba",
+      "voice": "female",
+      "bytes": 22892
+    }
+  }
 }

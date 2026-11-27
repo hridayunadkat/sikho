@@ -47,6 +47,7 @@ interface AppContextValue {
     vocabularyIds: string[],
     accuracy: number,
     xp: number,
+    metadata?: Pick<LessonCompletion, "objectivesMet" | "rolePlayScore">,
   ) => Promise<LessonCompletion>;
   toggleFavorite: (vocabularyId: string) => Promise<void>;
   refresh: () => Promise<void>;
@@ -192,6 +193,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       vocabularyIds: string[],
       accuracy: number,
       xp: number,
+      metadata?: Pick<LessonCompletion, "objectivesMet" | "rolePlayScore">,
     ) => {
       if (!db) throw new Error("Local database is unavailable.");
       const database = db;
@@ -212,6 +214,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         localDate,
         xp,
         accuracy,
+        ...metadata,
       };
       await database.transaction("rw", database.completions, database.events, async () => {
         await database.completions.put(completion);

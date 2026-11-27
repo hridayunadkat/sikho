@@ -1,4 +1,7 @@
-const CACHE = "vaato-shell-v4";
+const CACHE = "sikho-shell-v5";
+const DOWNLOADS_CACHE = "sikho-downloads-v2";
+const AUDIO_CACHE = "sikho-audio-v2";
+const PERSISTENT_CACHES = new Set([CACHE, DOWNLOADS_CACHE, AUDIO_CACHE]);
 const OFFLINE_URL = "/offline";
 const SHELL = ["/", "/today", "/learn", "/vocabulary", "/profile", OFFLINE_URL];
 
@@ -31,7 +34,11 @@ self.addEventListener("activate", (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))),
+        Promise.all(
+          keys
+            .filter((key) => !PERSISTENT_CACHES.has(key))
+            .map((key) => caches.delete(key)),
+        ),
       ),
   );
   self.clients.claim();
@@ -43,7 +50,7 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname === "/api/audio") {
     event.respondWith(
-      caches.open("vaato-audio-v1").then(async (cache) => {
+      caches.open(AUDIO_CACHE).then(async (cache) => {
         const cached = await cache.match(event.request);
         if (cached) return cached;
         const response = await fetch(event.request);

@@ -67,6 +67,8 @@ export interface LessonCompletion {
   localDate: string;
   xp: number;
   accuracy: number;
+  objectivesMet?: string[];
+  rolePlayScore?: number;
 }
 
 export const defaultPreferences = (): UserPreferences => ({

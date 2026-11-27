@@ -3,36 +3,20 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Check, Heart, Lightbulb, X } from "lucide-react";
+import { ArrowLeft, Check, Heart, Lightbulb, MessageCircle, X } from "lucide-react";
 import { useApp } from "@/components/app-provider";
 import { AudioButton } from "@/components/audio-button";
 import {
   curriculum,
   vocabularyById,
+  type Activity,
   type Lesson,
   type VocabularyItem,
 } from "@/content";
-import { isDue } from "@/lib/srs/sm2";
 
 type LessonWithItems = Lesson & { items: VocabularyItem[] };
-type ExerciseKind =
-  | "meaning"
-  | "reverse"
-  | "listen"
-  | "match"
-  | "arrange"
-  | "flashcard"
-  | "typing";
-
-const kinds: ExerciseKind[] = [
-  "meaning",
-  "reverse",
-  "listen",
-  "match",
-  "arrange",
-  "flashcard",
-  "typing",
-];
+type Phase = "intro" | "drill" | "dialogue" | "roleplay" | "summary";
+type Result = "correct" | "incorrect" | null;
 
 const normalized = (value: string) =>
   value
@@ -42,156 +26,188 @@ const normalized = (value: string) =>
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 
-function optionsFor(item: VocabularyItem, index: number, field: "english" | "gujarati") {
-  const candidates = curriculum.items
-    .filter((candidate) => candidate.id !== item.id)
-    .slice((index * 3) % Math.max(1, curriculum.items.length - 4));
-  const seen = new Set([item[field]]);
-  const distractors = candidates.filter((candidate) => {
-    if (seen.has(candidate[field])) return false;
-    seen.add(candidate[field]);
-    return true;
-  }).slice(0, 3);
-  return [...distractors.map((candidate) => candidate[field]), item[field]].sort(
-    (a, b) => (a.length * 7 + index) % 11 - (b.length * 7 + index) % 11,
+function optionsFor(item: VocabularyItem, answer: string, index: number) {
+  const field = answer === item.gujarati ? "gujarati" : "english";
+  const pool = curriculum.items.filter(
+    (candidate) => candidate.id !== item.id && candidate[field] !== answer,
+  );
+  const start = (index * 7) % Math.max(1, pool.length);
+  const distractors: string[] = [];
+  for (let offset = 0; offset < pool.length && distractors.length < 3; offset += 1) {
+    const value = pool[(start + offset) % pool.length][field];
+    if (!distractors.includes(value)) distractors.push(value);
+  }
+  return [...distractors, answer].sort((a, b) =>
+    ((a.charCodeAt(0) + index) % 7) - ((b.charCodeAt(0) + index) % 7)
   );
 }
 
+const drillKinds = new Set<Activity["kind"]>([
+  "meaning",
+  "reverse",
+  "listen",
+  "arrange",
+  "typing",
+]);
+
 export function LessonPlayer({ lesson }: { lesson: LessonWithItems }) {
   const router = useRouter();
-  const { preferences, vocabulary, introduceWords, reviewWord, completeLesson } = useApp();
-  const [phase, setPhase] = useState<"intro" | "exercise" | "summary">("intro");
-  const [index, setIndex] = useState(0);
+  const { preferences, introduceWords, reviewWord, completeLesson } = useApp();
+  const [phase, setPhase] = useState<Phase>("intro");
+  const [introIndex, setIntroIndex] = useState(0);
+  const [activityIndex, setActivityIndex] = useState(0);
+  const [dialogueIndex, setDialogueIndex] = useState(0);
   const [selected, setSelected] = useState("");
-  const [result, setResult] = useState<"correct" | "incorrect" | null>(null);
-  const [correctCount, setCorrectCount] = useState(0);
+  const [arranged, setArranged] = useState<number[]>([]);
   const [revealed, setRevealed] = useState(false);
-  const [arranged, setArranged] = useState<string[]>([]);
+  const [result, setResult] = useState<Result>(null);
+  const [correctCount, setCorrectCount] = useState(0);
+  const [scoredCount, setScoredCount] = useState(0);
   const [finished, setFinished] = useState(false);
-  const practiceItems = useMemo(() => {
-    const lessonIds = new Set(lesson.itemIds);
-    const due = vocabulary
-      .filter((progress) => isDue(progress.schedule) && !lessonIds.has(progress.vocabularyId))
-      .map((progress) => vocabularyById.get(progress.vocabularyId))
-      .filter((entry): entry is VocabularyItem => Boolean(entry))
-      .slice(0, 3);
-    return [...due, ...lesson.items];
-  }, [lesson.itemIds, lesson.items, vocabulary]);
-  const item =
+
+  const drillActivities = useMemo(
+    () => lesson.activities.filter((activity) => drillKinds.has(activity.kind)),
+    [lesson.activities],
+  );
+  const activity = drillActivities[activityIndex] ?? drillActivities[0];
+  const activityItem = activity?.itemId
+    ? vocabularyById.get(activity.itemId)
+    : undefined;
+  const item: VocabularyItem =
     phase === "intro"
-      ? lesson.items[index % lesson.items.length]
-      : practiceItems[index % practiceItems.length];
-  const kind = kinds[index % kinds.length];
-  const totalExercises = Math.max(7, practiceItems.length);
-  const progress =
-    phase === "intro"
-      ? ((index + 1) / lesson.items.length) * 35
-      : 35 + ((index + 1) / totalExercises) * 65;
+      ? lesson.items[introIndex % lesson.items.length]
+      : activityItem ?? lesson.items[0];
+  const sentenceTokens = useMemo(
+    () => item.exampleGujarati.replace(/[.,?!।]/g, "").split(/\s+/).filter(Boolean),
+    [item.exampleGujarati],
+  );
+  const shuffledTokenIndexes = useMemo(
+    () =>
+      sentenceTokens
+        .map((_, index) => index)
+        .sort((a, b) => ((sentenceTokens[a].charCodeAt(0) + a) % 7) - ((sentenceTokens[b].charCodeAt(0) + b) % 7)),
+    [sentenceTokens],
+  );
+  const dialogueTurn = lesson.dialogue?.turns[dialogueIndex];
+  const activityChoices = useMemo(() => {
+    if (!activity) return [];
+    return activity.options ?? optionsFor(item, activity.answer, activityIndex);
+  }, [activity, activityIndex, item]);
+  const dialogueChoices = useMemo(() => {
+    if (!dialogueTurn) return [];
+    return [dialogueTurn.gujarati, "મને ફરી કહેશો?", "મને ખબર નથી."].sort(
+      (a, b) => (a.length % 3) - (b.length % 3),
+    );
+  }, [dialogueTurn]);
 
   useEffect(() => {
     void introduceWords(lesson.itemIds);
   }, [introduceWords, lesson.itemIds]);
 
-  useEffect(() => {
-    if (!result || !preferences.autoPlayAudio) return;
-    const play = async () => {
-      const response = await fetch(
-        item.audio.wordUrl ??
-          `/api/audio?text=${encodeURIComponent(item.gujarati)}`,
-      ).catch(() => null);
-      if (response?.ok) {
-        const url = URL.createObjectURL(await response.blob());
-        const audio = new Audio(url);
-        audio.onended = () => URL.revokeObjectURL(url);
-        await audio.play().catch(() => URL.revokeObjectURL(url));
-        return;
-      }
-      if ("speechSynthesis" in window) {
-        const voice = speechSynthesis
-          .getVoices()
-          .find((candidate) => candidate.lang.toLowerCase().startsWith("gu"));
-        if (voice) {
-          const utterance = new SpeechSynthesisUtterance(item.gujarati);
-          utterance.lang = "gu-IN";
-          utterance.voice = voice;
-          speechSynthesis.speak(utterance);
-        }
-      }
-    };
-    void play();
-  }, [
-    item.audio.wordUrl,
-    item.gujarati,
-    preferences.autoPlayAudio,
-    result,
-  ]);
-
-  const choices = useMemo(
-    () =>
-      optionsFor(
-        item,
-        index,
-        kind === "meaning" || kind === "listen" || kind === "match"
-          ? "english"
-          : "gujarati",
-      ),
-    [index, item, kind],
-  );
-  const sentenceTokens = useMemo(
-    () => item.exampleGujarati.replace(/[.,?!।]/g, "").split(/\s+/).filter(Boolean),
-    [item.exampleGujarati],
-  );
-  const shuffledTokens = useMemo(
-    () => [...sentenceTokens].sort((a, b) => (a.charCodeAt(0) % 5) - (b.charCodeAt(0) % 5)),
-    [sentenceTokens],
-  );
-
-  const check = async () => {
-    let correct = false;
-    if (kind === "meaning" || kind === "listen" || kind === "match") {
-      correct = selected === item.english;
-    } else if (kind === "reverse") {
-      correct = selected === item.gujarati;
-    } else if (kind === "typing") {
-      const accepted = [item.transliteration, ...item.acceptedRomanVariants].map(normalized);
-      correct = accepted.includes(normalized(selected));
-    } else if (kind === "arrange") {
-      correct = arranged.join(" ") === sentenceTokens.join(" ");
-    } else {
-      correct = selected === "remembered";
-    }
-    setResult(correct ? "correct" : "incorrect");
-    if (correct) setCorrectCount((value) => value + 1);
-    await reviewWord(item.id, correct ? 4 : 1, correct);
+  const resetAnswer = () => {
+    setSelected("");
+    setArranged([]);
+    setRevealed(false);
+    setResult(null);
   };
 
-  const next = async () => {
-    setSelected("");
-    setResult(null);
-    setRevealed(false);
-    setArranged([]);
-    if (phase === "intro") {
-      if (index + 1 < lesson.items.length) setIndex(index + 1);
-      else {
-        setIndex(0);
-        setPhase("exercise");
-      }
-      return;
-    }
-    if (index + 1 < totalExercises) {
-      setIndex(index + 1);
-      return;
-    }
+  const complete = async () => {
     if (!finished) {
-      const accuracy = Math.round((correctCount / totalExercises) * 100);
-      await completeLesson(lesson.id, lesson.itemIds, accuracy, 20 + correctCount * 2);
+      const accuracy = scoredCount
+        ? Math.round((correctCount / scoredCount) * 100)
+        : 100;
+      await completeLesson(
+        lesson.id,
+        lesson.itemIds,
+        accuracy,
+        20 + correctCount * 2,
+        {
+          objectivesMet: accuracy >= 70 ? lesson.objectives : [],
+          rolePlayScore: lesson.rolePlay ? accuracy : undefined,
+        },
+      );
       setFinished(true);
     }
     setPhase("summary");
   };
 
+  const checkActivity = async () => {
+    if (!activity) return;
+    let correct = false;
+    if (activity.kind === "typing") {
+      const accepted = [
+        activity.answer,
+        item.transliteration,
+        ...item.acceptedRomanVariants,
+      ].map(normalized);
+      correct = accepted.includes(normalized(selected));
+    } else if (activity.kind === "arrange") {
+      correct =
+        arranged.map((index) => sentenceTokens[index]).join(" ") ===
+        sentenceTokens.join(" ");
+    } else {
+      correct = selected === activity.answer;
+    }
+    setResult(correct ? "correct" : "incorrect");
+    setScoredCount((value) => value + 1);
+    if (correct) setCorrectCount((value) => value + 1);
+    await reviewWord(item.id, correct ? 4 : 1, correct);
+  };
+
+  const continueAfterActivity = () => {
+    resetAnswer();
+    if (activityIndex + 1 < drillActivities.length) {
+      setActivityIndex((value) => value + 1);
+    } else if (lesson.dialogue) {
+      setPhase("dialogue");
+    } else if (lesson.rolePlay) {
+      setPhase("roleplay");
+    } else {
+      void complete();
+    }
+  };
+
+  const checkDialogue = () => {
+    if (!dialogueTurn) return;
+    const correct = selected === dialogueTurn.gujarati;
+    setResult(correct ? "correct" : "incorrect");
+    setScoredCount((value) => value + 1);
+    if (correct) setCorrectCount((value) => value + 1);
+  };
+
+  const continueDialogue = () => {
+    resetAnswer();
+    if (!lesson.dialogue || dialogueIndex + 1 >= lesson.dialogue.turns.length) {
+      if (lesson.rolePlay) setPhase("roleplay");
+      else void complete();
+      return;
+    }
+    setDialogueIndex((value) => value + 1);
+  };
+
+  const checkRolePlay = () => {
+    const choice = lesson.rolePlay?.choices[Number(selected)];
+    if (!choice) return;
+    setResult(choice.correct ? "correct" : "incorrect");
+    setScoredCount((value) => value + 1);
+    if (choice.correct) setCorrectCount((value) => value + 1);
+  };
+
+  const progress =
+    phase === "intro"
+      ? ((introIndex + 1) / lesson.items.length) * 25
+      : phase === "drill"
+        ? 25 + ((activityIndex + 1) / Math.max(1, drillActivities.length)) * 35
+        : phase === "dialogue"
+          ? 60 + ((dialogueIndex + 1) / Math.max(1, lesson.dialogue?.turns.length ?? 1)) * 30
+          : phase === "roleplay"
+            ? 95
+            : 100;
+
   if (phase === "summary") {
-    const accuracy = Math.round((correctCount / totalExercises) * 100);
+    const accuracy = scoredCount
+      ? Math.round((correctCount / scoredCount) * 100)
+      : 100;
     return (
       <main className="page flex min-h-dvh flex-col justify-center text-center">
         <div className="mx-auto mb-6 grid size-28 place-items-center rounded-full bg-[color-mix(in_srgb,var(--yellow)_28%,var(--surface))]">
@@ -199,12 +215,14 @@ export function LessonPlayer({ lesson }: { lesson: LessonWithItems }) {
         </div>
         <p className="eyebrow mb-2">Lesson complete</p>
         <h1 className="text-4xl font-black">Saras! Great work.</h1>
-        <p className="mt-3 text-muted">You practiced {lesson.items.length} useful phrases.</p>
+        <p className="mt-3 text-muted">
+          You practiced {lesson.objectives[0].toLowerCase()}
+        </p>
         <div className="my-8 grid grid-cols-3 gap-3">
           {[
             [`${accuracy}%`, "Accuracy"],
             [`+${20 + correctCount * 2}`, "XP"],
-            [`${lesson.items.length}`, "Introduced"],
+            [`${lesson.items.length}`, "Phrases"],
           ].map(([value, label]) => (
             <div className="card p-4" key={label}>
               <p className="text-xl font-black text-teal">{value}</p>
@@ -218,9 +236,13 @@ export function LessonPlayer({ lesson }: { lesson: LessonWithItems }) {
         <button
           className="button-ghost mt-3"
           onClick={() => {
-            setIndex(0);
+            setIntroIndex(0);
+            setActivityIndex(0);
+            setDialogueIndex(0);
             setCorrectCount(0);
+            setScoredCount(0);
             setFinished(false);
+            resetAnswer();
             setPhase("intro");
           }}
         >
@@ -248,9 +270,11 @@ export function LessonPlayer({ lesson }: { lesson: LessonWithItems }) {
         </span>
       </header>
 
-      {phase === "intro" ? (
+      {phase === "intro" && (
         <section className="flex flex-1 flex-col">
-          <p className="eyebrow">New phrase {index + 1} of {lesson.items.length}</p>
+          <p className="eyebrow">
+            New phrase {introIndex + 1} of {lesson.items.length}
+          </p>
           <h1 className="mt-2 text-2xl font-black">Listen and get familiar</h1>
           <div className="card my-auto p-6 text-center">
             <AudioButton
@@ -266,159 +290,266 @@ export function LessonPlayer({ lesson }: { lesson: LessonWithItems }) {
               <p className="mt-3 text-xl font-bold text-teal">{item.transliteration}</p>
             )}
             {preferences.showPronunciation && (
-              <p className="mt-1 text-sm text-muted">Sounds like “{item.pronunciation}”</p>
+              <p className="mt-1 text-sm text-muted">
+                Sounds like “{item.pronunciation}”
+              </p>
             )}
             <p className="mt-6 text-lg font-black">{item.english}</p>
-            <div className="mt-6 rounded-2xl bg-[var(--surface-2)] p-4 text-left text-sm leading-6">
-              <p className="gujarati font-bold">{item.exampleGujarati}</p>
-              <p className="text-muted">{item.exampleTransliteration}</p>
-              <p>{item.exampleEnglish}</p>
-            </div>
           </div>
-          <button className="button-primary w-full" onClick={() => void next()}>
+          <button
+            className="button-primary w-full"
+            onClick={() => {
+              if (introIndex + 1 < lesson.items.length) {
+                setIntroIndex((value) => value + 1);
+              } else {
+                setIntroIndex(0);
+                setPhase("drill");
+              }
+            }}
+          >
             Got it
           </button>
         </section>
-      ) : (
-        <section className="flex flex-1 flex-col">
-          <p className="eyebrow">Practice {index + 1} of {totalExercises}</p>
-          <h1 className="mt-2 text-2xl font-black">
-            {kind === "meaning" && "What does this mean?"}
-            {kind === "reverse" && "Choose the Gujarati phrase"}
-            {kind === "listen" && "Listen and choose"}
-            {kind === "match" && "Match the phrase"}
-            {kind === "arrange" && "Build the sentence"}
-            {kind === "flashcard" && "Do you remember this?"}
-            {kind === "typing" && "Type it in Roman letters"}
-          </h1>
+      )}
 
+      {phase === "drill" && activity && (
+        <section className="flex flex-1 flex-col">
+          <p className="eyebrow">
+            Practice {activityIndex + 1} of {drillActivities.length}
+          </p>
+          <h1 className="mt-2 text-2xl font-black">{activity.prompt}</h1>
           <div className="my-7 flex flex-1 flex-col justify-center">
-            {kind === "listen" ? (
-              <div className="mb-7 text-center">
+            {activity.kind === "listen" && (
+              <div className="mb-6 text-center">
                 <AudioButton
                   text={item.gujarati}
                   label="Play listening question"
                   src={item.audio.wordUrl}
                   showSlow
                 />
-                {!revealed && (
-                  <button className="button-ghost mt-2 w-full text-sm" onClick={() => setRevealed(true)}>
-                    <Lightbulb size={17} /> Show pronunciation hint
-                  </button>
+                <button
+                  className="button-ghost mt-2 w-full text-sm"
+                  onClick={() => setRevealed(true)}
+                >
+                  <Lightbulb size={17} /> Show hint
+                </button>
+                {revealed && (
+                  <p className="mt-2 text-sm text-muted">{item.transliteration}</p>
                 )}
-                {revealed && <p className="mt-2 text-sm text-muted">{item.transliteration}</p>}
               </div>
-            ) : kind === "reverse" ? (
-              <p className="mb-7 text-center text-2xl font-black">{item.english}</p>
-            ) : kind === "arrange" ? (
+            )}
+            {activity.kind === "typing" ? (
+              <input
+                className="field"
+                value={selected}
+                onChange={(event) => setSelected(event.target.value)}
+                placeholder="Type without a Gujarati keyboard"
+                autoCapitalize="none"
+                autoCorrect="off"
+              />
+            ) : activity.kind === "arrange" ? (
               <>
-                <p className="mb-4 text-center font-bold">{item.exampleEnglish}</p>
-                <div className="mb-5 min-h-16 rounded-2xl border border-dashed p-3" style={{ borderColor: "var(--border)" }}>
-                  {arranged.map((token, tokenIndex) => (
+                <div className="mb-5 min-h-16 rounded-2xl border border-dashed p-3">
+                  {arranged.map((tokenIndex) => (
                     <button
                       className="m-1 rounded-xl bg-teal px-3 py-2 font-bold text-white"
-                      key={`${token}-${tokenIndex}`}
-                      onClick={() => setArranged(arranged.filter((_, i) => i !== tokenIndex))}
+                      key={tokenIndex}
+                      onClick={() =>
+                        setArranged((values) =>
+                          values.filter((value) => value !== tokenIndex),
+                        )
+                      }
                     >
-                      {token}
+                      {sentenceTokens[tokenIndex]}
                     </button>
                   ))}
                 </div>
                 <div className="text-center">
-                  {shuffledTokens.map((token, tokenIndex) => (
-                    <button
-                      className="choice m-1 inline-block w-auto"
-                      key={`${token}-${tokenIndex}`}
-                      onClick={() => setArranged([...arranged, token])}
-                    >
-                      {token}
-                    </button>
-                  ))}
+                  {shuffledTokenIndexes
+                    .filter((tokenIndex) => !arranged.includes(tokenIndex))
+                    .map((tokenIndex) => (
+                      <button
+                        className="choice m-1 inline-block w-auto"
+                        key={tokenIndex}
+                        onClick={() =>
+                          setArranged((values) => [...values, tokenIndex])
+                        }
+                      >
+                        {sentenceTokens[tokenIndex]}
+                      </button>
+                    ))}
                 </div>
-              </>
-            ) : kind === "flashcard" ? (
-              <div className="card p-7 text-center">
-                <p className="gujarati text-4xl font-black">{item.gujarati}</p>
-                {revealed ? (
-                  <div className="mt-5">
-                    <p className="text-xl font-black">{item.english}</p>
-                    <p className="text-muted">{item.transliteration}</p>
-                    <div className="mt-6 grid grid-cols-2 gap-3">
-                      <button className="choice text-center" onClick={() => setSelected("forgot")}>Again</button>
-                      <button className="choice choice-selected text-center" onClick={() => setSelected("remembered")}>Remembered</button>
-                    </div>
-                  </div>
-                ) : (
-                  <button className="button-secondary mt-7" onClick={() => setRevealed(true)}>
-                    Reveal answer
-                  </button>
-                )}
-              </div>
-            ) : kind === "typing" ? (
-              <>
-                <p className="gujarati mb-6 text-center text-4xl font-black">{item.gujarati}</p>
-                <input
-                  className="field"
-                  value={selected}
-                  onChange={(event) => setSelected(event.target.value)}
-                  placeholder="Type without a Gujarati keyboard"
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                />
-                <p className="mt-3 text-xs leading-5 text-muted">
-                  Common spelling variants are accepted. Diacritics are optional.
-                </p>
               </>
             ) : (
-              <>
-                <p className="gujarati mb-7 text-center text-4xl font-black">
-                  {item.gujarati}
-                </p>
-                <div className="grid gap-3">
-                  {choices.map((choice) => (
-                    <button
-                      key={choice}
-                      className={`choice ${selected === choice ? "choice-selected" : ""}`}
-                      onClick={() => setSelected(choice)}
-                    >
-                      {choice}
-                    </button>
-                  ))}
-                </div>
-              </>
+              <div className="grid gap-3">
+                {activityChoices.map((choice) => (
+                  <button
+                    key={choice}
+                    className={`choice ${selected === choice ? "choice-selected" : ""}`}
+                    onClick={() => setSelected(choice)}
+                  >
+                    {choice}
+                  </button>
+                ))}
+              </div>
             )}
           </div>
-
-          {result && (
-            <div
-              role="status"
-              className={`mb-4 flex gap-3 rounded-2xl p-4 ${result === "correct" ? "bg-[color-mix(in_srgb,var(--teal)_14%,var(--surface))]" : "bg-[color-mix(in_srgb,var(--brand)_13%,var(--surface))]"}`}
-            >
-              {result === "correct" ? <Check className="text-teal" /> : <X className="text-brand" />}
-              <div>
-                <p className="font-black">{result === "correct" ? "Correct!" : "Not quite yet"}</p>
-                <p className="text-sm text-muted">
-                  {result === "correct"
-                    ? "Nice recall. This phrase will return later."
-                    : `The answer is ${kind === "reverse" ? item.gujarati : item.english}.`}
-                </p>
-              </div>
-            </div>
-          )}
+          <Feedback result={result} answer={activity.answer} />
           <button
             className="button-primary w-full disabled:opacity-50"
-            disabled={
-              !result &&
-              ((kind === "arrange" && arranged.length === 0) ||
-                (kind !== "arrange" && kind !== "flashcard" && !selected) ||
-                (kind === "flashcard" && !selected))
+            disabled={!result && !selected && arranged.length === 0}
+            onClick={() =>
+              result ? continueAfterActivity() : void checkActivity()
             }
-            onClick={() => (result ? void next() : void check())}
           >
             {result ? "Continue" : "Check answer"}
           </button>
         </section>
       )}
+
+      {phase === "dialogue" && dialogueTurn && (
+        <section className="flex flex-1 flex-col">
+          <p className="eyebrow">Guided conversation</p>
+          <h1 className="mt-2 text-2xl font-black">
+            {lesson.dialogue?.setting}
+          </h1>
+          <div className="my-7 flex flex-1 flex-col justify-center">
+            <div
+              className={`card p-5 ${dialogueTurn.speaker === "learner" ? "ml-8 border-2 border-teal" : "mr-8"}`}
+            >
+              <div className="mb-3 flex items-center justify-between">
+                <span className="flex items-center gap-2 text-xs font-black uppercase text-muted">
+                  <MessageCircle size={16} />
+                  {dialogueTurn.speaker === "learner" ? "Your turn" : "Partner"}
+                </span>
+                <AudioButton
+                  text={dialogueTurn.gujarati}
+                  label="Play dialogue line"
+                  src={dialogueTurn.audioUrl}
+                />
+              </div>
+              {dialogueTurn.speaker === "partner" && (
+                <>
+                  <p className="gujarati text-2xl font-black">
+                    {dialogueTurn.gujarati}
+                  </p>
+                  <p className="mt-2 font-bold text-teal">
+                    {dialogueTurn.transliteration}
+                  </p>
+                  <p className="mt-1 text-sm text-muted">{dialogueTurn.english}</p>
+                </>
+              )}
+            </div>
+            {dialogueTurn.speaker === "learner" && (
+              <div className="mt-5 grid gap-3">
+                {dialogueChoices.map((choice) => (
+                  <button
+                    className={`choice ${selected === choice ? "choice-selected" : ""}`}
+                    key={choice}
+                    onClick={() => setSelected(choice)}
+                  >
+                    {choice}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+          <Feedback
+            result={result}
+            answer={dialogueTurn.gujarati}
+          />
+          <button
+            className="button-primary w-full disabled:opacity-50"
+            disabled={dialogueTurn.speaker === "learner" && !selected}
+            onClick={() => {
+              if (dialogueTurn.speaker === "partner" || result) {
+                continueDialogue();
+              } else {
+                checkDialogue();
+              }
+            }}
+          >
+            {dialogueTurn.speaker === "learner" && !result
+              ? "Check response"
+              : "Continue"}
+          </button>
+        </section>
+      )}
+
+      {phase === "roleplay" && lesson.rolePlay && (
+        <section className="flex flex-1 flex-col">
+          <p className="eyebrow">Unit role-play</p>
+          <h1 className="mt-2 text-2xl font-black">{lesson.rolePlay.setting}</h1>
+          <div className="my-6 rounded-2xl bg-[var(--surface-2)] p-4">
+            <p className="text-sm font-black">Your goals</p>
+            <ul className="mt-2 list-inside list-disc text-sm leading-6 text-muted">
+              {lesson.rolePlay.goals.map((goal) => <li key={goal}>{goal}</li>)}
+            </ul>
+          </div>
+          <p className="mb-4 font-black">{lesson.rolePlay.prompt}</p>
+          <div className="grid flex-1 content-center gap-3">
+            {lesson.rolePlay.choices.map((choice, choiceIndex) => (
+              <button
+                className={`choice ${selected === String(choiceIndex) ? "choice-selected" : ""}`}
+                key={choice.gujarati}
+                onClick={() => setSelected(String(choiceIndex))}
+              >
+                <span className="gujarati block text-lg font-black">
+                  {choice.gujarati}
+                </span>
+                <span className="mt-1 block text-xs text-muted">
+                  {choice.transliteration}
+                </span>
+              </button>
+            ))}
+          </div>
+          <Feedback
+            result={result}
+            answer={
+              lesson.rolePlay.choices.find((choice) => choice.correct)?.gujarati ??
+              ""
+            }
+          />
+          <button
+            className="button-primary mt-5 w-full disabled:opacity-50"
+            disabled={!selected}
+            onClick={() => {
+              if (result) void complete();
+              else checkRolePlay();
+            }}
+          >
+            {result ? "Finish lesson" : "Check response"}
+          </button>
+        </section>
+      )}
     </main>
+  );
+}
+
+function Feedback({ result, answer }: { result: Result; answer: string }) {
+  if (!result) return null;
+  return (
+    <div
+      role="status"
+      className={`mb-4 flex gap-3 rounded-2xl p-4 ${
+        result === "correct"
+          ? "bg-[color-mix(in_srgb,var(--teal)_14%,var(--surface))]"
+          : "bg-[color-mix(in_srgb,var(--brand)_13%,var(--surface))]"
+      }`}
+    >
+      {result === "correct" ? (
+        <Check className="text-teal" />
+      ) : (
+        <X className="text-brand" />
+      )}
+      <div>
+        <p className="font-black">
+          {result === "correct" ? "Correct!" : "Not quite yet"}
+        </p>
+        <p className="text-sm text-muted">
+          {result === "correct" ? "Nice work—keep the exchange going." : `Try: ${answer}`}
+        </p>
+      </div>
+    </div>
   );
 }

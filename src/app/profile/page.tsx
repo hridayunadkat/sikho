@@ -119,6 +119,13 @@ function AccountCard({ name }: { name: string }) {
 
 export default function ProfilePage() {
   const { preferences, updatePreferences, vocabulary, completions } = useApp();
+  const completedLessons = new Set(
+    completions.map((completion) => completion.lessonId),
+  ).size;
+  const totalXp = completions.reduce(
+    (total, completion) => total + completion.xp,
+    0,
+  );
 
   return (
     <main className="page">
@@ -184,13 +191,17 @@ export default function ProfilePage() {
 
       <section className="card mb-4 p-5">
         <p className="eyebrow mb-4">Learning data</p>
-        <div className="mb-5 grid grid-cols-2 gap-3 text-center">
+        <div className="mb-5 grid grid-cols-3 gap-3 text-center">
+          <div className="rounded-2xl bg-[var(--surface-2)] p-3">
+            <p className="text-xl font-black">{totalXp}</p>
+            <p className="text-xs text-muted">Total XP</p>
+          </div>
           <div className="rounded-2xl bg-[var(--surface-2)] p-4">
             <p className="text-xl font-black">{vocabulary.length}</p>
             <p className="text-xs text-muted">Words introduced</p>
           </div>
           <div className="rounded-2xl bg-[var(--surface-2)] p-4">
-            <p className="text-xl font-black">{completions.length}</p>
+            <p className="text-xl font-black">{completedLessons}</p>
             <p className="text-xs text-muted">Lessons completed</p>
           </div>
         </div>

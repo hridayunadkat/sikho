@@ -42,7 +42,7 @@ const sources = [
     name: "Indic Tiny TTS: Gujarati",
     url: "https://huggingface.co/sulabhkatiyar/indic-tiny-tts-gujarati",
     license: "CC BY 4.0 model, MIT code and vocoder",
-    use: "Used locally to generate the bundled neural Gujarati speech with the female Rasa voice. The output is synthetic, not a native-speaker recording.",
+    use: "Used locally to generate bundled neural Gujarati speech with the female learner voice and male dialogue-partner voice. The output is synthetic, not a native-speaker recording.",
   },
 ];
 

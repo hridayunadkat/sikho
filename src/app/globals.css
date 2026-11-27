@@ -65,6 +65,14 @@ select {
 }
 
 button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+button,
 input,
 select {
   font: inherit;

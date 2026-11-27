@@ -3,6 +3,12 @@ import type {
   Lesson,
   VocabularyItem,
 } from "./schema";
+// @ts-expect-error TS5097: direct Node execution requires explicit extensions.
+import { conversationUnitsA } from "./units/conversation-units-a.ts";
+// @ts-expect-error TS5097: direct Node execution requires explicit extensions.
+import { conversationUnitsB } from "./units/conversation-units-b.ts";
+// @ts-expect-error TS5097: direct Node execution requires explicit extensions.
+import { buildConversationUnits } from "./units/unit-builder.ts";
 
 type ItemSeed = readonly [
   slug: string,
@@ -366,21 +372,72 @@ const lessons: Lesson[] = lessonSeeds.map((lesson, index) => {
   return {
     id: `lesson-${lessonNumber}`,
     order: index + 1,
+    unitId: `unit-foundation-${lesson.unit
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, "")}`,
     unit: lesson.unit,
     category: lesson.category,
     title: lesson.title,
     description: lesson.description,
     difficulty: lesson.difficulty,
+    objectives: [lesson.description],
+    prerequisiteLessonIds:
+      index > 0 ? [`lesson-${String(index).padStart(2, "0")}`] : [],
     itemIds,
+    reviewItemIds: [],
+    activities: itemIds.slice(0, 3).map((itemId, activityIndex) => {
+      const seed = lesson.items[activityIndex];
+      const kind = (["meaning", "listen", "typing"] as const)[activityIndex];
+      return {
+        id: `activity-${lessonNumber}-${activityIndex + 1}`,
+        kind,
+        itemId,
+        prompt:
+          kind === "typing"
+            ? `Type “${seed[4]}” in Romanized Gujarati.`
+            : kind === "listen"
+              ? `Listen and choose the meaning of “${seed[1]}”.`
+              : `What does “${seed[1]}” mean?`,
+        answer: kind === "typing" ? seed[9][0] : seed[4],
+      };
+    }),
+    dialogue: null,
+    rolePlay: null,
+    reviewStatus: "needs_native_review" as const,
   };
 });
 
+const units = [...new Set(lessons.map((lesson) => lesson.unitId))].map(
+  (unitId, index) => {
+    const unitLessons = lessons.filter((lesson) => lesson.unitId === unitId);
+    return {
+      id: unitId,
+      order: index + 1,
+      title: unitLessons[0].unit,
+      description: `Build a practical foundation in ${unitLessons[0].unit.toLowerCase()}.`,
+      outcome: unitLessons.at(-1)!.description,
+      lessonIds: unitLessons.map((lesson) => lesson.id),
+      finalRolePlayLessonId: null,
+    };
+  },
+);
+
+const conversationContent = buildConversationUnits([
+  ...conversationUnitsA,
+  ...conversationUnitsB,
+]);
+const allUnits = [...units, ...conversationContent.units];
+const allLessons = [...lessons, ...conversationContent.lessons];
+const allItems = [...items, ...conversationContent.items];
+
 export const curriculum = {
-  version: "1.0.0",
+  version: "2.0.0",
   locale: "gu-IN",
   transliterationStandard: "ISO 15919-style",
-  lessons,
-  items,
+  units: allUnits,
+  lessons: allLessons,
+  items: allItems,
 } satisfies Curriculum;
 
 export const vocabularyById = new Map(

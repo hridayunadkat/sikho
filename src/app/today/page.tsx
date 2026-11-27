@@ -1,44 +1,30 @@
 "use client";
 
 import Link from "next/link";
-import { BookOpen, Flame, Play, Sparkles, Trophy } from "lucide-react";
+import { CheckCircle2, Flame, Play, RotateCcw } from "lucide-react";
 import { useApp } from "@/components/app-provider";
-import { AudioButton } from "@/components/audio-button";
+import { AppRefreshButton } from "@/components/app-refresh-button";
 import { PageHeader } from "@/components/page-header";
-import { curriculum, lessonsWithItems } from "@/content";
+import { lessonsWithItems } from "@/content";
 import { calculateStreak, localDateKey } from "@/lib/progress/date";
+import { isDue } from "@/lib/srs/sm2";
 
 export default function TodayPage() {
-  const { preferences, completions, vocabulary } = useApp();
+  const { ready, preferences, completions, vocabulary } = useApp();
   const today = localDateKey(new Date(), preferences.timezone);
   const todayCompletions = completions.filter((item) => item.localDate === today);
   const xpToday = todayCompletions.reduce((total, item) => total + item.xp, 0);
-  const targetXp = preferences.dailyMinutes * 2;
+  const targetXp = Math.max(10, preferences.dailyMinutes * 2);
   const progress = Math.min(100, Math.round((xpToday / targetXp) * 100));
   const streak = calculateStreak(
     completions.map((item) => item.localDate),
     today,
   );
   const completedLessonIds = new Set(completions.map((item) => item.lessonId));
-  const nextLesson =
-    lessonsWithItems.find((lesson) => !completedLessonIds.has(lesson.id)) ??
-    lessonsWithItems[0];
-  const dayIndex =
-    [...today].reduce((sum, character) => sum + character.charCodeAt(0), 0) %
-    curriculum.items.length;
-  const wordOfDay = curriculum.items[dayIndex];
-  const completedDates = new Set(completions.map((item) => item.localDate));
-  const week = Array.from({ length: 7 }, (_, offset) => {
-    const date = new Date(`${today}T12:00:00`);
-    date.setDate(date.getDate() - (6 - offset));
-    return {
-      key: localDateKey(date, preferences.timezone),
-      label: new Intl.DateTimeFormat("en", {
-        weekday: "narrow",
-        timeZone: preferences.timezone,
-      }).format(date),
-    };
-  });
+  const nextLesson = lessonsWithItems.find(
+    (lesson) => !completedLessonIds.has(lesson.id),
+  );
+  const dueCount = vocabulary.filter((item) => isDue(item.schedule)).length;
 
   return (
     <main className="page">
@@ -50,12 +36,22 @@ export default function TodayPage() {
         }).format(new Date())}
         title={`Kem cho${preferences.name ? `, ${preferences.name}` : ""}?`}
         action={
-          <div className="flex items-center gap-1.5 rounded-full bg-[color-mix(in_srgb,var(--brand)_12%,var(--surface))] px-3 py-2 font-black text-brand">
-            <Flame size={19} fill="currentColor" /> {streak}
+          <div className="flex items-center gap-2">
+            <div className="flex h-10 items-center gap-1.5 rounded-full bg-[color-mix(in_srgb,var(--brand)_12%,var(--surface))] px-3 font-black text-brand">
+              <Flame size={18} fill="currentColor" /> {streak}
+            </div>
+            <AppRefreshButton />
           </div>
         }
       />
 
+      {!ready ? (
+        <section className="card animate-pulse p-5" aria-label="Loading learning progress">
+          <div className="mb-5 h-3 w-24 rounded-full bg-[var(--surface-2)]" />
+          <div className="mb-3 h-8 w-3/4 rounded-xl bg-[var(--surface-2)]" />
+          <div className="h-20 rounded-2xl bg-[var(--surface-2)]" />
+        </section>
+      ) : (
       <section className="card relative overflow-hidden p-5">
         <div className="absolute -right-7 -top-9 size-32 rounded-full bg-[color-mix(in_srgb,var(--yellow)_24%,transparent)]" />
         <div className="relative">
@@ -69,92 +65,53 @@ export default function TodayPage() {
               style={{ width: `${progress}%` }}
             />
           </div>
-          <h2 className="text-2xl font-black">{nextLesson.title}</h2>
-          <p className="mt-2 text-sm leading-6 text-muted">{nextLesson.description}</p>
-          <div className="mt-4 flex items-center gap-4 text-xs font-bold text-muted">
-            <span>{nextLesson.items.length} new phrases</span>
-            <span>·</span>
-            <span>~{preferences.dailyMinutes} min</span>
-          </div>
-          <Link className="button-primary mt-6 w-full no-underline" href={`/lesson/${nextLesson.id}`}>
-            <Play size={20} fill="currentColor" />
-            {todayCompletions.length ? "Keep learning" : "Start today’s lesson"}
-          </Link>
+          {nextLesson ? (
+            <>
+              <p className="eyebrow mb-1">Up next</p>
+              <h2 className="text-2xl font-black">{nextLesson.title}</h2>
+              <p className="mt-2 text-sm leading-6 text-muted">
+                {nextLesson.description}
+              </p>
+              <p className="mt-4 text-xs font-bold text-muted">
+                {nextLesson.items.length} phrases · ~{preferences.dailyMinutes} min
+              </p>
+              <Link
+                className="button-primary mt-6 w-full no-underline"
+                href={`/lesson/${nextLesson.id}`}
+              >
+                <Play size={20} fill="currentColor" />
+                {todayCompletions.length ? "Continue learning" : "Start lesson"}
+              </Link>
+            </>
+          ) : (
+            <>
+              <CheckCircle2 className="mb-3 text-teal" size={34} />
+              <h2 className="text-2xl font-black">Path complete</h2>
+              <p className="mt-2 text-sm leading-6 text-muted">
+                Keep your Gujarati fresh with a quick review.
+              </p>
+              <Link className="button-primary mt-6 w-full no-underline" href="/review">
+                <RotateCcw size={19} /> Review vocabulary
+              </Link>
+            </>
+          )}
         </div>
       </section>
+      )}
 
-      <div className="my-5 grid grid-cols-3 gap-3">
-        {[
-          [Trophy, `${completions.reduce((sum, item) => sum + item.xp, 0)}`, "Total XP"],
-          [BookOpen, `${vocabulary.length}`, "Introduced"],
-          [
-            Sparkles,
-            `${vocabulary.filter((item) => item.status === "mastered").length}`,
-            "Mastered",
-          ],
-        ].map(([Icon, value, label]) => {
-          const StatIcon = Icon as typeof Trophy;
-          return (
-            <div className="card p-3 text-center" key={label as string}>
-              <StatIcon className="mx-auto mb-2 text-teal" size={19} />
-              <p className="font-black">{value as string}</p>
-              <p className="mt-0.5 text-[.67rem] font-bold text-muted">{label as string}</p>
-            </div>
-          );
-        })}
-      </div>
-
-      <section className="card mb-5 p-5">
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="font-black">This week</h2>
-          <span className="text-xs font-bold text-muted">Local time</span>
+      <section className="mt-4 flex items-center gap-4 rounded-2xl bg-[var(--surface-2)] p-4">
+        <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[var(--surface)] text-teal">
+          <RotateCcw size={20} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="font-black">Quick review</p>
+          <p className="text-xs text-muted">
+            {dueCount ? `${dueCount} words ready to practice` : "You’re caught up"}
+          </p>
         </div>
-        <div className="flex justify-between">
-          {week.map((day) => {
-            const active = completedDates.has(day.key);
-            return (
-              <div className="text-center" key={day.key}>
-                <span className="mb-2 block text-[.65rem] font-black text-muted">{day.label}</span>
-                <span
-                  className="grid size-8 place-items-center rounded-full text-xs font-black"
-                  style={{
-                    background: active ? "var(--teal)" : "var(--surface-2)",
-                    color: active ? "white" : "var(--muted)",
-                  }}
-                >
-                  {active ? "✓" : "·"}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="card p-5">
-        <div className="mb-5 flex items-center justify-between">
-          <div>
-            <p className="eyebrow mb-1">Word of the day</p>
-            <h2 className="text-lg font-black">{wordOfDay.english}</h2>
-          </div>
-          <AudioButton
-            text={wordOfDay.gujarati}
-            label={`Play ${wordOfDay.english}`}
-            src={wordOfDay.audio.wordUrl}
-          />
-        </div>
-        {preferences.showGujarati && (
-          <p className="gujarati text-4xl font-black">{wordOfDay.gujarati}</p>
-        )}
-        {preferences.showTransliteration && (
-          <p className="mt-2 text-lg font-bold text-teal">{wordOfDay.transliteration}</p>
-        )}
-        {preferences.showPronunciation && (
-          <p className="mt-1 text-sm text-muted">“{wordOfDay.pronunciation}”</p>
-        )}
-        <p className="mt-5 border-t pt-4 text-sm leading-6" style={{ borderColor: "var(--border)" }}>
-          <span className="gujarati">{wordOfDay.exampleGujarati}</span>
-          <span className="block text-muted">{wordOfDay.exampleEnglish}</span>
-        </p>
+        <Link className="text-sm font-black text-teal no-underline" href="/review">
+          Review
+        </Link>
       </section>
     </main>
   );

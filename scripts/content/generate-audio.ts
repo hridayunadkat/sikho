@@ -14,11 +14,29 @@ await mkdir(outputDirectory, { recursive: true });
 await writeFile(
   inputPath,
   JSON.stringify(
-    curriculum.items.map((item) => ({
-      id: item.id,
-      word: item.gujarati,
-      example: item.exampleGujarati,
-    })),
+    {
+      assets: [
+        ...curriculum.items.flatMap((item) => [
+          {
+            filename: `${item.id}-word.mp3`,
+            text: item.gujarati,
+            voice: "female",
+          },
+          {
+            filename: `${item.id}-example.mp3`,
+            text: item.exampleGujarati,
+            voice: "female",
+          },
+        ]),
+        ...curriculum.lessons.flatMap((lesson) =>
+          (lesson.dialogue?.turns ?? []).map((turn) => ({
+            filename: turn.audioUrl.replace("/audio/", ""),
+            text: turn.gujarati,
+            voice: turn.speaker === "partner" ? "male" : "female",
+          })),
+        ),
+      ],
+    },
   ),
 );
 

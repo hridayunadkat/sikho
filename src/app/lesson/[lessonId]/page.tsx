@@ -1,5 +1,6 @@
 import { LessonPlayer } from "@/components/lesson-player";
 import { lessonsWithItems } from "@/content";
+import { notFound } from "next/navigation";
 
 export function generateStaticParams() {
   return lessonsWithItems.map((lesson) => ({ lessonId: lesson.id }));
@@ -12,12 +13,6 @@ export default async function LessonPage({
 }) {
   const { lessonId } = await params;
   const lesson = lessonsWithItems.find((item) => item.id === lessonId);
-  if (!lesson) {
-    return (
-      <main className="page">
-        <h1 className="text-2xl font-black">Lesson not found</h1>
-      </main>
-    );
-  }
+  if (!lesson) notFound();
   return <LessonPlayer lesson={lesson} />;
 }

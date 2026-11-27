@@ -1,9 +1,9 @@
-# Vaato — Gujarati Learning PWA
+# SIKHO — Gujarati Learning PWA
 
-Vaato is a mobile-first Gujarati learning app for English-speaking beginners. It
-ships with 20 short lessons, 100+ practical words and phrases, offline progress,
-SM-2 reviews, vocabulary export, and optional production integrations for sync,
-Web Push, email reminders, and Gujarati text-to-speech.
+SIKHO is a mobile-first Gujarati learning app for English-speaking beginners.
+It ships with 120 short lessons, 300 practical words and phrases, guided
+dialogues, unit role-plays, offline progress, SM-2 reviews, vocabulary export,
+Supabase sync, and Gujarati neural speech.
 
 ## Run and verify
 
@@ -37,8 +37,8 @@ npm run test:e2e
    secrets.
 5. Enable Google Cloud Text-to-Speech and set the server-only API key if
    synthetic Gujarati audio is desired.
-6. Deploy over HTTPS. `vercel.json` runs reminders every five minutes; frequent
-   cron schedules may require a paid Vercel plan.
+6. Deploy over HTTPS. `vercel.json` uses the daily cron schedule supported by
+   the Vercel Hobby plan.
 
 The database migration creates `profiles`, `user_preferences`,
 `user_vocabulary`, `progress_events`, `lesson_completions`,
@@ -53,17 +53,16 @@ explicit tap on the enable button. The app includes a manifest, Apple touch
 icon, standalone display, service worker, safe-area spacing, offline shell, and
 lesson downloads.
 
-A PWA cannot provide a native WidgetKit Home Screen widget. Vaato uses an
-in-app Word of the Day instead. Pronunciation assessment is not implemented or
-claimed.
+A PWA cannot provide a native WidgetKit Home Screen widget. Pronunciation
+assessment is not implemented or claimed.
 
 ## Audio, content, and offline data
 
-Natural-sounding neural Gujarati audio is bundled for every curriculum word and
-example sentence and is visibly labeled synthetic. It uses the female voice
-from the CC BY 4.0 Indic Tiny TTS Gujarati model. A configured Google `gu-IN`
-voice or a detected `gu-*` device voice remains available as a fallback;
-Gujarati is never sent to an English voice.
+Natural-sounding neural Gujarati audio is bundled for every curriculum phrase,
+example, and dialogue turn and is visibly labeled synthetic. It uses the female
+and male voices from the CC BY 4.0 Indic Tiny TTS Gujarati model. A configured
+Google `gu-IN` voice or a detected `gu-*` device voice remains available as a
+fallback; Gujarati is never sent to an English voice.
 
 To regenerate the bundled files, use Python 3.10–3.13, `ffmpeg`, and:
 

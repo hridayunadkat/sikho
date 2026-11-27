@@ -62,9 +62,11 @@ export function SyncManager() {
             reminderTime: preferences.reminderTime,
             settings: preferences,
           },
-          vocabulary: vocabulary.map((progress) => {
-            const item = vocabularyById.get(progress.vocabularyId)!;
-            return {
+          vocabulary: vocabulary
+            .map((progress) => {
+              const item = vocabularyById.get(progress.vocabularyId);
+              if (!item) return null;
+              return {
               termKey: progress.vocabularyId,
               gujarati: item.gujarati,
               transliteration: item.transliteration,
@@ -77,8 +79,9 @@ export function SyncManager() {
               mistakeCount: progress.mistakeCount,
               favorite: progress.favorite,
               schedule: progress.schedule,
-            };
-          }),
+              };
+            })
+            .filter((item): item is NonNullable<typeof item> => item !== null),
           progressEvents: events.slice(0, 1000).map((event) => ({
             eventId: event.id,
             eventType: event.type,
@@ -101,6 +104,8 @@ export function SyncManager() {
               localDate: completion.localDate,
               xp: completion.xp,
               clientCompletionId: completion.id,
+              objectivesMet: completion.objectivesMet ?? [],
+              rolePlayScore: completion.rolePlayScore ?? null,
             },
           })),
           pushSubscriptions: [],
@@ -170,6 +175,13 @@ export function SyncManager() {
                   localDate: String(metadata.localDate ?? String(row.completed_at).slice(0, 10)),
                   xp: Number(metadata.xp ?? 0),
                   accuracy: Number(row.score ?? 0),
+                  objectivesMet: Array.isArray(metadata.objectivesMet)
+                    ? metadata.objectivesMet.map(String)
+                    : [],
+                  rolePlayScore:
+                    typeof metadata.rolePlayScore === "number"
+                      ? metadata.rolePlayScore
+                      : undefined,
                 });
               }
             },
