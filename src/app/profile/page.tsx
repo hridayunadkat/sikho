@@ -1,12 +1,15 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import type { AuthChangeEvent, Session, UserResponse } from "@supabase/supabase-js";
 import {
   Bell,
   ChevronRight,
   Cloud,
   Download,
   Info,
+  LogOut,
   Moon,
   Smartphone,
   Volume2,
@@ -15,6 +18,7 @@ import { useApp } from "@/components/app-provider";
 import { PageHeader } from "@/components/page-header";
 import { NotificationSettings } from "@/components/notification-settings";
 import { exportLearningData } from "@/lib/db/client-db";
+import { createClient } from "@/lib/supabase/client";
 
 function Toggle({
   checked,
@@ -54,6 +58,65 @@ function downloadJson(value: unknown) {
   URL.revokeObjectURL(url);
 }
 
+function AccountCard({ name }: { name: string }) {
+  const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL);
+  const [email, setEmail] = useState<string | null>(null);
+  const [ready, setReady] = useState(!configured);
+
+  useEffect(() => {
+    if (!configured) return;
+    const supabase = createClient();
+    void supabase.auth.getUser().then(({ data }: UserResponse) => {
+      setEmail(data.user?.email ?? null);
+      setReady(true);
+    });
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange(
+      (_event: AuthChangeEvent, session: Session | null) => {
+      setEmail(session?.user.email ?? null);
+      setReady(true);
+      },
+    );
+    return () => subscription.unsubscribe();
+  }, [configured]);
+
+  return (
+    <section className="card mb-4 p-5">
+      <div className="flex items-center gap-4">
+        <span className="grid size-14 place-items-center rounded-2xl bg-brand text-xl font-black text-white">
+          {(name || email || "G").slice(0, 1).toUpperCase()}
+        </span>
+        <div className="min-w-0 flex-1">
+          <h2 className="truncate text-lg font-black">
+            {email ? name || "Gujarati learner" : name || "Guest learner"}
+          </h2>
+          <p className="truncate text-sm text-muted">
+            {!ready
+              ? "Checking account…"
+              : email
+                ? `${email} · Progress sync enabled`
+                : "Data is currently stored on this device."}
+          </p>
+        </div>
+      </div>
+      {email ? (
+        <button
+          type="button"
+          className="button-secondary mt-5 w-full"
+          onClick={() => void createClient().auth.signOut()}
+        >
+          <LogOut size={19} /> Sign out
+        </button>
+      ) : (
+        <Link href="/auth" className="button-secondary mt-5 w-full no-underline">
+          <Cloud size={19} /> Sign in to back up progress
+        </Link>
+      )}
+    </section>
+  );
+}
+
 export default function ProfilePage() {
   const { preferences, updatePreferences, vocabulary, completions } = useApp();
 
@@ -61,20 +124,7 @@ export default function ProfilePage() {
     <main className="page">
       <PageHeader eyebrow="Preferences & backup" title="Profile" />
 
-      <section className="card mb-4 p-5">
-        <div className="flex items-center gap-4">
-          <span className="grid size-14 place-items-center rounded-2xl bg-brand text-xl font-black text-white">
-            {(preferences.name || "G").slice(0, 1).toUpperCase()}
-          </span>
-          <div className="min-w-0 flex-1">
-            <h2 className="truncate text-lg font-black">{preferences.name || "Guest learner"}</h2>
-            <p className="text-sm text-muted">Data is currently stored on this device.</p>
-          </div>
-        </div>
-        <Link href="/auth" className="button-secondary mt-5 w-full no-underline">
-          <Cloud size={19} /> Sign in to back up progress
-        </Link>
-      </section>
+      <AccountCard name={preferences.name} />
 
       <section className="card mb-4 overflow-hidden">
         <div className="flex items-center gap-3 border-b p-4" style={{ borderColor: "var(--border)" }}>
