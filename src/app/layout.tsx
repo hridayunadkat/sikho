@@ -19,11 +19,11 @@ export const metadata: Metadata = {
     template: "%s · Vaato",
   },
   description: "Short, practical Gujarati lessons for everyday conversations.",
-  applicationName: "Vaato",
+  applicationName: "SIKHO",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Vaato",
+    title: "SIKHO",
   },
   formatDetection: { telephone: false },
   icons: {

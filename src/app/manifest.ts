@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Vaato — Learn Gujarati",
-    short_name: "Vaato",
+    name: "SIKHO",
+    short_name: "SIKHO",
     description:
       "Short, practical Gujarati lessons for everyday conversations.",
     start_url: "/today",

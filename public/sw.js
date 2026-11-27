@@ -1,4 +1,4 @@
-const CACHE = "vaato-shell-v3";
+const CACHE = "vaato-shell-v4";
 const OFFLINE_URL = "/offline";
 const SHELL = ["/", "/today", "/learn", "/vocabulary", "/profile", OFFLINE_URL];
 
