@@ -13,7 +13,13 @@ const items = [
 
 export function BottomNav() {
   const pathname = usePathname();
-  if (pathname === "/" || pathname.startsWith("/lesson/")) return null;
+  if (
+    pathname === "/" ||
+    pathname === "/auth" ||
+    pathname.startsWith("/lesson/")
+  ) {
+    return null;
+  }
 
   return (
     <nav
