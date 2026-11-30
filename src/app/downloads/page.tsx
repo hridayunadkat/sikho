@@ -29,9 +29,23 @@ function assetsForUnit(unitId: string) {
   return { lessons, audio: [...new Set(audio)] };
 }
 
+async function cacheLessonPage(cache: Cache, lessonId: string) {
+  const url = `/lesson/${lessonId}`;
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Could not download ${url}`);
+  await cache.put(url, response.clone());
+  const html = await response.text();
+  const assets = new Set<string>();
+  for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+    if (match[1].startsWith("/_next/")) assets.add(match[1]);
+  }
+  await Promise.all([...assets].map((asset) => cache.add(asset)));
+}
+
 export default function DownloadsPage() {
   const [downloaded, setDownloaded] = useState<Set<string>>(new Set());
   const [busy, setBusy] = useState<string | null>(null);
+  const [error, setError] = useState("");
 
   const refresh = async () => {
     const rows = await db?.downloads.toArray();
@@ -50,21 +64,22 @@ export default function DownloadsPage() {
 
   const save = async (unitId: string) => {
     setBusy(unitId);
+    setError("");
     try {
       const { lessons, audio } = assetsForUnit(unitId);
       const pageCache = await caches.open("sikho-downloads-v2");
       const audioCache = await caches.open("sikho-audio-v2");
       await Promise.all([
-        ...lessons.map((lesson) =>
-          pageCache.add(`/lesson/${lesson.id}`).catch(() => null),
-        ),
-        ...audio.map((url) => audioCache.add(url).catch(() => null)),
+        ...lessons.map((lesson) => cacheLessonPage(pageCache, lesson.id)),
+        ...audio.map((url) => audioCache.add(url)),
       ]);
       await db?.downloads.put({
         id: unitId,
         downloadedAt: new Date().toISOString(),
       });
       await refresh();
+    } catch {
+      setError("The full unit could not be downloaded. Check your connection and try again.");
     } finally {
       setBusy(null);
     }
@@ -72,6 +87,7 @@ export default function DownloadsPage() {
 
   const remove = async (unitId: string) => {
     setBusy(unitId);
+    setError("");
     try {
       const { lessons, audio } = assetsForUnit(unitId);
       const pageCache = await caches.open("sikho-downloads-v2");
@@ -84,6 +100,8 @@ export default function DownloadsPage() {
       ]);
       await db?.downloads.delete(unitId);
       await refresh();
+    } catch {
+      setError("The saved unit could not be removed. Please try again.");
     } finally {
       setBusy(null);
     }
@@ -95,6 +113,7 @@ export default function DownloadsPage() {
         <Link
           href="/profile"
           className="grid size-11 place-items-center rounded-full"
+          aria-label="Back to profile"
         >
           <ArrowLeft />
         </Link>
@@ -107,6 +126,11 @@ export default function DownloadsPage() {
         Save a complete unit—including its conversation audio—for practice
         without a connection.
       </p>
+      {error && (
+        <p role="status" className="mb-4 rounded-xl bg-[var(--surface-2)] p-3 text-sm text-muted">
+          {error}
+        </p>
+      )}
       <div className="grid gap-3">
         {curriculum.units.map((unit) => {
           const saved = downloaded.has(unit.id);

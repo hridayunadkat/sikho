@@ -35,7 +35,7 @@ export function Onboarding() {
           <MessageCircleMore aria-hidden size={25} />
         </span>
         <div>
-          <p className="text-xl font-black">Vaato</p>
+          <p className="text-xl font-black">SIKHO</p>
           <p className="text-xs font-semibold text-muted">Gujarati, one chat at a time</p>
         </div>
       </div>
@@ -87,6 +87,7 @@ export function Onboarding() {
                 <button
                   key={value}
                   className={`choice ${form.level === value ? "choice-selected" : ""}`}
+                  aria-pressed={form.level === value}
                   onClick={() => patch({ level: value as UserPreferences["level"] })}
                 >
                   {title}
@@ -111,6 +112,7 @@ export function Onboarding() {
                 <button
                   key={value}
                   className={`choice min-h-24 text-center ${form.goal === value ? "choice-selected" : ""}`}
+                  aria-pressed={form.goal === value}
                   onClick={() => patch({ goal: value as UserPreferences["goal"] })}
                 >
                   {label}
@@ -123,6 +125,7 @@ export function Onboarding() {
                 <button
                   key={minutes}
                   className={`choice text-center ${form.dailyMinutes === minutes ? "choice-selected" : ""}`}
+                  aria-pressed={form.dailyMinutes === minutes}
                   onClick={() => patch({ dailyMinutes: minutes as 5 | 10 | 15 })}
                 >
                   {minutes} min
@@ -145,6 +148,7 @@ export function Onboarding() {
                 <button
                   key={value}
                   className={`choice ${form.displayPreference === value ? "choice-selected" : ""}`}
+                  aria-pressed={form.displayPreference === value}
                   onClick={() =>
                     patch({
                       displayPreference: value as UserPreferences["displayPreference"],
@@ -172,7 +176,8 @@ export function Onboarding() {
               onChange={(event) => patch({ reminderTime: event.target.value })}
             />
             <p className="mt-2 text-xs text-muted">
-              {form.timezone}. Push and email remain off until you explicitly enable them.
+              {form.timezone}. Delivery is checked once daily on the current
+              hosting plan. Push and email remain off until you enable them.
             </p>
           </div>
         )}

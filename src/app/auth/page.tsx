@@ -60,7 +60,11 @@ export default function AuthPage() {
 
   return (
     <main className="page flex min-h-dvh flex-col">
-      <Link href="/profile" className="mb-8 grid size-11 place-items-center rounded-full">
+      <Link
+        href="/profile"
+        className="mb-8 grid size-11 place-items-center rounded-full"
+        aria-label="Back to profile"
+      >
         <ArrowLeft />
       </Link>
       <form

@@ -3,7 +3,16 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Check, Heart, Lightbulb, MessageCircle, X } from "lucide-react";
+import {
+  ArrowLeft,
+  Check,
+  Heart,
+  Lightbulb,
+  MessageCircle,
+  RotateCcw,
+  Star,
+  X,
+} from "lucide-react";
 import { useApp } from "@/components/app-provider";
 import { AudioButton } from "@/components/audio-button";
 import {
@@ -42,6 +51,22 @@ function optionsFor(item: VocabularyItem, answer: string, index: number) {
   );
 }
 
+function phoneticFor(value: string) {
+  const commonPhrases: Record<string, string> = {
+    "મને ફરી કહેશો?": "mane fari kahesho?",
+    "મને ખબર નથી.": "mane khabar nathi.",
+  };
+  if (commonPhrases[value]) return commonPhrases[value];
+  const match = curriculum.items.find(
+    (candidate) =>
+      candidate.gujarati === value || candidate.exampleGujarati === value,
+  );
+  if (!match) return null;
+  return match.gujarati === value
+    ? match.transliteration
+    : match.exampleTransliteration;
+}
+
 const drillKinds = new Set<Activity["kind"]>([
   "meaning",
   "reverse",
@@ -52,9 +77,21 @@ const drillKinds = new Set<Activity["kind"]>([
 
 export function LessonPlayer({ lesson }: { lesson: LessonWithItems }) {
   const router = useRouter();
-  const { preferences, introduceWords, reviewWord, completeLesson } = useApp();
+  const {
+    ready,
+    preferences,
+    vocabulary,
+    introduceWords,
+    reviewWord,
+    completeLesson,
+    toggleFavorite,
+  } = useApp();
   const [phase, setPhase] = useState<Phase>("intro");
   const [introIndex, setIntroIndex] = useState(0);
+  const [introFlipped, setIntroFlipped] = useState(false);
+  const [introGrading, setIntroGrading] = useState<
+    "learning" | "known" | null
+  >(null);
   const [activityIndex, setActivityIndex] = useState(0);
   const [dialogueIndex, setDialogueIndex] = useState(0);
   const [selected, setSelected] = useState("");
@@ -77,9 +114,48 @@ export function LessonPlayer({ lesson }: { lesson: LessonWithItems }) {
     phase === "intro"
       ? lesson.items[introIndex % lesson.items.length]
       : activityItem ?? lesson.items[0];
+  const introProgress = vocabulary.find(
+    (progress) => progress.vocabularyId === item.id,
+  );
+  const introFeedback = introProgress?.favorite
+    ? "starred"
+    : introGrading ??
+      (introProgress?.status === "mastered" ||
+      introProgress?.status === "familiar"
+        ? "known"
+        : introProgress?.status === "learning"
+          ? "learning"
+          : null);
+  const introCardStyle = {
+    borderColor:
+      introFeedback === "starred"
+        ? "var(--yellow)"
+        : introFeedback === "known"
+          ? "var(--teal)"
+          : introFeedback === "learning"
+            ? "var(--brand)"
+            : "var(--border)",
+    borderWidth: introFeedback ? "3px" : "1px",
+    boxShadow:
+      introFeedback === "starred"
+        ? "0 0 0 5px color-mix(in srgb, var(--yellow) 22%, transparent), var(--shadow)"
+        : introFeedback === "known"
+          ? "0 0 0 5px color-mix(in srgb, var(--teal) 18%, transparent), var(--shadow)"
+          : introFeedback === "learning"
+            ? "0 0 0 5px color-mix(in srgb, var(--brand) 20%, transparent), var(--shadow)"
+            : "var(--shadow)",
+  };
   const sentenceTokens = useMemo(
     () => item.exampleGujarati.replace(/[.,?!।]/g, "").split(/\s+/).filter(Boolean),
     [item.exampleGujarati],
+  );
+  const phoneticSentenceTokens = useMemo(
+    () =>
+      item.exampleTransliteration
+        .replace(/[.,?!।]/g, "")
+        .split(/\s+/)
+        .filter(Boolean),
+    [item.exampleTransliteration],
   );
   const shuffledTokenIndexes = useMemo(
     () =>
@@ -93,6 +169,11 @@ export function LessonPlayer({ lesson }: { lesson: LessonWithItems }) {
     if (!activity) return [];
     return activity.options ?? optionsFor(item, activity.answer, activityIndex);
   }, [activity, activityIndex, item]);
+  const activityPrompt = activity
+    ? activity.prompt
+        .replaceAll(item.gujarati, item.transliteration)
+        .replaceAll(item.exampleGujarati, item.exampleTransliteration)
+    : "";
   const dialogueChoices = useMemo(() => {
     if (!dialogueTurn) return [];
     return [dialogueTurn.gujarati, "મને ફરી કહેશો?", "મને ખબર નથી."].sort(
@@ -109,6 +190,37 @@ export function LessonPlayer({ lesson }: { lesson: LessonWithItems }) {
     setArranged([]);
     setRevealed(false);
     setResult(null);
+  };
+
+  const advanceIntro = () => {
+    setIntroFlipped(false);
+    if (introIndex + 1 < lesson.items.length) {
+      setIntroIndex((value) => value + 1);
+    } else {
+      setIntroIndex(0);
+      setPhase("drill");
+    }
+  };
+
+  const gradeIntro = async (status: "learning" | "known") => {
+    if (!ready || introGrading) return;
+    setIntroGrading(status);
+    try {
+      await introduceWords([item.id]);
+      await Promise.all([
+        reviewWord(item.id, status === "known" ? 4 : 1, status === "known"),
+        new Promise<void>((resolve) => window.setTimeout(resolve, 320)),
+      ]);
+      advanceIntro();
+    } finally {
+      setIntroGrading(null);
+    }
+  };
+
+  const toggleIntroStar = async () => {
+    if (!ready) return;
+    await introduceWords([item.id]);
+    await toggleFavorite(item.id);
   };
 
   const complete = async () => {
@@ -237,6 +349,8 @@ export function LessonPlayer({ lesson }: { lesson: LessonWithItems }) {
           className="button-ghost mt-3"
           onClick={() => {
             setIntroIndex(0);
+            setIntroFlipped(false);
+            setIntroGrading(null);
             setActivityIndex(0);
             setDialogueIndex(0);
             setCorrectCount(0);
@@ -275,40 +389,126 @@ export function LessonPlayer({ lesson }: { lesson: LessonWithItems }) {
           <p className="eyebrow">
             New phrase {introIndex + 1} of {lesson.items.length}
           </p>
-          <h1 className="mt-2 text-2xl font-black">Listen and get familiar</h1>
-          <div className="card my-auto p-6 text-center">
-            <AudioButton
-              text={item.gujarati}
-              label={`Play ${item.english}`}
-              src={item.audio.wordUrl}
-              showSlow
-            />
-            {preferences.showGujarati && (
-              <p className="gujarati mt-6 text-5xl font-black">{item.gujarati}</p>
-            )}
-            {preferences.showTransliteration && (
-              <p className="mt-3 text-xl font-bold text-teal">{item.transliteration}</p>
-            )}
-            {preferences.showPronunciation && (
-              <p className="mt-1 text-sm text-muted">
-                Sounds like “{item.pronunciation}”
-              </p>
-            )}
-            <p className="mt-6 text-lg font-black">{item.english}</p>
+          <h1 className="mt-2 text-2xl font-black">Learn this phrase</h1>
+          <div className="my-auto">
+            <div
+              className="relative min-h-72 w-full"
+              style={{ perspective: "1100px" }}
+            >
+              <button
+                type="button"
+                data-testid="lesson-flashcard"
+                className="relative block min-h-72 w-full border-0 bg-transparent p-0 text-center"
+                style={{ perspective: "1100px" }}
+                aria-label={
+                  introFlipped
+                    ? "Show spoken Gujarati"
+                    : "Reveal English meaning"
+                }
+                disabled={Boolean(introGrading)}
+                onClick={() => setIntroFlipped((value) => !value)}
+              >
+                <span
+                  data-testid="lesson-flashcard-flipper"
+                  className="relative block min-h-72 w-full"
+                  style={{
+                    transformStyle: "preserve-3d",
+                    transform: `rotateX(${introFlipped ? 180 : 0}deg)`,
+                    transition:
+                      "transform 560ms cubic-bezier(.2,.75,.25,1)",
+                  }}
+                >
+                  <span
+                    className="card absolute inset-0 flex flex-col items-center justify-center overflow-hidden px-7 pb-7 pt-20"
+                    aria-hidden={introFlipped}
+                    style={{
+                      ...introCardStyle,
+                      backfaceVisibility: "hidden",
+                      WebkitBackfaceVisibility: "hidden",
+                      transform: "rotateX(0deg)",
+                    }}
+                  >
+                    <p className="eyebrow">Spoken Gujarati</p>
+                    <p className="mt-4 text-3xl font-black text-teal">
+                      {item.transliteration}
+                    </p>
+                    {preferences.showPronunciation && (
+                      <p className="mt-2 text-sm text-muted">
+                        Sounds like “{item.pronunciation}”
+                      </p>
+                    )}
+                    <span className="mt-6 flex items-center gap-2 text-xs font-bold text-muted">
+                      <RotateCcw size={15} /> Tap to flip
+                    </span>
+                  </span>
+                  <span
+                    className="card absolute inset-0 flex flex-col items-center justify-center overflow-hidden px-7 pb-7 pt-20"
+                    aria-hidden={!introFlipped}
+                    style={{
+                      ...introCardStyle,
+                      backfaceVisibility: "hidden",
+                      WebkitBackfaceVisibility: "hidden",
+                      transform: "rotateX(180deg)",
+                    }}
+                  >
+                    <p className="eyebrow">English</p>
+                    <p className="mt-4 text-3xl font-black">{item.english}</p>
+                    <p className="mt-5 text-sm font-bold text-teal">
+                      {item.exampleTransliteration}
+                    </p>
+                    <p className="mt-1 text-sm text-muted">
+                      {item.exampleEnglish}
+                    </p>
+                    <span className="mt-6 flex items-center gap-2 text-xs font-bold text-muted">
+                      <RotateCcw size={15} /> Tap to flip back
+                    </span>
+                  </span>
+                </span>
+              </button>
+              <div className="absolute left-3 top-3 z-30">
+                <AudioButton
+                  text={item.gujarati}
+                  label={`Play ${item.transliteration}`}
+                  src={item.audio.wordUrl}
+                  showSlow
+                  autoPlay={preferences.autoPlayAudio}
+                />
+              </div>
+              <button
+                type="button"
+                className="absolute right-3 top-3 z-30 grid size-11 place-items-center rounded-full bg-[var(--surface)]"
+                aria-label={introProgress?.favorite ? "Remove star" : "Add star"}
+                disabled={!ready}
+                onClick={() => void toggleIntroStar()}
+              >
+                <Star
+                  className={
+                    introProgress?.favorite ? "text-yellow" : "text-muted"
+                  }
+                  fill={introProgress?.favorite ? "currentColor" : "none"}
+                  size={22}
+                />
+              </button>
+            </div>
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              <button
+                type="button"
+                className="button-secondary px-3"
+                disabled={!ready || Boolean(introGrading)}
+                onClick={() => void gradeIntro("learning")}
+              >
+                <RotateCcw size={18} /> Still learning
+              </button>
+              <button
+                type="button"
+                className="button-primary px-3"
+                disabled={!ready || Boolean(introGrading)}
+                onClick={() => void gradeIntro("known")}
+              >
+                <Check size={18} /> Known
+              </button>
+            </div>
           </div>
-          <button
-            className="button-primary w-full"
-            onClick={() => {
-              if (introIndex + 1 < lesson.items.length) {
-                setIntroIndex((value) => value + 1);
-              } else {
-                setIntroIndex(0);
-                setPhase("drill");
-              }
-            }}
-          >
-            Got it
-          </button>
         </section>
       )}
 
@@ -317,7 +517,7 @@ export function LessonPlayer({ lesson }: { lesson: LessonWithItems }) {
           <p className="eyebrow">
             Practice {activityIndex + 1} of {drillActivities.length}
           </p>
-          <h1 className="mt-2 text-2xl font-black">{activity.prompt}</h1>
+          <h1 className="mt-2 text-2xl font-black">{activityPrompt}</h1>
           <div className="my-7 flex flex-1 flex-col justify-center">
             {activity.kind === "listen" && (
               <div className="mb-6 text-center">
@@ -326,6 +526,7 @@ export function LessonPlayer({ lesson }: { lesson: LessonWithItems }) {
                   label="Play listening question"
                   src={item.audio.wordUrl}
                   showSlow
+                  autoPlay={preferences.autoPlayAudio}
                 />
                 <button
                   className="button-ghost mt-2 w-full text-sm"
@@ -360,7 +561,10 @@ export function LessonPlayer({ lesson }: { lesson: LessonWithItems }) {
                         )
                       }
                     >
-                      {sentenceTokens[tokenIndex]}
+                      <span className="block">
+                        {phoneticSentenceTokens[tokenIndex] ??
+                          sentenceTokens[tokenIndex]}
+                      </span>
                     </button>
                   ))}
                 </div>
@@ -375,26 +579,39 @@ export function LessonPlayer({ lesson }: { lesson: LessonWithItems }) {
                           setArranged((values) => [...values, tokenIndex])
                         }
                       >
-                        {sentenceTokens[tokenIndex]}
+                        <span className="block">
+                          {phoneticSentenceTokens[tokenIndex] ??
+                            sentenceTokens[tokenIndex]}
+                        </span>
                       </button>
                     ))}
                 </div>
               </>
             ) : (
               <div className="grid gap-3">
-                {activityChoices.map((choice) => (
-                  <button
-                    key={choice}
-                    className={`choice ${selected === choice ? "choice-selected" : ""}`}
-                    onClick={() => setSelected(choice)}
-                  >
-                    {choice}
-                  </button>
-                ))}
+                {activityChoices.map((choice) => {
+                  const phonetic = phoneticFor(choice);
+                  return (
+                    <button
+                      key={choice}
+                      className={`choice ${selected === choice ? "choice-selected" : ""}`}
+                      aria-pressed={selected === choice}
+                      disabled={Boolean(result)}
+                      onClick={() => setSelected(choice)}
+                    >
+                      <span className="block text-base font-black">
+                        {phonetic ?? choice}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             )}
           </div>
-          <Feedback result={result} answer={activity.answer} />
+          <Feedback
+            result={result}
+            answer={phoneticFor(activity.answer) ?? activity.answer}
+          />
           <button
             className="button-primary w-full disabled:opacity-50"
             disabled={!result && !selected && arranged.length === 0}
@@ -426,14 +643,15 @@ export function LessonPlayer({ lesson }: { lesson: LessonWithItems }) {
                   text={dialogueTurn.gujarati}
                   label="Play dialogue line"
                   src={dialogueTurn.audioUrl}
+                  autoPlay={
+                    preferences.autoPlayAudio &&
+                    dialogueTurn.speaker === "partner"
+                  }
                 />
               </div>
               {dialogueTurn.speaker === "partner" && (
                 <>
-                  <p className="gujarati text-2xl font-black">
-                    {dialogueTurn.gujarati}
-                  </p>
-                  <p className="mt-2 font-bold text-teal">
+                  <p className="text-2xl font-black text-teal">
                     {dialogueTurn.transliteration}
                   </p>
                   <p className="mt-1 text-sm text-muted">{dialogueTurn.english}</p>
@@ -442,21 +660,31 @@ export function LessonPlayer({ lesson }: { lesson: LessonWithItems }) {
             </div>
             {dialogueTurn.speaker === "learner" && (
               <div className="mt-5 grid gap-3">
-                {dialogueChoices.map((choice) => (
-                  <button
-                    className={`choice ${selected === choice ? "choice-selected" : ""}`}
-                    key={choice}
-                    onClick={() => setSelected(choice)}
-                  >
-                    {choice}
-                  </button>
-                ))}
+                {dialogueChoices.map((choice) => {
+                  const phonetic =
+                    choice === dialogueTurn.gujarati
+                      ? dialogueTurn.transliteration
+                      : phoneticFor(choice);
+                  return (
+                    <button
+                      className={`choice ${selected === choice ? "choice-selected" : ""}`}
+                      key={choice}
+                      aria-pressed={selected === choice}
+                      disabled={Boolean(result)}
+                      onClick={() => setSelected(choice)}
+                    >
+                      <span className="block text-base font-black">
+                        {phonetic ?? choice}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             )}
           </div>
           <Feedback
             result={result}
-            answer={dialogueTurn.gujarati}
+            answer={dialogueTurn.transliteration}
           />
           <button
             className="button-primary w-full disabled:opacity-50"
@@ -492,12 +720,11 @@ export function LessonPlayer({ lesson }: { lesson: LessonWithItems }) {
               <button
                 className={`choice ${selected === String(choiceIndex) ? "choice-selected" : ""}`}
                 key={choice.gujarati}
+                aria-pressed={selected === String(choiceIndex)}
+                disabled={Boolean(result)}
                 onClick={() => setSelected(String(choiceIndex))}
               >
-                <span className="gujarati block text-lg font-black">
-                  {choice.gujarati}
-                </span>
-                <span className="mt-1 block text-xs text-muted">
+                <span className="block text-lg font-black text-teal">
                   {choice.transliteration}
                 </span>
               </button>
@@ -506,13 +733,14 @@ export function LessonPlayer({ lesson }: { lesson: LessonWithItems }) {
           <Feedback
             result={result}
             answer={
-              lesson.rolePlay.choices.find((choice) => choice.correct)?.gujarati ??
+              lesson.rolePlay.choices.find((choice) => choice.correct)
+                ?.transliteration ??
               ""
             }
           />
           <button
             className="button-primary mt-5 w-full disabled:opacity-50"
-            disabled={!selected}
+            disabled={selected === ""}
             onClick={() => {
               if (result) void complete();
               else checkRolePlay();

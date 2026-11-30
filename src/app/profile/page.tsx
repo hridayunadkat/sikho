@@ -20,6 +20,21 @@ import { NotificationSettings } from "@/components/notification-settings";
 import { exportLearningData } from "@/lib/db/client-db";
 import { createClient } from "@/lib/supabase/client";
 
+const buildTimestamp = process.env.NEXT_PUBLIC_BUILD_TIMESTAMP ?? "";
+const buildDate = new Date(buildTimestamp);
+const formattedBuildTimestamp = Number.isNaN(buildDate.getTime())
+  ? "Build time unavailable"
+  : new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York",
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      timeZoneName: "short",
+    }).format(buildDate);
+
 function Toggle({
   checked,
   onChange,
@@ -53,7 +68,7 @@ function downloadJson(value: unknown) {
   );
   const link = document.createElement("a");
   link.href = url;
-  link.download = "vaato-progress.json";
+  link.download = "sikho-progress.json";
   link.click();
   URL.revokeObjectURL(url);
 }
@@ -118,7 +133,7 @@ function AccountCard({ name }: { name: string }) {
 }
 
 export default function ProfilePage() {
-  const { preferences, updatePreferences, vocabulary, completions } = useApp();
+  const { ownerId, preferences, updatePreferences, vocabulary, completions } = useApp();
   const completedLessons = new Set(
     completions.map((completion) => completion.lessonId),
   ).size;
@@ -164,8 +179,8 @@ export default function ProfilePage() {
           <h2 className="font-black">Word display</h2>
         </div>
         {[
+          ["Phonetic spelling (recommended)", "showTransliteration"],
           ["Gujarati script", "showGujarati"],
-          ["Roman transliteration", "showTransliteration"],
           ["English pronunciation guide", "showPronunciation"],
           ["Auto-play after answers", "autoPlayAudio"],
           ["App icon practice badge", "appBadgeEnabled"],
@@ -208,7 +223,7 @@ export default function ProfilePage() {
         <button
           className="button-secondary w-full"
           onClick={async () => {
-            const data = await exportLearningData();
+            const data = await exportLearningData(ownerId ?? "guest");
             if (data) downloadJson(data);
           }}
         >
@@ -218,6 +233,7 @@ export default function ProfilePage() {
 
       <div className="grid gap-2">
         {[
+          ["/widget", Smartphone, "iPhone Home Screen widget"],
           ["/downloads", Download, "Offline downloads"],
           ["/attribution", Info, "Sources and attribution"],
         ].map(([href, Icon, label]) => {
@@ -231,6 +247,10 @@ export default function ProfilePage() {
           );
         })}
       </div>
+      <footer className="mt-8 pb-2 text-center text-xs leading-5 text-muted">
+        <p className="font-bold uppercase tracking-[0.12em]">Last updated</p>
+        <time dateTime={buildTimestamp}>{formattedBuildTimestamp}</time>
+      </footer>
     </main>
   );
 }

@@ -1,8 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import type { AuthChangeEvent, Session } from "@supabase/supabase-js";
 import { Send } from "lucide-react";
 import { useApp } from "@/components/app-provider";
+import { createClient } from "@/lib/supabase/client";
 
 const dayLabels = ["S", "M", "T", "W", "T", "F", "S"];
 
@@ -15,6 +18,7 @@ function urlBase64ToUint8Array(value: string) {
 export function NotificationSettings() {
   const { preferences, updatePreferences } = useApp();
   const [status, setStatus] = useState("");
+  const [signedIn, setSignedIn] = useState(false);
   const supported =
     typeof window !== "undefined" &&
     "serviceWorker" in navigator &&
@@ -25,14 +29,36 @@ export function NotificationSettings() {
     (window.matchMedia("(display-mode: standalone)").matches ||
       Boolean((navigator as Navigator & { standalone?: boolean }).standalone));
 
+  useEffect(() => {
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL) return;
+    const supabase = createClient();
+    let active = true;
+    void supabase.auth.getSession().then(({ data }: { data: { session: Session | null } }) => {
+      if (active) setSignedIn(Boolean(data.session));
+    });
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event: AuthChangeEvent, session: Session | null) => {
+      setSignedIn(Boolean(session));
+    });
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
+  }, []);
+
   const enablePush = async () => {
     setStatus("");
+    if (!signedIn) {
+      setStatus("Sign in before enabling synced reminders.");
+      return;
+    }
     if (!supported) {
       setStatus("Push is not supported in this browser.");
       return;
     }
     if (!installed && /iPhone|iPad|iPod/.test(navigator.userAgent)) {
-      setStatus("On iPhone, add Vaato to your Home Screen before enabling push.");
+      setStatus("On iPhone, add SIKHO to your Home Screen before enabling push.");
       return;
     }
     const permission = await Notification.requestPermission();
@@ -100,6 +126,10 @@ export function NotificationSettings() {
           value={preferences.reminderTime}
           onChange={(event) => void updatePreferences({ reminderTime: event.target.value })}
         />
+        <p className="mt-2 text-xs leading-5 text-muted">
+          Reminders are checked once daily on the current hosting plan, so this
+          time is a preference rather than an exact delivery guarantee.
+        </p>
         <label className="mb-2 mt-4 block text-sm font-bold" htmlFor="reminder-timezone">
           Timezone
         </label>
@@ -163,15 +193,22 @@ export function NotificationSettings() {
             {preferences.pushEnabled ? "On" : "Enable"}
           </span>
         </button>
-        <button
-          className="button-secondary w-full justify-between"
-          onClick={() => void updatePreferences({ emailEnabled: !preferences.emailEnabled })}
-        >
-          <span>Email reminders</span>
-          <span className={preferences.emailEnabled ? "text-teal" : "text-muted"}>
-            {preferences.emailEnabled ? "On" : "Enable after sign-in"}
-          </span>
-        </button>
+        {signedIn ? (
+          <button
+            className="button-secondary w-full justify-between"
+            onClick={() => void updatePreferences({ emailEnabled: !preferences.emailEnabled })}
+          >
+            <span>Email reminders</span>
+            <span className={preferences.emailEnabled ? "text-teal" : "text-muted"}>
+              {preferences.emailEnabled ? "On" : "Enable"}
+            </span>
+          </button>
+        ) : (
+          <Link href="/auth" className="button-secondary w-full justify-between no-underline">
+            <span>Email reminders</span>
+            <span className="text-muted">Sign in</span>
+          </Link>
+        )}
       </div>
       <label className="flex items-center gap-3 text-sm font-semibold">
         <input

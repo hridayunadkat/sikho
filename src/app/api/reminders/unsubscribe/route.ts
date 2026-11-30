@@ -16,13 +16,23 @@ export async function GET(request: NextRequest) {
     .select("settings")
     .eq("user_id", userId)
     .single();
-  if (!error) {
-    await supabase
-      .from("user_preferences")
-      .update({
-        settings: { ...(data.settings ?? {}), emailEnabled: false },
-      })
-      .eq("user_id", userId);
+  if (error) {
+    return NextResponse.redirect(new URL("/profile?unsubscribe=error", appUrl));
+  }
+  const settings = {
+    ...(data.settings ?? {}),
+    emailEnabled: false,
+    updatedAt: new Date().toISOString(),
+  };
+  const { error: updateError } = await supabase
+    .from("user_preferences")
+    .update({
+      settings,
+      reminders_enabled: Boolean(settings.pushEnabled),
+    })
+    .eq("user_id", userId);
+  if (updateError) {
+    return NextResponse.redirect(new URL("/profile?unsubscribe=error", appUrl));
   }
   return NextResponse.redirect(new URL("/profile?unsubscribe=success", appUrl));
 }

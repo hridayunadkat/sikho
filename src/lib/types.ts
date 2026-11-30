@@ -5,6 +5,20 @@ export type DisplayPreference =
 
 export type LearningStatus = "new" | "learning" | "familiar" | "mastered";
 
+export interface Flashcard {
+  id: string;
+  gujarati: string;
+  transliteration: string;
+  english: string;
+  createdAt: string;
+}
+
+export interface FlashcardProgress {
+  status?: "learning" | "known";
+  starred: boolean;
+  updatedAt: string;
+}
+
 export interface UserPreferences {
   updatedAt: string;
   name: string;
@@ -26,6 +40,8 @@ export interface UserPreferences {
   theme: "light" | "dark" | "system";
   reducedMotion: boolean;
   onboarded: boolean;
+  customFlashcards: Flashcard[];
+  flashcardProgress: Record<string, FlashcardProgress>;
 }
 
 export interface ReviewSchedule {
@@ -80,8 +96,8 @@ export const defaultPreferences = (): UserPreferences => ({
   reminderTime: "19:00",
   timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
   reminderDays: [0, 1, 2, 3, 4, 5, 6],
-  displayPreference: "gujarati-and-phonetic",
-  showGujarati: true,
+  displayPreference: "phonetic-first",
+  showGujarati: false,
   showTransliteration: true,
   showPronunciation: true,
   autoPlayAudio: false,
@@ -92,4 +108,6 @@ export const defaultPreferences = (): UserPreferences => ({
   theme: "system",
   reducedMotion: false,
   onboarded: false,
+  customFlashcards: [],
+  flashcardProgress: {},
 });

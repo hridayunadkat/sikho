@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { statSync } from "node:fs";
 import { join } from "node:path";
 import { curriculum, validateCurriculum } from ".";
+import { requestedFlashcards } from "./flashcards";
 
 describe("Gujarati curriculum", () => {
   it("contains 120 coherent lessons and at least 300 reusable items", () => {
@@ -39,6 +40,14 @@ describe("Gujarati curriculum", () => {
       expect(item.audio.kind).toBe("synthetic_neural");
       expect(item.source.license).toBeTruthy();
     }
+  });
+
+  it("includes every requested daily-life flashcard with stable unique ids", () => {
+    expect(requestedFlashcards).toHaveLength(41);
+    expect(new Set(requestedFlashcards.map((card) => card.id)).size).toBe(
+      requestedFlashcards.length,
+    );
+    expect(requestedFlashcards.every((card) => card.needsNativeReview)).toBe(true);
   });
 
   it("ships non-empty word and example audio for every item", () => {

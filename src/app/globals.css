@@ -215,6 +215,27 @@ button {
   line-height: 1.35;
 }
 
+@keyframes flashcard-enter {
+  from {
+    opacity: 0;
+    transform: translateX(2.5rem) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.flashcard-enter {
+  animation: flashcard-enter 280ms cubic-bezier(.22, 1, .36, 1);
+  transform-origin: center;
+  will-change: transform;
+}
+
+.flashcard-grading {
+  will-change: transform, border-color, box-shadow;
+}
+
 @media (min-width: 640px) {
   .app-frame {
     border-inline: 1px solid var(--border);

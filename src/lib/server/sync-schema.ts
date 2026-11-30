@@ -24,6 +24,19 @@ const localDateSchema = z
     const date = new Date(`${value}T00:00:00.000Z`);
     return !Number.isNaN(date.valueOf()) && date.toISOString().startsWith(value);
   }, "Must be a valid calendar date");
+const timezoneSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .max(100)
+  .refine((value) => {
+    try {
+      new Intl.DateTimeFormat("en", { timeZone: value }).format();
+      return true;
+    } catch {
+      return false;
+    }
+  }, "Must be a valid IANA timezone");
 const batch = <T extends z.ZodTypeAny>(item: T) => z.array(item).max(1000);
 
 export const syncRequestSchema = z
@@ -38,7 +51,7 @@ export const syncRequestSchema = z
     preferences: z
       .object({
         locale: z.string().trim().min(2).max(35),
-        timezone: z.string().trim().min(1).max(100),
+        timezone: timezoneSchema,
         remindersEnabled: z.boolean(),
         reminderTime: z
           .string()

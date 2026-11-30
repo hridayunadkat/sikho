@@ -1,4 +1,4 @@
-const CACHE = "sikho-shell-v5";
+const CACHE = "sikho-shell-v6";
 const DOWNLOADS_CACHE = "sikho-downloads-v2";
 const AUDIO_CACHE = "sikho-audio-v2";
 const PERSISTENT_CACHES = new Set([CACHE, DOWNLOADS_CACHE, AUDIO_CACHE]);
@@ -26,7 +26,10 @@ async function precacheShell() {
 
 self.addEventListener("install", (event) => {
   event.waitUntil(precacheShell());
-  self.skipWaiting();
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data?.type === "SKIP_WAITING") self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
@@ -85,7 +88,7 @@ self.addEventListener("fetch", (event) => {
 self.addEventListener("push", (event) => {
   const data = event.data?.json() ?? {};
   event.waitUntil(
-    self.registration.showNotification(data.title || "Vaato Gujarati", {
+    self.registration.showNotification(data.title || "SIKHO Gujarati", {
       body: data.body || "Your next Gujarati lesson is waiting.",
       icon: "/icon-192.png",
       badge: "/badge-96.png",

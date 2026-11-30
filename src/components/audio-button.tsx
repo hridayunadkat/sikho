@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Gauge, LoaderCircle, Volume2, VolumeX } from "lucide-react";
 
 type AudioState = "idle" | "loading" | "playing" | "unavailable";
@@ -17,15 +17,32 @@ export function AudioButton({
   label,
   src,
   showSlow = false,
+  autoPlay = false,
 }: {
   text: string;
   label: string;
   src?: string | null;
   showSlow?: boolean;
+  autoPlay?: boolean;
 }) {
   const [state, setState] = useState<AudioState>("idle");
   const [source, setSource] = useState<"synthetic" | "device" | null>(null);
   const [hasBrowserVoice, setHasBrowserVoice] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const objectUrlRef = useRef<string | null>(null);
+
+  const stopCurrent = useCallback(() => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+      audioRef.current = null;
+    }
+    if (objectUrlRef.current) {
+      URL.revokeObjectURL(objectUrlRef.current);
+      objectUrlRef.current = null;
+    }
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+  }, []);
 
   useEffect(() => {
     if (!("speechSynthesis" in window)) return;
@@ -35,21 +52,32 @@ export function AudioButton({
     return () => speechSynthesis.removeEventListener("voiceschanged", refresh);
   }, []);
 
+  useEffect(() => stopCurrent, [stopCurrent]);
+
   const play = useCallback(
     async (slow = false) => {
+      stopCurrent();
       setState("loading");
       setSource(null);
       if (src) {
         try {
           const bundledAudio = new Audio(src);
+          audioRef.current = bundledAudio;
           bundledAudio.playbackRate = slow ? 0.75 : 1;
-          bundledAudio.onended = () => setState("idle");
-          bundledAudio.onerror = () => setState("unavailable");
+          bundledAudio.onended = () => {
+            audioRef.current = null;
+            setState("idle");
+          };
+          bundledAudio.onerror = () => {
+            audioRef.current = null;
+            setState("unavailable");
+          };
           await bundledAudio.play();
           setSource("synthetic");
           setState("playing");
           return;
         } catch {
+          audioRef.current = null;
           // Continue to configured or device voices if the bundled file is missing.
         }
       }
@@ -61,12 +89,21 @@ export function AudioButton({
           setSource("synthetic");
           const url = URL.createObjectURL(await response.blob());
           const audio = new Audio(url);
+          audioRef.current = audio;
+          objectUrlRef.current = url;
           audio.playbackRate = slow ? 0.75 : 1;
           audio.onended = () => {
+            audioRef.current = null;
+            objectUrlRef.current = null;
             setState("idle");
             URL.revokeObjectURL(url);
           };
-          audio.onerror = () => setState("unavailable");
+          audio.onerror = () => {
+            audioRef.current = null;
+            objectUrlRef.current = null;
+            URL.revokeObjectURL(url);
+            setState("unavailable");
+          };
           await audio.play();
           setState("playing");
           return;
@@ -91,8 +128,14 @@ export function AudioButton({
         setState("unavailable");
       }
     },
-    [src, text],
+    [src, stopCurrent, text],
   );
+
+  useEffect(() => {
+    if (!autoPlay) return;
+    const timer = window.setTimeout(() => void play(false), 0);
+    return () => window.clearTimeout(timer);
+  }, [autoPlay, play]);
 
   const Icon =
     state === "loading" ? LoaderCircle : state === "unavailable" ? VolumeX : Volume2;

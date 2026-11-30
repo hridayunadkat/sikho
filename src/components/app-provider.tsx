@@ -6,14 +6,17 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
 import {
+  adoptGuestData,
   db,
   loadPreferences,
   savePreferences,
 } from "@/lib/db/client-db";
+import type { AuthChangeEvent, Session } from "@supabase/supabase-js";
 import { localDateKey } from "@/lib/progress/date";
 import {
   initialSchedule,
@@ -28,9 +31,11 @@ import {
   type UserPreferences,
   type UserVocabulary,
 } from "@/lib/types";
+import { createClient } from "@/lib/supabase/client";
 
 interface AppContextValue {
   ready: boolean;
+  ownerId: string | null;
   preferences: UserPreferences;
   vocabulary: UserVocabulary[];
   completions: LessonCompletion[];
@@ -55,33 +60,112 @@ interface AppContextValue {
 
 const AppContext = createContext<AppContextValue | null>(null);
 
-const makeId = () =>
-  typeof crypto !== "undefined" && "randomUUID" in crypto
-    ? crypto.randomUUID()
-    : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+const makeId = () => {
+  const webCrypto = globalThis.crypto as Crypto | undefined;
+  if (typeof webCrypto?.randomUUID === "function") {
+    return webCrypto.randomUUID();
+  }
+  const bytes = new Uint8Array(16);
+  if (webCrypto) {
+    webCrypto.getRandomValues(bytes);
+  } else {
+    for (let index = 0; index < bytes.length; index += 1) {
+      bytes[index] = Math.floor(Math.random() * 256);
+    }
+  }
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = [...bytes].map((value) => value.toString(16).padStart(2, "0"));
+  return `${hex.slice(0, 4).join("")}-${hex.slice(4, 6).join("")}-${hex
+    .slice(6, 8)
+    .join("")}-${hex.slice(8, 10).join("")}-${hex.slice(10).join("")}`;
+};
 
 export function AppProvider({ children }: { children: ReactNode }) {
+  const supabaseConfigured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL);
   const [ready, setReady] = useState(false);
+  const [ownerId, setOwnerId] = useState<string | null>(
+    supabaseConfigured ? null : "guest",
+  );
   const [preferences, setPreferences] = useState(defaultPreferences);
   const [vocabulary, setVocabulary] = useState<UserVocabulary[]>([]);
   const [completions, setCompletions] = useState<LessonCompletion[]>([]);
   const [events, setEvents] = useState<ProgressEvent[]>([]);
+  const preferencesRef = useRef(preferences);
+  const ownerIdRef = useRef(ownerId);
+
+  useEffect(() => {
+    if (!supabaseConfigured) return;
+    const supabase = createClient();
+    let active = true;
+    const switchOwner = async (session: Session | null) => {
+      const nextOwnerId = session?.user.id ? `user:${session.user.id}` : "guest";
+      if (ownerIdRef.current === nextOwnerId) return;
+      ownerIdRef.current = nextOwnerId;
+      try {
+        if (nextOwnerId !== "guest") await adoptGuestData(nextOwnerId);
+      } catch (error) {
+        ownerIdRef.current = null;
+        console.error("Could not switch local learning account", error);
+        return;
+      }
+      if (!active) return;
+      const blankPreferences = defaultPreferences();
+      preferencesRef.current = blankPreferences;
+      setReady(false);
+      setPreferences(blankPreferences);
+      setVocabulary([]);
+      setCompletions([]);
+      setEvents([]);
+      setOwnerId(nextOwnerId);
+    };
+    void supabase.auth.getSession().then(({ data }: { data: { session: Session | null } }) => {
+      void switchOwner(data.session);
+    });
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange(
+      (_event: AuthChangeEvent, session: Session | null) => {
+        void switchOwner(session);
+      },
+    );
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
+  }, [supabaseConfigured]);
 
   const refresh = useCallback(async () => {
-    if (!db) return;
+    if (!db || !ownerId) return;
     const [storedPreferences, words, lessonCompletions, progressEvents] =
       await Promise.all([
-        loadPreferences(),
-        db.vocabulary.toArray(),
-        db.completions.orderBy("completedAt").reverse().toArray(),
-        db.events.orderBy("occurredAt").reverse().toArray(),
+        loadPreferences(ownerId),
+        db.accountVocabulary.where("ownerId").equals(ownerId).toArray(),
+        db.accountCompletions.where("ownerId").equals(ownerId).toArray(),
+        db.accountEvents.where("ownerId").equals(ownerId).toArray(),
       ]);
-    if (storedPreferences) setPreferences(storedPreferences);
+    const nextPreferences = storedPreferences
+      ? {
+          ...defaultPreferences(),
+          ...storedPreferences,
+          customFlashcards: storedPreferences.customFlashcards ?? [],
+        }
+      : defaultPreferences();
+    preferencesRef.current = nextPreferences;
+    setPreferences(nextPreferences);
     setVocabulary(words);
-    setCompletions(lessonCompletions);
-    setEvents(progressEvents);
+    setCompletions(
+      lessonCompletions.sort((left, right) =>
+        right.completedAt.localeCompare(left.completedAt),
+      ),
+    );
+    setEvents(
+      progressEvents.sort((left, right) =>
+        right.occurredAt.localeCompare(left.occurredAt),
+      ),
+    );
     setReady(true);
-  }, []);
+  }, [ownerId]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => void refresh(), 0);
@@ -90,39 +174,50 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.dataset.theme = preferences.theme;
-    root.classList.toggle(
-      "dark",
-      preferences.theme === "dark" ||
-        (preferences.theme === "system" &&
-          matchMedia("(prefers-color-scheme: dark)").matches),
-    );
+    const colorScheme = matchMedia("(prefers-color-scheme: dark)");
+    const applyTheme = () => {
+      root.dataset.theme = preferences.theme;
+      root.classList.toggle(
+        "dark",
+        preferences.theme === "dark" ||
+          (preferences.theme === "system" && colorScheme.matches),
+      );
+    };
+    applyTheme();
+    if (preferences.theme !== "system") return;
+    colorScheme.addEventListener("change", applyTheme);
+    return () => colorScheme.removeEventListener("change", applyTheme);
   }, [preferences.theme]);
 
   const updatePreferences = useCallback(
     async (patch: Partial<UserPreferences>) => {
       const next = {
-        ...preferences,
+        ...preferencesRef.current,
         ...patch,
         updatedAt: new Date().toISOString(),
       };
+      preferencesRef.current = next;
       setPreferences(next);
-      await savePreferences(next);
+      if (ownerId) await savePreferences(next, ownerId);
     },
-    [preferences],
+    [ownerId],
   );
 
   const introduceWords = useCallback(
     async (ids: string[]) => {
-      if (!db) return;
+      if (!db || !ownerId) return;
       const database = db;
       const now = new Date();
       const date = localDateKey(now, preferences.timezone);
-      await database.transaction("rw", database.vocabulary, database.events, async () => {
+      await database.transaction("rw", database.accountVocabulary, database.accountEvents, async () => {
         for (const vocabularyId of ids) {
-          const existing = await database.vocabulary.get(vocabularyId);
+          const existing = await database.accountVocabulary.get([
+            ownerId,
+            vocabularyId,
+          ]);
           if (existing) continue;
-          await database.vocabulary.put({
+          await database.accountVocabulary.put({
+            ownerId,
             vocabularyId,
             firstLearnedAt: now.toISOString(),
             reviewCount: 0,
@@ -132,7 +227,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
             favorite: false,
             schedule: initialSchedule(now),
           });
-          await database.events.put({
+          await database.accountEvents.put({
+            ownerId,
             id: makeId(),
             type: "vocabulary_introduced",
             occurredAt: now.toISOString(),
@@ -143,15 +239,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
       });
       await refresh();
     },
-    [preferences.timezone, refresh],
+    [ownerId, preferences.timezone, refresh],
   );
 
   const reviewWord = useCallback(
     async (vocabularyId: string, quality: RecallQuality, correct: boolean) => {
-      if (!db) return;
+      if (!db || !ownerId) return;
       const database = db;
       const now = new Date();
-      const item = await database.vocabulary.get(vocabularyId);
+      const item = await database.accountVocabulary.get([ownerId, vocabularyId]);
       if (!item) return;
       const reviewCount = item.reviewCount + 1;
       const correctCount = item.correctCount + (correct ? 1 : 0);
@@ -162,8 +258,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         correctCount,
         correctCount / reviewCount,
       );
-      await database.transaction("rw", database.vocabulary, database.events, async () => {
-        await database.vocabulary.put({
+      await database.transaction("rw", database.accountVocabulary, database.accountEvents, async () => {
+        await database.accountVocabulary.put({
           ...item,
           reviewCount,
           correctCount,
@@ -172,7 +268,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
           status,
           lastReviewedAt: now.toISOString(),
         });
-        await database.events.put({
+        await database.accountEvents.put({
+          ownerId,
           id: makeId(),
           type: "review",
           occurredAt: now.toISOString(),
@@ -184,7 +281,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       });
       await refresh();
     },
-    [preferences.timezone, refresh],
+    [ownerId, preferences.timezone, refresh],
   );
 
   const completeLesson = useCallback(
@@ -195,14 +292,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
       xp: number,
       metadata?: Pick<LessonCompletion, "objectivesMet" | "rolePlayScore">,
     ) => {
-      if (!db) throw new Error("Local database is unavailable.");
+      if (!db || !ownerId) throw new Error("Local database is unavailable.");
       const database = db;
       await introduceWords(vocabularyIds);
       const now = new Date();
       const localDate = localDateKey(now, preferences.timezone);
-      const existing = await database.completions
-        .where("lessonId")
-        .equals(lessonId)
+      const existing = await database.accountCompletions
+        .where("ownerId")
+        .equals(ownerId)
+        .and((completion) => completion.lessonId === lessonId)
         .filter((completion) => completion.localDate === localDate)
         .first();
       if (existing) return existing;
@@ -216,9 +314,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
         accuracy,
         ...metadata,
       };
-      await database.transaction("rw", database.completions, database.events, async () => {
-        await database.completions.put(completion);
-        await database.events.put({
+      await database.transaction("rw", database.accountCompletions, database.accountEvents, async () => {
+        await database.accountCompletions.put({ ...completion, ownerId });
+        await database.accountEvents.put({
+          ownerId,
           id: makeId(),
           type: "lesson_completed",
           occurredAt: completion.completedAt,
@@ -230,22 +329,25 @@ export function AppProvider({ children }: { children: ReactNode }) {
       await refresh();
       return completion;
     },
-    [introduceWords, preferences.timezone, refresh],
+    [introduceWords, ownerId, preferences.timezone, refresh],
   );
 
   const toggleFavorite = useCallback(
     async (vocabularyId: string) => {
-      if (!db) return;
-      const item = await db.vocabulary.get(vocabularyId);
-      if (item) await db.vocabulary.put({ ...item, favorite: !item.favorite });
+      if (!db || !ownerId) return;
+      const item = await db.accountVocabulary.get([ownerId, vocabularyId]);
+      if (item) {
+        await db.accountVocabulary.put({ ...item, favorite: !item.favorite });
+      }
       await refresh();
     },
-    [refresh],
+    [ownerId, refresh],
   );
 
   const value = useMemo(
     () => ({
       ready,
+      ownerId,
       preferences,
       vocabulary,
       completions,
@@ -259,6 +361,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }),
     [
       ready,
+      ownerId,
       preferences,
       vocabulary,
       completions,

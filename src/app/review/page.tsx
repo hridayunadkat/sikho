@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import { useApp } from "@/components/app-provider";
@@ -9,7 +9,7 @@ import { vocabularyById } from "@/content";
 import { isDue, type RecallQuality } from "@/lib/srs/sm2";
 
 export default function ReviewPage() {
-  const { vocabulary, reviewWord } = useApp();
+  const { ready, vocabulary, reviewWord } = useApp();
   const [mode] = useState(() =>
     typeof window === "undefined"
       ? "due"
@@ -25,16 +25,39 @@ export default function ReviewPage() {
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [done, setDone] = useState(false);
+  const [queueIds, setQueueIds] = useState<string[] | null>(null);
 
-  const queue = useMemo(() => {
-    const candidates =
+  const candidates = useMemo(
+    () =>
       mode === "selected"
         ? vocabulary.filter((item) => selectedIds.includes(item.vocabularyId))
         : mode === "difficult"
         ? vocabulary.filter((item) => item.mistakeCount > 0).sort((a, b) => b.mistakeCount - a.mistakeCount)
-        : vocabulary.filter((item) => isDue(item.schedule));
-    return candidates.filter((item) => vocabularyById.has(item.vocabularyId));
-  }, [mode, selectedIds, vocabulary]);
+        : vocabulary.filter((item) => isDue(item.schedule)),
+    [mode, selectedIds, vocabulary],
+  );
+
+  useEffect(() => {
+    if (ready && queueIds === null) {
+      const timer = window.setTimeout(
+        () =>
+          setQueueIds(
+            candidates
+              .filter((item) => vocabularyById.has(item.vocabularyId))
+              .map((item) => item.vocabularyId),
+          ),
+        0,
+      );
+      return () => window.clearTimeout(timer);
+    }
+  }, [candidates, queueIds, ready]);
+
+  const queue = useMemo(() => {
+    if (!queueIds) return [];
+    return queueIds
+      .map((id) => vocabulary.find((item) => item.vocabularyId === id))
+      .filter((item): item is NonNullable<typeof item> => Boolean(item));
+  }, [queueIds, vocabulary]);
   const progress = queue[index];
   const item = progress && vocabularyById.get(progress.vocabularyId);
 
@@ -45,6 +68,14 @@ export default function ReviewPage() {
     if (index + 1 >= queue.length) setDone(true);
     else setIndex(index + 1);
   };
+
+  if (!ready || queueIds === null) {
+    return (
+      <main className="page flex min-h-dvh items-center justify-center">
+        <p className="text-sm font-bold text-muted">Preparing your review…</p>
+      </main>
+    );
+  }
 
   if (!item || done) {
     return (
@@ -62,7 +93,13 @@ export default function ReviewPage() {
   return (
     <main className="page flex min-h-dvh flex-col">
       <header className="mb-6 flex items-center gap-3">
-        <Link href="/vocabulary" className="grid size-11 place-items-center rounded-full"><ArrowLeft /></Link>
+        <Link
+          href="/vocabulary"
+          className="grid size-11 place-items-center rounded-full"
+          aria-label="Back to vocabulary"
+        >
+          <ArrowLeft />
+        </Link>
         <div className="h-3 flex-1 overflow-hidden rounded-full bg-[var(--surface-2)]">
           <div className="h-full rounded-full bg-teal" style={{ width: `${((index + 1) / queue.length) * 100}%` }} />
         </div>
@@ -76,13 +113,14 @@ export default function ReviewPage() {
           src={item.audio.wordUrl}
           showSlow
         />
-        <p className="gujarati mt-7 text-5xl font-black">{item.gujarati}</p>
+        <p className="mt-7 text-4xl font-black text-teal">{item.transliteration}</p>
+        <p className="gujarati mt-3 text-xl font-bold text-muted">{item.gujarati}</p>
         {revealed ? (
           <div className="mt-6 border-t pt-6" style={{ borderColor: "var(--border)" }}>
             <p className="text-2xl font-black">{item.english}</p>
-            <p className="mt-2 font-bold text-teal">{item.transliteration}</p>
             <p className="mt-1 text-sm text-muted">“{item.pronunciation}”</p>
-            <p className="gujarati mt-5 text-sm">{item.exampleGujarati}</p>
+            <p className="mt-5 font-bold text-teal">{item.exampleTransliteration}</p>
+            <p className="gujarati mt-1 text-sm text-muted">{item.exampleGujarati}</p>
           </div>
         ) : (
           <p className="mt-5 text-sm text-muted">Recall the meaning before revealing.</p>

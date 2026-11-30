@@ -16,13 +16,36 @@ const waitForControllerChange = () =>
     );
   });
 
+const waitForWaitingWorker = (registration: ServiceWorkerRegistration) =>
+  new Promise<ServiceWorker | null>((resolve) => {
+    if (registration.waiting) {
+      resolve(registration.waiting);
+      return;
+    }
+    const installing = registration.installing;
+    if (!installing) {
+      resolve(null);
+      return;
+    }
+    const timeout = window.setTimeout(() => resolve(registration.waiting), 4_000);
+    installing.addEventListener("statechange", () => {
+      if (installing.state === "installed" || installing.state === "redundant") {
+        window.clearTimeout(timeout);
+        resolve(registration.waiting);
+      }
+    });
+  });
+
 export async function requestAppUpdate() {
   if (!("serviceWorker" in navigator)) return;
   const registration = await navigator.serviceWorker.getRegistration();
   if (!registration) return;
   await registration.update();
-  if (registration.installing || registration.waiting) {
-    await waitForControllerChange();
+  const waiting = await waitForWaitingWorker(registration);
+  if (waiting) {
+    const controllerChange = waitForControllerChange();
+    waiting.postMessage({ type: "SKIP_WAITING" });
+    await controllerChange;
   }
 }
 

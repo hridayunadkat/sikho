@@ -3,6 +3,7 @@ import "server-only";
 import crypto from "node:crypto";
 import * as webpush from "web-push";
 import { Resend } from "resend";
+import { z } from "zod";
 import {
   isWithinReminderWindow,
   localReminderParts,
@@ -16,6 +17,16 @@ type ReminderSettings = {
   skipReminderWhenComplete?: boolean;
   dailyMinutes?: number;
 };
+
+const reminderSettingsSchema = z
+  .object({
+    pushEnabled: z.boolean().optional(),
+    emailEnabled: z.boolean().optional(),
+    reminderDays: z.array(z.number().int().min(0).max(6)).max(7).optional(),
+    skipReminderWhenComplete: z.boolean().optional(),
+    dailyMinutes: z.number().int().min(1).max(180).optional(),
+  })
+  .passthrough();
 
 function unsubscribeToken(userId: string) {
   const secret = process.env.REMINDER_TOKEN_SECRET;
@@ -52,7 +63,7 @@ async function updateDelivery(
   status: "sent" | "failed" | "skipped",
   extra: Record<string, unknown> = {},
 ) {
-  await createAdminClient()
+  const { error } = await createAdminClient()
     .from("reminder_deliveries")
     .update({
       status,
@@ -61,6 +72,7 @@ async function updateDelivery(
       ...extra,
     })
     .eq("id", id);
+  if (error) throw error;
 }
 
 async function sendPush(userId: string, deliveryId: string | null, appUrl: string) {
@@ -78,8 +90,9 @@ async function sendPush(userId: string, deliveryId: string | null, appUrl: strin
   if (!subscriptions?.length) {
     if (deliveryId) {
       await updateDelivery(deliveryId, "skipped", { error: "No active push subscription." });
+      return false;
     }
-    return;
+    throw new Error("No active push subscription.");
   }
   let sent = 0;
   for (const subscription of subscriptions) {
@@ -112,6 +125,7 @@ async function sendPush(userId: string, deliveryId: string | null, appUrl: strin
     );
   }
   if (!sent) throw new Error("No push endpoint accepted the reminder.");
+  return true;
 }
 
 async function sendEmail(userId: string, deliveryId: string | null, appUrl: string) {
@@ -124,6 +138,7 @@ async function sendEmail(userId: string, deliveryId: string | null, appUrl: stri
   if (!email || !data.user?.email_confirmed_at) {
     if (deliveryId) {
       await updateDelivery(deliveryId, "skipped", { error: "Verified email is required." });
+      return false;
     }
     throw new Error("Verified email is required.");
   }
@@ -139,6 +154,7 @@ async function sendEmail(userId: string, deliveryId: string | null, appUrl: stri
   if (deliveryId) {
     await updateDelivery(deliveryId, "sent", { provider_message_id: result.data?.id });
   }
+  return true;
 }
 
 export async function processDueReminders(now = new Date()) {
@@ -152,42 +168,52 @@ export async function processDueReminders(now = new Date()) {
   let sent = 0;
 
   for (const preference of preferences ?? []) {
-    if (!preference.reminder_time) continue;
-    const settings = (preference.settings ?? {}) as ReminderSettings;
-    const local = localReminderParts(preference.timezone, now);
-    if (
-      !(settings.reminderDays ?? [0, 1, 2, 3, 4, 5, 6]).includes(local.day) ||
-      !isWithinReminderWindow(local.time, preference.reminder_time)
-    ) {
-      continue;
-    }
-    if (settings.skipReminderWhenComplete) {
-      const { data: completed } = await supabase
-        .from("lesson_completions")
-        .select("metadata")
-        .eq("user_id", preference.user_id)
-        .contains("metadata", { localDate: local.date });
-      const earnedXp = (completed ?? []).reduce(
-        (sum, row) =>
-          sum + Number((row.metadata as { xp?: number } | null)?.xp ?? 0),
-        0,
+    try {
+      if (!preference.reminder_time) continue;
+      const parsedSettings = reminderSettingsSchema.safeParse(
+        preference.settings ?? {},
       );
-      if (earnedXp >= (settings.dailyMinutes ?? 5) * 2) continue;
-    }
-    for (const channel of ["push", "email"] as const) {
-      if (channel === "push" && !settings.pushEnabled) continue;
-      if (channel === "email" && !settings.emailEnabled) continue;
-      const deliveryId = await claimDelivery(preference.user_id, channel, local.date);
-      if (!deliveryId) continue;
-      try {
-        if (channel === "push") await sendPush(preference.user_id, deliveryId, appUrl);
-        else await sendEmail(preference.user_id, deliveryId, appUrl);
-        sent += 1;
-      } catch (deliveryError) {
-        await updateDelivery(deliveryId, "failed", {
-          error: deliveryError instanceof Error ? deliveryError.message.slice(0, 5000) : "Delivery failed.",
-        });
+      if (!parsedSettings.success) continue;
+      const settings: ReminderSettings = parsedSettings.data;
+      const local = localReminderParts(preference.timezone, now);
+      if (
+        !(settings.reminderDays ?? [0, 1, 2, 3, 4, 5, 6]).includes(local.day) ||
+        !isWithinReminderWindow(local.time, preference.reminder_time)
+      ) {
+        continue;
       }
+      if (settings.skipReminderWhenComplete) {
+        const { data: completed } = await supabase
+          .from("lesson_completions")
+          .select("metadata")
+          .eq("user_id", preference.user_id)
+          .contains("metadata", { localDate: local.date });
+        const earnedXp = (completed ?? []).reduce(
+          (sum, row) =>
+            sum + Number((row.metadata as { xp?: number } | null)?.xp ?? 0),
+          0,
+        );
+        if (earnedXp >= (settings.dailyMinutes ?? 5) * 2) continue;
+      }
+      for (const channel of ["push", "email"] as const) {
+        if (channel === "push" && !settings.pushEnabled) continue;
+        if (channel === "email" && !settings.emailEnabled) continue;
+        const deliveryId = await claimDelivery(preference.user_id, channel, local.date);
+        if (!deliveryId) continue;
+        try {
+          const delivered =
+            channel === "push"
+              ? await sendPush(preference.user_id, deliveryId, appUrl)
+              : await sendEmail(preference.user_id, deliveryId, appUrl);
+          if (delivered) sent += 1;
+        } catch (deliveryError) {
+          await updateDelivery(deliveryId, "failed", {
+            error: deliveryError instanceof Error ? deliveryError.message.slice(0, 5000) : "Delivery failed.",
+          });
+        }
+      }
+    } catch (preferenceError) {
+      console.error("Skipping invalid reminder preference", preference.user_id, preferenceError);
     }
   }
   return { checked: preferences?.length ?? 0, sent };

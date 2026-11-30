@@ -38,8 +38,8 @@ export default function VocabularyDetailPage() {
           src={item.audio.wordUrl}
           showSlow
         />
-        <p className="gujarati mt-5 text-5xl font-black">{item.gujarati}</p>
-        <p className="mt-3 text-xl font-black text-teal">{item.transliteration}</p>
+        <p className="mt-5 text-4xl font-black text-teal">{item.transliteration}</p>
+        <p className="gujarati mt-3 text-xl font-bold text-muted">{item.gujarati}</p>
         <p className="mt-1 text-sm text-muted">“{item.pronunciation}”</p>
         <p className="mt-5 text-2xl font-black">{item.english}</p>
         <p className="mt-1 text-xs font-bold uppercase text-muted">{item.partOfSpeech.replace("_", " ")}</p>
@@ -55,8 +55,8 @@ export default function VocabularyDetailPage() {
             showSlow
           />
         </div>
-        <p className="gujarati text-lg font-bold">{item.exampleGujarati}</p>
-        <p className="mt-2 text-sm font-semibold text-teal">{item.exampleTransliteration}</p>
+        <p className="text-lg font-black text-teal">{item.exampleTransliteration}</p>
+        <p className="gujarati mt-2 text-sm font-semibold text-muted">{item.exampleGujarati}</p>
         <p className="mt-1 text-sm text-muted">{item.exampleEnglish}</p>
       </section>
 

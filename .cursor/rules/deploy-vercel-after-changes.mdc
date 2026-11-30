@@ -1,0 +1,14 @@
+---
+description: Deploy completed repository changes to the existing SIKHO production Vercel project
+alwaysApply: true
+---
+
+# Deploy Completed Changes
+
+- After completing and verifying user-requested code or content changes in this repository, deploy the full workspace to the existing production Vercel project.
+- Use the linked project `hriday-1880s-projects/sikho` and preserve the production alias `https://sikho-theta.vercel.app`.
+- Treat this rule as standing user authorization for that production deployment.
+- Do not deploy intermediate, speculative, failing, or partially implemented work.
+- Run checks proportionate to the change before deployment.
+- Confirm the deployment reaches `READY`, verify the production URL and affected routes, and report any deployment or verification failure.
+- This does not authorize commits, Git pushes, unrelated infrastructure changes, credential changes, or production data mutations.

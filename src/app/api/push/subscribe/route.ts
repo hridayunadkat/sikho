@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient, SupabaseConfigurationError } from "@/lib/supabase/server";
 
 const subscriptionSchema = z.object({
@@ -23,9 +24,27 @@ export async function POST(request: NextRequest) {
   try {
     const parsed = subscriptionSchema.safeParse(await request.json());
     if (!parsed.success) return NextResponse.json({ error: "Invalid subscription." }, { status: 400 });
-    const { supabase, user } = await authenticatedClient(request);
+    const { user } = await authenticatedClient(request);
     if (!user) return NextResponse.json({ error: "Authentication required." }, { status: 401 });
-    const { error } = await supabase.from("push_subscriptions").upsert(
+    const admin = createAdminClient();
+    const { data: existing, error: lookupError } = await admin
+      .from("push_subscriptions")
+      .select("user_id,p256dh,auth")
+      .eq("endpoint", parsed.data.endpoint)
+      .maybeSingle();
+    if (lookupError) throw lookupError;
+    if (
+      existing &&
+      existing.user_id !== user.id &&
+      (existing.p256dh !== parsed.data.keys.p256dh ||
+        existing.auth !== parsed.data.keys.auth)
+    ) {
+      return NextResponse.json(
+        { error: "This push endpoint could not be verified." },
+        { status: 409 },
+      );
+    }
+    const { error } = await admin.from("push_subscriptions").upsert(
       {
         user_id: user.id,
         endpoint: parsed.data.endpoint,
@@ -36,7 +55,7 @@ export async function POST(request: NextRequest) {
           ? new Date(parsed.data.expirationTime).toISOString()
           : null,
       },
-      { onConflict: "user_id,endpoint" },
+      { onConflict: "endpoint" },
     );
     if (error) throw error;
     return NextResponse.json({ ok: true });

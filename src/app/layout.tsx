@@ -15,8 +15,8 @@ const geistSans = Geist({
 
 export const metadata: Metadata = {
   title: {
-    default: "Vaato — Learn Gujarati",
-    template: "%s · Vaato",
+    default: "SIKHO — Learn Gujarati",
+    template: "%s · SIKHO",
   },
   description: "Short, practical Gujarati lessons for everyday conversations.",
   applicationName: "SIKHO",
